@@ -155,15 +155,17 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 .g6:not([hidden]) { min-height: 100%; }
 .g6 .s6h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .g6 .s6h h2 { margin: 0; }
-.g6 .s6h .syms { flex: 1 1 0; min-width: 0; flex-wrap: wrap; }
+.g6 .s6h .syms { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; }
+.g6 .s6h .syms button { flex: none; padding: 0 2px; }
+@container sb (max-width: 28.5em) { .g6 .s6h .syms button { line-height: 1.05; } .g6 .syms .sb2 { display: block; } }
 .g6 textarea { flex: 1 0 auto; min-height: calc(6.5em + 8px); }
-.s3h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.4em; }
+.s3h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.8em; }
 .lg { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
-.lg i { display: inline-block; width: 36px; border-top: 3px solid var(--ink); }
+.lg i { display: inline-block; width: 28px; border-top: 3px solid var(--ink); }
 .lg i.dash { border-top: 3px dashed #1f5fbf; margin-left: 10px; }
 .sec[data-s="3"]:not([hidden]) { min-height: 100%; }
 .g3 { display: flex; gap: 8px; flex: 1; min-height: 0; }
-#g3 { flex: 1 1 0; min-width: 0; display: block; background: #fff; border: 1px solid var(--line2); border-radius: 10px; touch-action: none; }
+#g3 { flex: 1 1 0; min-width: 0; min-height: 19.5em; display: block; background: #fff; border: 1px solid var(--line2); border-radius: 10px; touch-action: none; }
 #g3 text, #g3 tspan { fill: var(--ink); }
 #g3 .ax { font-weight: 700; }
 #g3 .hl.c tspan { fill: #1f5fbf; }
@@ -195,6 +197,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 .ap .abtn { grid-column: 1 / 3; text-align: left; white-space: nowrap; }
 .ap .abtn ~ .abtn { margin-top: 4px; }
 .ap input { width: 100%; }
+.ap .abtn[data-a="dH"] { grid-column: 1; grid-row: 5; } .ap .adel[data-a="dH"] { grid-column: 2; grid-row: 5; align-self: end; } .ap [data-f="s3.arrows.dH.value"] { grid-column: 1 / 3; grid-row: 6; }
 .ap .abtn.on { background: #ffe8cc; border-color: #e8590c; color: var(--ink); font-weight: 700; }
 #ahint { margin: 0; white-space: nowrap; }
 #note2 { color: var(--mark); font-weight: 700; }
@@ -282,7 +285,9 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #sbody { background: linear-gradient(rgba(255,255,255,0), #fff 70%) 0 100% / 100% 28px no-repeat local, linear-gradient(rgba(16,24,40,0), rgba(16,24,40,.13)) 0 100% / 100% 14px no-repeat scroll, #fff; }
 #more { flex: none; margin: -3px 0; padding: 0 12px; border-radius: 8px; background: var(--tint); color: var(--pri2); font-weight: 700; line-height: 1.25; text-align: center; white-space: nowrap; }
 #gt { font-size: max(22px, 1em); }
-#g4n .nw { display: inline-block; }
+#g4n .nw, #words .nw, #tail .nw { display: inline-block; }
+#tail { letter-spacing: -0.04em; }
+@media (max-height: 800px) { #lab.s4 #g4n:has(> #g4all:not([hidden])) { line-height: 1.1; } }
 @media (max-height: 740px) { .sec[data-s="5"] { gap: 3px; } .sec[data-s="5"] .ask + .ask { margin-top: 0; } }
 #more[hidden], #pre[hidden] { display: none; }
 #pre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 94%; margin: 0; padding: 2px 12px; border: 1px solid var(--tint2); border-radius: 10px; background: #fff; color: var(--pri2); font-weight: 700; text-align: center; }
@@ -318,7 +323,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   <div id="gate" hidden><h2 id="gh"></h2><p id="gt"></p></div>
   <div id="s1">
     <h2><label for="sid">학번 입력</label></h2>
-    <input id="sid" autocomplete="off" spellcheck="false" autofocus>
+    <input id="sid" autocomplete="off" spellcheck="false" placeholder="예: 2301" autofocus>
     <div class="row"><button id="go" type="button">확인</button><span id="msg"></span></div>
     <p class="note">· 시간 20분<br>· 창이 꺼지면 같은 PC · 같은 링크 · 같은 학번으로 → 이어짐</p>
   </div>
@@ -347,7 +352,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   <aside>
     <div id="exp">
     <div class="card" id="c2">
-      <div class="row2 one"><h2>②</h2><div class="seg" id="cats"><button type="button" data-cat="0">촉매 없음</button><button type="button" data-cat="1">촉매 있음</button></div><b id="tnow">— K</b></div>
+      <div class="row2 one"><h2>② 조건</h2><div class="seg" id="cats"><button type="button" data-cat="0">촉매 없음</button><button type="button" data-cat="1">촉매 있음</button></div><b id="tnow"></b></div>
       <div id="tbox"><div id="trow"><input type="range" id="tsl" aria-label="온도"></div>
       <div class="temps" id="temps"></div></div>
     </div>
@@ -376,7 +381,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
     <div class="card notes" id="words" hidden>
       <div class="note">전체 충돌 = A 끼리 부딪친 횟수 · 유효 충돌 = 그중 B 를 만든 충돌</div>
       <div class="note">생성물 비율 = <span class="fr"><span>회수한 B</span><span>반응기 A 100 + 회수한 B</span></span></div>
-      <div class="note">기준 온도 = 촉매 없음 · 있음 비교 · 속도 증가비 구하는 온도</div>
+      <div class="note">기준 온도 = <span class="nw">촉매 없음 · 있음을 비교하는 온도</span> <span class="nw">· 속도 증가비를 구하는 온도</span></div>
       <div class="note">충돌 수 · 회수한 B = 관찰 시간 동안 센 값</div>
     </div>
     <div class="card notes" id="g4n">
@@ -428,7 +433,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         </div>
         <div class="sec" data-s="2" hidden>
           <h2>[2] 기준 온도 측정값</h2>
-          <p class="ask">촉매 없음 · 있음 각각 「실험하기」 → ④ 값을 그 줄에 적음</p>
+          <p class="ask">기준 온도에서 촉매 없음 · 있음 각각 「실험하기」 → ④ 값을 그 줄에 적음</p>
           <div class="g2">
             <span></span><span class="lab">전체 충돌</span><span class="lab">유효 충돌</span><span class="lab">회수한 B</span><span class="lab">생성물 비율</span>
             <span class="lab">촉매 없음</span><input data-f="s2.no.aa" aria-label="촉매 없음 전체 충돌"><input data-f="s2.no.eff" aria-label="촉매 없음 유효 충돌"><input data-f="s2.no.nB" aria-label="촉매 없음 회수한 B"><input data-f="s2.no.ratio" aria-label="촉매 없음 생성물 비율">
@@ -462,12 +467,12 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         <div class="sec" data-s="5" hidden>
           <h2>[5] 최저 온도 찾기</h2>
           <p class="ask">목표 생성물 비율을 얻는 최저 온도를 촉매 없음 · 있음 각각 찾으시오.</p>
-          <p class="ask">· 최저 온도: 화면 생성물 비율이 목표 이상이 처음 되는 온도</p>
+          <p class="ask">· 최저 온도: 300~500 K 가운데 목표 이상이 되는 가장 낮은 온도</p>
           <div id="g5"></div>
           <div class="tline"><span class="lab">최저 온도</span><label for="f-tminN">촉매 없음</label><input id="f-tminN" data-f="s5.tminN"><span class="u">K</span><label for="f-tminC">촉매 있음</label><input id="f-tminC" data-f="s5.tminC"><span class="u">K</span></div>
         </div>
         <div class="sec g6" data-s="6" hidden>
-          <div class="s6h stk"><h2>[6] 설명</h2><div class="syms" data-k="ΔH ΔS계 ΔS주위 ΔS전체 Ea &gt; &lt; = →"></div></div>
+          <h2>[6] 설명</h2><div class="s6h stk"><div class="syms" data-k="ΔH ΔS계 ΔS주위 ΔS전체 Ea &gt; &lt; = →"></div></div>
           <label for="f-ga">(가) 촉매가 반응을 빠르게 하는 까닭을 [2] 측정값(전체 충돌 · 유효 충돌)을 근거로 쓰시오.</label>
           <textarea id="f-ga" data-f="s6.ga"></textarea>
           <label for="f-na">(나) 기체 분자 수 변화로 ΔS계의 부호와 까닭을 쓰시오.</label>
@@ -477,7 +482,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         </div>
       </div>
       <p id="more" hidden>▼ 아래에 칸 더 있음</p>
-      <div class="foot"><button type="button" id="prev">◀ 이전</button><button type="button" id="next">다음 ▶</button><span class="sp"></span><button type="button" id="undo" title="한 걸음 뒤로 (Ctrl+Z)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2 6l3.5 3.5M2.5 6H10a4 4 0 0 1 0 8H7"/></svg>되돌리기</button><button type="button" id="again" title="다시 앞으로 (Ctrl+Y)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2 6l3.5 3.5M2.5 6H10a4 4 0 0 1 0 8H7"/></svg>되살리기</button><button type="button" id="sub">제출</button></div>
+      <div class="foot"><button type="button" id="prev">◀ 이전</button><button type="button" id="next">다음 ▶</button><span class="sp"></span><button type="button" id="undo" title="방금 고친 것 되돌림 (Ctrl+Z)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2 6l3.5 3.5M2.5 6H10a4 4 0 0 1 0 8H7"/></svg>되돌리기</button><button type="button" id="again" title="되돌린 것 다시 함 (Ctrl+Y)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2 6l3.5 3.5M2.5 6H10a4 4 0 0 1 0 8H7"/></svg>되살리기</button><button type="button" id="sub">제출</button></div>
     </div>
     </div>
     <h2 class="lh" id="lh">지금까지 한 실험</h2>
@@ -819,7 +824,7 @@ function sync() {
   for (const el of $('temps').children) { el.disabled = b; el.classList.toggle('on', +el.dataset.t === selT); }
   for (const el of $('cats').children) { el.disabled = b; el.classList.toggle('on', (el.dataset.cat === '1') === selCat); }
   for (const id of ['rend', 'rslow']) $(id).disabled = !s || finishing;
-  const tsl = $('tsl'); tsl.disabled = b; tsl.value = selT || M.TEMPS[0]; tsl.classList.toggle('none', !selT); $('tnow').textContent = (selT || '—') + ' K';
+  const tsl = $('tsl'); tsl.disabled = b; tsl.value = selT || M.TEMPS[0]; tsl.classList.toggle('none', !selT); $('tnow').textContent = selT ? selT + ' K' : '';
   $('tbox').classList.toggle('first', !s && !log.size);
   $('rslow').textContent = rate === SLOW ? '멈춤' : '천천히 보기'; $('rslow').classList.toggle('on', rate === SLOW);
 }
@@ -837,12 +842,13 @@ function check() {
   if ($('go').disabled) return;
   const id = M.normId($('sid').value);
   if (!id) { $('msg').textContent = '학번 입력 필요'; return; }
+  if (!/^\d{4,5}$/.test(id)) { $('msg').textContent = '학번은 숫자로(예: 2301)'; return; }
   pendId = id; $('msg').textContent = ''; $('idbig').textContent = id; $('s1').hidden = true; $('s2').hidden = false; $('ok').focus();
 }
 function reenter() { $('s2').hidden = true; $('s1').hidden = false; $('sid').focus(); $('sid').select(); }
 function begin() {
   const id = pendId, old = load(id);
-  $('who').textContent = (PRACTICE ? '연습 · ' : '학번 ') + id;
+  $('who').textContent = PRACTICE ? '연습' : '학번 ' + id;
   if (old && old.done && !PRACTICE) { $('start').hidden = true; $('s2').hidden = true; $('s1').hidden = false; showDone(old); return; }
   seed = M.seedOf(id); v = combos[M.comboOf(id, combos)];
   $('i-dh').textContent = '−' + (-v.dH); $('i-ean').textContent = v.EaN; $('i-eac').textContent = v.EaC;
@@ -857,7 +863,7 @@ function begin() {
   
 }
 function home() {
-  if (!confirm('처음 화면으로 돌아갈까요?\n쓴 기록 · 실험 목록은 이 PC 에 남음\n같은 학번으로 다시 들어오면 이어서 씀')) return;
+  if (!confirm('처음 화면으로 돌아감 · 쓴 기록 · 실험 목록은 이 PC 에 남음\n같은 학번으로 다시 들어오면 이어서 씀')) return;
   save(); rate = 0; finishing = false; s = null; log.clear(); drawLog(); curId = ''; pend = null; note('');
   calcOpen(false); calc.press('C'); cshow(); $('calcbtn').hidden = true; $('clock').textContent = '';
   $('lab').hidden = true; $('start').hidden = false; $('home').hidden = true; $('who').textContent = ''; $('sid').value = ''; $('sid').focus();
@@ -926,10 +932,10 @@ function stats() {
   const put = (id, f) => { $(id).textContent = got ? f() : '—'; };
   put('o-aa', () => fmt(s.aa)); put('o-eff', () => fmt(s.nB)); put('o-na', () => M.NA); put('o-nb', () => fmt(s.nB)); put('o-r', () => M.ratioStr(s.nB));
   $('rcond').textContent = !s ? '' : got ? s.T + ' K · 촉매 ' + (s.cat ? '있음' : '없음')
-    : finishing ? '계산 중' : fresh ? '· 새 조건 · 「실험하기」 누름' : sv.done ? '· 장면 끝 · 값은 「실험하기」 로' : '· 장면 보는 중 · 값은 「실험하기」 로';
+    : finishing ? '계산 중' : fresh ? '· 새 조건 · 「실험하기」 누름' : sv.done ? '· 장면 끝 · 값은 「실험하기」 로' : '· 장면 보는 중 · 값은 「실험하기」 로';
   $('scene').textContent = scene ? '장면 ' + tShow.toFixed(1) + ' / ' + sv.tObs + ' 초' : '';
   $('pre').hidden = !!s || log.size > 0;
-  $('tail').textContent = got ? 'Ea(촉매 없음)보다 큰 충돌 수 ' + fmt(s.qN) + '회 · Ea(촉매 있음)보다 큰 충돌 수 ' + fmt(s.qC) + '회' : '';
+  $('tail').innerHTML = got ? '<span class="nw">이 실험: Ea(촉매 없음)보다 큰 충돌 ' + fmt(s.qN) + '회</span> · <span class="nw">Ea(촉매 있음)보다 큰 충돌 ' + fmt(s.qC) + '회</span>' : '';
 }
 function record() {
   const k = s.T + (s.cat ? '+' : '-'); log.set(k, { T: s.T, cat: s.cat, aa: s.aa, nB: s.nB, times: (log.has(k) ? log.get(k).times : 0) + 1 }); drawLog(k); save(); counts();
@@ -1037,7 +1043,7 @@ $('c4').addEventListener('click', cput); $('logb').addEventListener('click', cpu
 const svg = $('g3'), NS = svg.namespaceURI, T5 = M.TEMPS.map(String), STORE = 'ME2-rec';
 const AN = { EaN: 'Ea(촉매 없음)', EaC: 'Ea(촉매 있음)', dH: 'ΔH' }, ACOL = { EaN: '#b03a2e', EaC: '#1f5fbf', dH: '#1d7a46' };
 const HN = { R: '반응물', TSn: '봉우리(촉매 없음)', TSc: '봉우리(촉매 있음)', P: '생성물' }, HX = { R: 0.08, TSn: 0.33, TSc: 0.67, P: 0.92 };
-const GP = { l: 36, r: 14, b: 62, top: 28 };
+const GP = { l: 36, r: 14, b: 62, top: 28, t: 28 };
 let sheet = null, hs = [], hi = 0, lastKey = null, sec = 1, started = '', curId = '', pend = null, drag = null, lastField = null, noteT = 0;
 function blank() {
   const o = () => Object.fromEntries(T5.map(t => [t, '']));
@@ -1064,7 +1070,7 @@ function load(id) {
   catch (err) { return null; }
 }
 function note(t, ms) { $('note2').textContent = t; clearTimeout(noteT); if (t) noteT = setTimeout(() => { $('note2').textContent = ''; }, ms || 4000); }
-function tick() { $('clock').textContent = curId && started ? '시작 뒤 ' + Math.max(0, Math.floor((Date.now() - Date.parse(started)) / 60000)) + '분' : ''; }
+function tick() { $('clock').textContent = curId && started ? '시작 뒤 ' + Math.max(0, Math.floor((Date.now() - Date.parse(started)) / 60000)) + '분' + ' / 20분' : ''; }
 setInterval(tick, 10000);
 
 function commit(k) {
@@ -1079,12 +1085,16 @@ function commit(k) {
 function undo() { if (hi > 0) { hi--; sheet = JSON.parse(hs[hi]); lastKey = null; pend = null; save(); render(); } }
 function redo() { if (hi < hs.length - 1) { hi++; sheet = JSON.parse(hs[hi]); lastKey = null; pend = null; save(); render(); } }
 const filled = x => String(x == null ? '' : x).trim() !== '';
+function s5nd() {
+  const S = sheet, vals = o => Object.values(o).filter(filled).length;
+  return [vals(S.s5.no) + vals(S.s5.cat) + [S.s5.tminN, S.s5.tminC].filter(filled).length, PRACTICE ? [...log.values()].filter(r => !r.cat).length + 1 : log.size + 2];
+}
 function counts() {
   const S = sheet, vals = o => Object.values(o).filter(filled).length;
   const n = [vals(S.s1), vals(S.s2.no) + vals(S.s2.cat), Object.values(S.s3.arrows).filter(a => a && filled(a.value)).length,
     (S.s4.basis.length ? 1 : 0) + ['formula', 'sub', 'ans'].filter(k => filled(S.s4[k])).length,
-    vals(S.s5.no) + vals(S.s5.cat) + [S.s5.tminN, S.s5.tminC].filter(filled).length, vals(S.s6)];
-  const d = [6, 8, 3, 4, PRACTICE ? [...log.values()].filter(r => !r.cat).length + 1 : log.size + 2, PRACTICE ? 1 : 3];
+    s5nd()[0], vals(S.s6)];
+  const d = [6, 8, 3, 4, s5nd()[1], PRACTICE ? 1 : 3];
   [...$('tabs').children].forEach((b, i) => { b.querySelector('.n').textContent = n[i] + '/' + d[i]; });
 }
 function render() {
@@ -1116,9 +1126,9 @@ function g5cols() {
   }
 }
 function grow6() {
-  if (sec !== 6) return;
+  if (sec !== 6 && sec !== 4) return;
   const sb = $('sbody'), st = sb.scrollTop;
-  for (const t of document.querySelectorAll('.g6 textarea')) { t.style.flex = 'none'; t.style.height = '0'; t.style.height = t.scrollHeight + 4 + 'px'; t.style.flex = ''; }
+  for (const t of document.querySelectorAll(sec === 6 ? '.g6 textarea' : '.g4 textarea')) { t.style.flex = 'none'; t.style.height = '0'; t.style.height = t.scrollHeight + 4 + 'px'; t.style.flex = ''; }
   sb.scrollTop = st;
 }
 function keep(el) {
@@ -1151,6 +1161,7 @@ for (let i = 1; i <= 6; i++) { const b = document.createElement('button'); b.typ
 })();
 for (const bar of document.querySelectorAll('.syms')) for (const t of bar.dataset.k.split(' ')) {
   const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.tabIndex = -1; b.dataset.sym = t;
+  if (/^ΔS./.test(t)) { b.textContent = 'ΔS'; const s = document.createElement('span'); s.className = 'sb2'; s.textContent = t.slice(2); b.append(s); b.setAttribute('aria-label', t); }
   b.addEventListener('mousedown', e => e.preventDefault());
   b.onclick = () => {
     const box = b.closest('.sec'), f = lastField && box.contains(lastField) && lastField.tagName === 'TEXTAREA' ? lastField : box.querySelector('textarea');
@@ -1158,7 +1169,7 @@ for (const bar of document.querySelectorAll('.syms')) for (const t of bar.datase
   };
   bar.appendChild(b);
 }
-for (const el of document.querySelectorAll('#sheet [data-f]')) { el.placeholder = el.closest('.ap') ? '값' : ' '; el.autocomplete = 'off'; el.spellcheck = false; }
+for (const el of document.querySelectorAll('#sheet [data-f]')) { el.placeholder = el.closest('.ap') ? (el.dataset.f === 's3.arrows.dH.value' ? '값(부호까지)' : '값') : ' '; el.autocomplete = 'off'; el.spellcheck = false; }
 const sh = $('sheet');
 sh.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.f || !getP(el.dataset.f.split('.').slice(0, -1).join('.'))) return; setP(el.dataset.f, el.value); commit('f:' + el.dataset.f); if (el.closest('.g6')) keep(el); });
 sh.addEventListener('focusin', e => {
@@ -1198,7 +1209,7 @@ function empties() {
   const S = sheet, nb = o => Object.values(o).filter(x => !filled(x)).length;
   return [nb(S.s1), nb(S.s2.no) + nb(S.s2.cat), Object.values(S.s3.arrows).filter(a => !a || !filled(a.value)).length,
     (S.s4.basis.length ? 0 : 1) + ['formula', 'sub', 'ans'].filter(k => !filled(S.s4[k])).length,
-    (PRACTICE ? [S.s5.tminN] : [S.s5.tminN, S.s5.tminC]).filter(x => !filled(x)).length,
+    Math.max(0, s5nd()[1] - s5nd()[0]),
     (PRACTICE ? [S.s6.ga] : Object.values(S.s6)).filter(x => !filled(x)).length];
 }
 function askSubmit() {
@@ -1249,7 +1260,7 @@ if (API) {
   lock(true); gate('연결 중', '잠시 기다림');
   fetch(API + '?api=config', { credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(r => r.json()).then(c => {
     if (!c || c.ok !== true || c.mode !== (PRACTICE ? '연습' : '본평가')) return shut('지금은 열려 있지 않음', '선생님께 알림');
-    if (!PRACTICE) { if (!/^[A-Za-z0-9-]{1,40}$/.test(c.code || '')) return shut('설정 평가코드를 확인', '선생님께 알림'); window.ME2_EVAL_CODE = c.code; }
+    if (!PRACTICE) { if (!/^[A-Za-z0-9-]{1,40}$/.test(c.code || '')) return shut('평가 화면을 열 수 없음', '선생님께 알림'); window.ME2_EVAL_CODE = c.code; }
     gate(''); lock(false);
   }).catch(() => shut('연결 안 됨', '새로 고침'));
 }
@@ -1276,7 +1287,7 @@ const stamp = iso => { const d = new Date(iso); return d.getFullYear() + '-' + p
 function finishEval(body, receipt) {
   const rec = { format: 'ME2-save-1', mode: 'eval', id: body.id, code: body.code, done: true, submitted: body.submitted, receipt: String(receipt || '') };
   const id = curId; curId = '';
-  try { localStorage.setItem(skey(id), JSON.stringify(rec)); } catch (err) { note('이 PC 저장소를 못 비움 · 손 들기', 8000); }
+  try { localStorage.setItem(skey(id), JSON.stringify(rec)); } catch (err) { note('제출은 됨 · 이 PC 기록을 못 지움 · 손 들기', 8000); }
   showDone(rec);
 }
 function showDone(rec) {
@@ -1299,7 +1310,7 @@ function firstEmpty(i) {
   const box = document.querySelector('.sec[data-s="' + i + '"]'), A = sheet.s3.arrows;
   if (i === 3) { const a = Object.keys(AN).find(k => !A[k] || !filled(A[k].value)); return a ? box.querySelector(A[a] ? '[data-f="s3.arrows.' + a + '.value"]' : '.abtn[data-a="' + a + '"]') : null; }
   if (i === 4 && !sheet.s4.basis.length) return box.querySelector('[data-b]');
-  return [...box.querySelectorAll(i === 5 ? '.tline [data-f]' : '[data-f]')].find(el => !el.disabled && !el.hidden && !filled(el.value)) || null;
+  return [...box.querySelectorAll('[data-f]')].find(el => !el.disabled && !el.hidden && !filled(el.value)) || null;
 }
 $('cfn').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -1332,7 +1343,7 @@ for (const h in HX) {
 }
 const gx = h => GP.l + (svg.clientWidth - GP.l - GP.r) * HX[h];
 const gbot = () => svg.clientHeight - GP.b - GP.top;
-const gy = lv => gbot() - (gbot() - GP.top) * lv / 100;
+const gy = lv => gbot() - (gbot() - GP.t) * lv / 100;
 function cpts(X, Y, T, w) {
   const out = [];
   for (let x = GP.l + 2; x < X.R; x += 6) out.push([x, Y.R]);
@@ -1346,29 +1357,30 @@ function cpts(X, Y, T, w) {
 function drawGraph() {
   const w = svg.clientWidth, h0 = svg.clientHeight;
   if (sec !== 3 || !w || !h0) return;
-  const fs = parseFloat(getComputedStyle(svg).fontSize), lh = Math.ceil(fs * 1.45);
+  const fs = parseFloat(getComputedStyle(svg).fontSize), lh = Math.ceil(fs * 1.35);
   GP.l = Math.ceil(fs * 1.2) + 16;
   for (const h in HX) G.lab[h].classList.remove('on');
-  const tlen = t => t.getComputedTextLength(), LC = h => G.lab[h].children, lb = [], lrow = {};
+  const tlen = t => t.getComputedTextLength(), LC = h => G.lab[h].children, lb = [], lrow = {}, lcx = {};
   for (const h of ['TSn', 'TSc']) { LC(h)[1].textContent = '촉매 ' + (h === 'TSn' ? '없음' : '있음'); LC(h)[2].textContent = ''; }
-  if (gx('TSc') - gx('TSn') - (tlen(LC('TSn')[1]) + tlen(LC('TSc')[1])) / 2 < 8) for (const h of ['TSn', 'TSc']) { LC(h)[1].textContent = '촉매'; LC(h)[2].textContent = h === 'TSn' ? '없음' : '있음'; }
-  const lfree = (r, a, b) => !lb.some(p => p[0] === r && a < p[2] + 8 && p[1] < b + 8);
+  const tgap = gx('TSc') - gx('TSn') - (tlen(LC('TSn')[1]) + tlen(LC('TSc')[1])) / 2, tsp = tgap < 8 ? Math.ceil((8 - tgap) / 2) : 0;
+  if (tsp > 6) for (const h of ['TSn', 'TSc']) { LC(h)[1].textContent = '촉매'; LC(h)[2].textContent = h === 'TSn' ? '없음' : '있음'; }
+  const lfree = (r, a, b) => !lb.some(p => p[0] === r && a < p[2] + 8 && p[1] < b + 8), NG = [0, 2, -2, 4, -4, 6, -6];
+  const cx = (h, wd) => Math.max(GP.l + 10 + wd / 2, Math.min(w - 6 - wd / 2, gx(h))), inW = (a, b) => a >= GP.l + 9 && b <= w - 4;
   for (const h of ['R', 'P', 'TSn', 'TSc']) {
-    const bs = [...LC(h)].filter(t => t.textContent).map(t => [gx(h) - tlen(t) / 2, gx(h) + tlen(t) / 2]);
-    let r = 0; while (!bs.every((b, i) => lfree(r + i, b[0], b[1]))) r++;
-    bs.forEach((b, i) => lb.push([r + i, b[0], b[1]])); lrow[h] = r;
+    const ts = [...LC(h)].filter(t => t.textContent), ws = ts.map(tlen), d0 = ts.map((t, i) => (i === 1 && tsp <= 6 && h[0] === 'T' ? (h === 'TSn' ? -tsp : tsp) : 0));
+    let r = 0, ds;
+    for (;; r++) { ds = ts.map((t, i) => (d0[i] ? [d0[i]] : NG).find(d => { const a = cx(h, ws[i]) - ws[i] / 2 + d, b = a + ws[i]; return inW(a, b) && lfree(r + i, a, b); })); if (ds.every(d => d != null) || r > 5) break; }
+    ds = ds.map(d => d || 0); ts.forEach((t, i) => lb.push([r + i, cx(h, ws[i]) - ws[i] / 2 + ds[i], cx(h, ws[i]) + ws[i] / 2 + ds[i]])); lrow[h] = r; lcx[h] = ts.map((t, i) => cx(h, ws[i]) + ds[i]);
   }
-  const nr = Math.max(...lb.map(p => p[0])) + 1, xw = tlen(G.xlab), xc = (GP.l + w - GP.r) / 2;
-  let xl = [...Array(nr).keys()].find(r => lfree(r, w - 4 - xw, w - 4)), xmid = false;
-  if (xl == null) { xmid = lfree(0, xc - xw / 2, xc + xw / 2); xl = xmid ? 0 : nr; }
-  GP.b = (Math.max(nr - 1, xl) + 1) * lh + 8;
+  const nr = Math.max(...lb.map(p => p[0])) + 1, bandB = 4 + nr * lh;
+  GP.b = lh + 8; GP.t = bandB + 28;
   const L = sheet.s3.levels, X = {}, Y = {}, ax = h0 - GP.b, a0 = document.activeElement;
   const act = pend && pend.from ? pend.from : a0 && a0.closest && a0.closest('#g3 .hd') ? a0.dataset.h : '';
   for (const h in HX) { X[h] = gx(h); Y[h] = gy(L[h]); }
   G.yax.setAttribute('d', 'M' + GP.l + ' ' + ax + ' V4 M' + (GP.l - 6) + ' 14 L' + GP.l + ' 4 L' + (GP.l + 6) + ' 14');
   G.xax.setAttribute('d', 'M' + GP.l + ' ' + ax + ' H' + (w - 4) + ' M' + (w - 14) + ' ' + (ax - 6) + ' L' + (w - 4) + ' ' + ax + ' L' + (w - 14) + ' ' + (ax + 6));
   [...G.ylab.children].forEach((t, i) => { t.setAttribute('x', (GP.l - 8) / 2); t.setAttribute('y', 8 + fs + i * lh); });
-  G.xlab.setAttribute('text-anchor', xmid ? 'middle' : 'end'); G.xlab.setAttribute('x', xmid ? xc : w - 4); G.xlab.setAttribute('y', ax + 6 + fs + xl * lh);
+  G.xlab.setAttribute('x', w - 4); G.xlab.setAttribute('y', ax + 6 + fs);
   const seg = (x0, y0, x1, y1) => ' C' + (x0 + x1) / 2 + ' ' + y0 + ' ' + (x0 + x1) / 2 + ' ' + y1 + ' ' + x1 + ' ' + y1;
   const curve = T => 'M' + (GP.l + 2) + ' ' + Y.R + ' H' + X.R + seg(X.R, Y.R, X[T], Y[T]) + seg(X[T], Y[T], X.P, Y.P) + ' H' + (w - GP.r);
   G.cN.setAttribute('d', curve('TSn')); G.cC.setAttribute('d', curve('TSc'));
@@ -1377,8 +1389,9 @@ function drawGraph() {
     H.g.setAttribute('transform', 'translate(' + X[h] + ' ' + Y[h] + ')'); H.g.setAttribute('aria-valuenow', L[h]);
     H.g.classList.toggle('sel', !!pend && pend.from === h);
     G.lab[h].classList.toggle('on', h === act);
-    [...G.lab[h].children].forEach((t, i) => { t.setAttribute('x', X[h]); t.setAttribute('y', ax + 6 + fs + (lrow[h] + i) * lh); });
-    G.gd[h].setAttribute('d', 'M' + X[h] + ' ' + (Y[h] + 24) + ' V' + ax);
+    [...G.lab[h].children].forEach((t, i) => { t.setAttribute('x', lcx[h][i] != null ? lcx[h][i] : X[h]); t.setAttribute('y', 2 + fs + (lrow[h] + i) * lh); });
+    const gs = 6 + (Math.max(-1, ...lb.filter(p => p[1] - 3 < X[h] && X[h] < p[2] + 3).map(p => p[0])) + 1) * lh;
+    G.gd[h].setAttribute('d', Y[h] - 24 > gs + 4 ? 'M' + X[h] + ' ' + gs + ' V' + (Y[h] - 24) : '');
   }
   const bx = (x0, y0, x1, y1) => ({ x0, y0, x1, y1 }), hitB = (p, q) => p.x0 < q.x1 && q.x0 < p.x1 && p.y0 < q.y1 && q.y0 < p.y1;
   const dots = Object.keys(HX).map(h => bx(X[h] - 15, Y[h] - 24, X[h] + 15, Y[h] + 24)), lines = [], put = [];
@@ -1404,7 +1417,7 @@ function drawGraph() {
     let best = null;
     [mid, mid - th, mid + th, l.top - th / 2 - 4, l.bot + th / 2 + 4, mid - 2 * th, mid + 2 * th].forEach((cy, i) => [left, !left].forEach((lf, j) => {
       const x0 = lf ? l.x - 8 - tw : l.x + 8, b = bx(x0, cy - th / 2, x0 + tw, cy + th / 2);
-      const hard = b.x0 < GP.l + 2 || b.x1 > w - 2 || b.y0 < 2 || b.y1 > ax - 2 || dots.some(d => hitB(b, d)) || segs.some(d => hitB(b, d)) || put.some(d => hitB(b, d));
+      const hard = b.x0 < GP.l + 2 || b.x1 > w - 2 || b.y0 < bandB + 2 || b.y1 > ax - 2 || dots.some(d => hitB(b, d)) || segs.some(d => hitB(b, d)) || put.some(d => hitB(b, d));
       const sc = (hard ? 1e6 : 0) + cv.filter(([x, y]) => x > b.x0 - 2 && x < b.x1 + 2 && y > b.y0 - 2 && y < b.y1 + 2).length * 100 + i * 2 + j;
       if (!best || sc < best.sc) best = { sc, b };
     }));
@@ -1441,7 +1454,7 @@ svg.addEventListener('pointerdown', e => {
 });
 svg.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
-  const y = e.clientY - svg.getBoundingClientRect().top - drag.dy, lv = Math.round(Math.max(0, Math.min(100, (gbot() - y) / (gbot() - GP.top) * 100)));
+  const y = e.clientY - svg.getBoundingClientRect().top - drag.dy, lv = Math.round(Math.max(0, Math.min(100, (gbot() - y) / (gbot() - GP.t) * 100)));
   if (lv !== sheet.s3.levels[drag.h]) { sheet.s3.levels[drag.h] = lv; drawGraph(); }
 });
 const endDrag = e => { if (drag && e.pointerId === drag.id) { drag = null; commit(null); } };
