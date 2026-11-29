@@ -276,6 +276,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 .rt tr.sub td { font-weight: 700; padding-top: 3px; }
 .yes { color: var(--go); font-weight: 700; background: #e6fcf5; border-radius: 6px; padding: 0 4px; }
 .yes, #rc3 .no, .rt .nw { white-space: nowrap; }
+#rc3 .no.wb { white-space: normal; }
 .no { color: var(--mark); font-weight: 700; background: #fff5f5; border-radius: 6px; padding: 0 4px; }
 .big1 { font-size: 1.15em; font-weight: 700; }
 @media (max-height: 620px) { #res { padding-top: 4px; gap: 4px; } .rcol { gap: 4px; } .rbox { padding: 1px 8px 2px; } .rt tr.sub td { padding-top: 1px; } .rhead button { min-height: 48px; } }
@@ -341,7 +342,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #lab.s4 #figs > :is(#boxwrap, .lrow, #histh, #histwrap, .notes:not(#g4n)), #lab.s5 #figs > :is(#histh, #histwrap, .notes), #lab.s5 #wq { display: none; }
 .lrow { display: flex; align-items: center; gap: 6px 12px; }
 .lrow .legend { flex: 1; }
-#lab:not(.s4) #tail { visibility: hidden; }
+#lab:not(.s4) #tail { display: none; }
 #lab.s4 #g4q[aria-expanded="true"] ~ :is(#lh, #logwrap) { display: none; }
 #lab.s45.calcon #figs > :not(#calc, #lh, #logwrap) { display: none; }
 #lab.s45.calcon #figs > #lh, #lab.s45.calcon #figs > #logwrap { visibility: visible; }
@@ -376,7 +377,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   </div>
   <div id="p1">
     <h2>연습</h2>
-    <p>· 학번을 넣지 않음<br>· 연습 조건은 본평가와 다름<br>· 제출하면 칸마다 맞음 · 틀림이 나옴</p>
+    <p>· 학번을 넣지 않음<br>· 연습 조건은 연습마다 새로 정해짐<br>· 본평가 조건은 평가 때 학번으로 정해짐<br>· 제출하면 칸마다 맞음 · 틀림이 나옴</p>
     <button id="pgo" type="button" class="go">연습 시작</button>
   </div>
 </section>
@@ -1069,7 +1070,7 @@ function check() {
   if ($('go').disabled) return;
   const id = M.normId($('sid').value);
   if (!id) { $('msg').textContent = '학번 입력 필요'; return; }
-  if (!/^\d{4,5}$/.test(id)) { $('msg').textContent = '학번은 숫자로(예: 2301)'; return; }
+  if (!/^\d{4,5}$/.test(id)) { $('msg').textContent = '학번은 숫자 4~5자리(예: 2301)'; return; }
   pendId = id; $('msg').textContent = ''; $('idbig').textContent = id; $('s1').hidden = true; $('s2').hidden = false; $('ok').focus();
 }
 function reenter() { $('s2').hidden = true; $('s1').hidden = false; $('sid').focus(); $('sid').select(); }
@@ -1562,7 +1563,7 @@ for (const h in HX) {
 for (const a in AN) {
   const g = mk('g', { class: 'ar' }), col = ACOL[a];
   G.ar[a] = { g, guide: mk('path', { stroke: col, 'stroke-width': 2, 'stroke-dasharray': '4 4', fill: 'none' }, g), line: mk('path', { class: 'al', stroke: col, 'stroke-width': 3, fill: 'none' }, g),
-    head: mk('path', { fill: col }, g), bg: mk('rect', { fill: '#fff', rx: 4 }, g), txt: mk('text', { style: 'fill:' + col }, g) };
+    head: mk('path', { fill: col }, g), bg: mk('rect', { fill: '#fff', rx: 4 }, g), txt: mk('text', { style: 'fill:' + col }, g), lead: mk('path', { stroke: col, 'stroke-width': 2, 'stroke-dasharray': '1 4', 'stroke-linecap': 'round', fill: 'none' }, g) };
 }
 for (const h in HX) {
   const g = mk('g', { class: 'hd', tabindex: 0, 'data-h': h, role: 'slider', 'aria-label': HN[h], 'aria-valuemin': 0, 'aria-valuemax': 100 });
@@ -1636,22 +1637,44 @@ function drawGraph() {
   }
   const hseg = (xa, xb, y) => bx(Math.min(xa, xb), y - 3, Math.max(xa, xb), y + 3);
   const segs = lines.map(l => bx(l.x - 5, l.top - 2, l.x + 5, l.bot + 2)).concat(lines.flatMap(l => [hseg(X[l.r.from], l.x, l.y0), hseg(l.x, X[l.r.to], l.y1)])), cv = lines.length ? cpts(X, Y, 'TSn', w).concat(cpts(X, Y, 'TSc', w)) : [];
-  for (const l of lines) {
-    const A = G.ar[l.a]; A.txt.textContent = l.r.value;
-    if (!filled(l.r.value)) { A.bg.setAttribute('width', 0); continue; }
+  const cl = (v, a, z) => Math.max(a, Math.min(z, v)), ring = Object.keys(HX).flatMap(h => [bx(X[h] - 13, Y[h] - 13, X[h] + 13, Y[h] + 13), bx(X[h] - 7, Y[h] - 24, X[h] + 7, Y[h] + 24)]), lds = [];
+  const lead = (b, l, i, soft) => {
+    if (Math.hypot(Math.max(b.x0 - l.x, l.x - b.x1, 0), Math.max(b.y0 - l.bot, l.top - b.y1, 0)) <= 20) return '';
+    const n0 = lines.length, ob = ring.concat(put, lds, segs.filter((q, k) => k !== i && (soft ? k < n0 : k !== n0 + 2 * i && k !== n0 + 2 * i + 1))), mid = (l.top + l.bot) / 2;
+    for (const qy of l.bot - l.top > 12 ? [cl((b.y0 + b.y1) / 2, l.top + 4, l.bot - 4), mid, l.top + 6, l.bot - 6] : [mid]) {
+      const px = cl(l.x, b.x0, b.x1), py = cl(qy, b.y0, b.y1), n = Math.ceil(Math.hypot(l.x - px, qy - py) / 3);
+      if (Math.abs(l.x - px) < 6) continue;
+      let ok = true;
+      for (let k = 1; k < n && ok; k++) { const x = px + (l.x - px) * k / n, y = py + (qy - py) * k / n; ok = !ob.some(q => x > q.x0 && x < q.x1 && y > q.y0 && y < q.y1); }
+      if (ok) return [px, py, qy, n];
+    }
+    return null;
+  };
+  lines.forEach((l, li) => {
+    const A = G.ar[l.a]; A.txt.textContent = l.r.value; A.lead.setAttribute('d', '');
+    if (!filled(l.r.value)) { A.bg.setAttribute('width', 0); return; }
     A.txt.setAttribute('x', 0); A.txt.setAttribute('y', 0);
     const bb = A.txt.getBBox(), tw = bb.width + 8, th = bb.height + 4, mid = (l.y0 + l.y1) / 2, left = l.x <= X[l.r.to];
     let best = null;
-    [mid, mid - th, mid + th, l.top - th / 2 - 4, l.bot + th / 2 + 4, mid - 2 * th, mid + 2 * th].forEach((cy, i) => [left, !left].forEach((lf, j) => {
-      const x0 = lf ? l.x - 8 - tw : l.x + 8, b = bx(x0, cy - th / 2, x0 + tw, cy + th / 2);
-      const hard = b.x0 < GP.l + 2 || b.x1 > w - 2 || b.y0 < bandB + 2 || b.y1 > ax - 2 || dots.some(d => hitB(b, d)) || segs.some(d => hitB(b, d)) || put.some(d => hitB(b, d));
-      const sc = (hard ? 1e6 : 0) + cv.filter(([x, y]) => x > b.x0 - 2 && x < b.x1 + 2 && y > b.y0 - 2 && y < b.y1 + 2).length * 100 + i * 2 + j;
-      if (!best || sc < best.sc) best = { sc, b };
-    }));
+    const tryB = (x0, cy, k) => {
+      const b = bx(x0, cy - th / 2, x0 + tw, cy + th / 2);
+      const hard = b.x0 < GP.l + 2 || b.x1 > w - 2 || b.y0 < bandB + 2 || b.y1 > ax - 2 || dots.some(d => hitB(b, d)) || segs.some(d => hitB(b, d)) || put.some(d => hitB(b, d)) || lds.some(d => hitB(b, d));
+      let ld = hard ? null : lead(b, l, li, false), pen = 0;
+      if (!hard && ld === null) { ld = lead(b, l, li, true); pen = ld === null ? 5000 : 2000; }
+      const sc = (hard ? 1e6 : pen) + cv.filter(([x, y]) => x > b.x0 - 2 && x < b.x1 + 2 && y > b.y0 - 2 && y < b.y1 + 2).length * 100 + k;
+      if (!best || sc < best.sc) best = { sc, b, ld };
+    };
+    [mid, mid - th, mid + th, l.top - th / 2 - 4, l.bot + th / 2 + 4, mid - 2 * th, mid + 2 * th].forEach((cy, i) => [left, !left].forEach((lf, j) => tryB(lf ? l.x - 8 - tw : l.x + 8, cy, i * 2 + j)));
+    if (best.sc >= 1e6) [Y[l.r.to], Y[l.r.from], mid - th / 2, mid + th / 2, mid - 1.5 * th, mid + 1.5 * th, mid - 3 * th, mid + 3 * th, l.top - th, l.bot + th].forEach(cy =>
+      [X[l.r.to] + 17, X[l.r.to] - 17 - tw, X[l.r.from] + 17, X[l.r.from] - 17 - tw, l.x - 8 - tw, l.x + 8, w - 2 - tw, GP.l + 2].forEach(x0 => tryB(x0, cy, 20 + Math.round(Math.abs(x0 + tw / 2 - l.x) + Math.max(0, l.top - cy, cy - l.bot)))));
     put.push(best.b);
     A.bg.setAttribute('x', best.b.x0); A.bg.setAttribute('y', best.b.y0); A.bg.setAttribute('width', tw); A.bg.setAttribute('height', th);
     A.txt.setAttribute('x', best.b.x0 + 4 - bb.x); A.txt.setAttribute('y', best.b.y0 + 2 - bb.y);
-  }
+    if (!best.ld) return;
+    const [px, py, qy, n] = best.ld;
+    A.lead.setAttribute('d', 'M' + px + ' ' + py + ' L' + l.x + ' ' + qy);
+    for (let k = 0; k <= n; k++) { const x = px + (l.x - px) * k / n, y = py + (qy - py) * k / n; lds.push(bx(x - 2, y - 2, x + 2, y + 2)); }
+  });
 }
 new ResizeObserver(drawGraph).observe(svg);
 svg.addEventListener('focusin', drawGraph); svg.addEventListener('focusout', () => requestAnimationFrame(drawGraph));
@@ -1673,18 +1696,35 @@ for (const b of document.querySelectorAll('.abtn')) b.onclick = () => { pend = p
 for (const b of document.querySelectorAll('.adel')) b.onclick = () => { sheet.s3.arrows[b.dataset.a] = null; pend = null; commit(null); };
 svg.addEventListener('pointerdown', e => {
   const g = e.target.closest('.hd'); if (!g) return;
-  e.preventDefault(); g.focus();
+  e.preventDefault(); g.focus({ preventScroll: true });
   const h = g.dataset.h;
   if (pend) { pickH(h); return; }
-  drag = { h, id: e.pointerId, dy: e.clientY - svg.getBoundingClientRect().top - gy(sheet.s3.levels[h]) };
+  drag = { h, id: e.pointerId, y: e.clientY, off: e.clientY - svg.getBoundingClientRect().top - gy(sheet.s3.levels[h]), raf: 0, acc: 0, t: 0 };
+  drag.lo = drag.hi = e.clientY - drag.off;
   svg.setPointerCapture(e.pointerId);
 });
+function dstep() {
+  if (!drag) return;
+  drag.raf = 0;
+  const sb = $('sbody'), vt = sb.getBoundingClientRect().top + sb.clientTop, vb = vt + sb.clientHeight, y = drag.y, s0 = sb.scrollTop, now = performance.now(), top = () => svg.getBoundingClientRect().top;
+  const lo = Math.min(vt + 14, drag.lo), hi = Math.max(vb - 14, drag.hi), dir = y > vb ? 1 : y < vt ? -1 : 0;
+  const room = dir > 0 ? top() + gy(0) - hi : dir < 0 ? lo - top() - gy(100) : 0;
+  if (room >= 1) {
+    drag.acc += sb.clientHeight / 4 * Math.min(50, drag.t ? now - drag.t : 0) / 1000;
+    const v = Math.min(Math.trunc(drag.acc), Math.ceil(room)); drag.acc -= Math.trunc(drag.acc);
+    if (v) { sb.scrollTop += dir * v; more(); }
+    if (!v || sb.scrollTop !== s0) { drag.t = now; drag.raf = requestAnimationFrame(dstep); }
+  } else { drag.acc = 0; drag.t = 0; }
+  const d = Math.max(lo, Math.min(hi, y - drag.off)), ty = d - top(), lv = Math.round(Math.max(0, Math.min(100, (gbot() - ty) / (gbot() - GP.t) * 100)));
+  drag.lo = Math.min(vt + 14, Math.max(drag.lo, d)); drag.hi = Math.max(vb - 14, Math.min(drag.hi, d));
+  if (lv !== sheet.s3.levels[drag.h]) { sheet.s3.levels[drag.h] = lv; drawGraph(); }
+}
 svg.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
-  const y = e.clientY - svg.getBoundingClientRect().top - drag.dy, lv = Math.round(Math.max(0, Math.min(100, (gbot() - y) / (gbot() - GP.t) * 100)));
-  if (lv !== sheet.s3.levels[drag.h]) { sheet.s3.levels[drag.h] = lv; drawGraph(); }
+  drag.y = e.clientY;
+  if (!drag.raf) dstep();
 });
-const endDrag = e => { if (drag && e.pointerId === drag.id) { drag = null; commit(null); } };
+const endDrag = e => { if (drag && e.pointerId === drag.id) { cancelAnimationFrame(drag.raf); drag = null; commit(null); } };
 svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag);
 svg.addEventListener('keydown', e => {
   const g = e.target.closest && e.target.closest('.hd'); if (!g) return;
@@ -1880,14 +1920,14 @@ function showResult(body, k, rc, again) {
   const fr = (a, b) => '<span class="fr"><span>' + escH(a) + '</span><span>' + escH(b) + '</span></span>';
   const rd = j.rd ? (j.rd.raw4 ? fr(j.rd.raw4[0], j.rd.raw4[1]) + ' · ' + fr(j.rd.raw4[2], j.rd.raw4[3]) : j.rd.op === '나눗셈' ? fr(j.rd.aw, j.rd.bw) : '<span class="nw">' + escH(j.rd.aw + ' ' + (j.rd.op === '모름' ? psym(sh.s4.sub) : { 뺄셈: '−', 곱셈: '×', 덧셈: '+' }[j.rd.op] || j.rd.op) + ' ' + j.rd.bw) + '</span>') : filled(sh.s4.sub) ? '두 수를 못 읽음' : '—';
   const tm = k.answers.Tmin_screen.no_cat, w4 = pbad4(j), pm = pmemo(j.memo, w4);
-  const b4 = f => filled(sh.s4[f]) ? '' : no('빈 칸');
-  const e2 = (filled(sh.s4.formula) ? '' : tr('식', '—', b4('formula'))) + tr('대입의 두 수', rd, w4 ? no(w4 === '나눗셈으로' ? '나눗셈으로 써야 함' : w4) : j.memo.includes('식 칸의 대입 수로 봄') ? yes('식 칸에서 읽음') : b4('sub') || (!j.rd ? no('못 읽음') : '')) + tr('다시 계산한 값', j.recalc === null || w4 ? '—' : String(+j.recalc.toFixed(4)), '') + tr('내 답', my(sh.s4.ans), b4('ans'))
+  const b4 = f => filled(sh.s4[f]) ? '' : no('빈 칸'), no2 = (a, b) => '<span class="no wb"><span class="nw">✗ ' + escH(a) + '</span> <span class="nw">' + escH(b) + '</span></span>';
+  const e2 = (filled(sh.s4.formula) ? '' : tr('식', '—', b4('formula'))) + tr('대입의 두 수', rd, w4 ? (w4 === '나눗셈으로' ? no2('나눗셈으로', '써야 함') : no2('나누는', '순서 반대')) : j.memo.includes('식 칸의 대입 수로 봄') ? yes('식 칸에서 읽음') : b4('sub') || (!j.rd ? no('못 읽음') : '')) + tr('다시 계산한 값', j.recalc === null || w4 ? '—' : String(+j.recalc.toFixed(4)), '') + tr('내 답', my(sh.s4.ans), b4('ans'))
     + tr('<span class="nw">±2 % 안</span>', j.recalc === null || w4 || !filled(sh.s4.ans) ? '—' : j.inRange ? yes('맞음') : no('틀림'), '') + (pm ? '<tr><td>메모</td><td colspan="2">' + escH(pm) + '</td></tr>' : '')
     + tr('최저 온도(촉매 없음)', my(sh.s5.tminN), j.minN ? yes('맞음') : no(filled(sh.s5.tminN) ? '틀림' : '빈 칸') + ' · 화면 ' + shown(tm == null ? '없음' : tm + ' K'));
   $('rc1').innerHTML = box('요소 1 = [1]~[3] · 틀린 칸 ' + j.E, '<div class="big1">판정: ' + escH(e1t) + '</div>') + box('[1] 반응 조건', '<table class="rt">' + s1 + '</table>') + box('[3] 그래프 표시 셋 · 높낮이', '<table class="rt">' + gm + '</table>');
   $('rc2').innerHTML = box('[2] 기준 온도 측정값', '<table class="rt">' + s2 + '</table>');
   $('rc3').innerHTML = box('요소 2 = [4] 속도 증가비 · [5] 최저 온도', '<table class="rt">' + e2 + '</table>')
-    + '<p>· (가) 는 선생님이 읽고 판정함 · 연습 결과에 안 나옴</p>'
+    + '<p>· [6] (가) 는 연습 학습지 「스스로 점검」 에서 봄</p>'
     + (rc === null ? '' : '<p>' + (rc ? '· 접수 ' + escH(rc) : '· 제출이 닿지 않음 · 결과 화면은 그대로 보임') + '</p>');
   ovl('sf', false); for (const b of ['calcbtn', 'home']) $(b).hidden = true; $('clock').textContent = '';
   const nx = $('res').querySelectorAll('.no').length;
