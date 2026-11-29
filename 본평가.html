@@ -237,6 +237,14 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #done dt { color: var(--sub); }
 #done dd { margin: 0; font-weight: 700; }
 #done .hand { font-size: 1.3em; font-weight: 700; margin: 0; color: var(--pri2); }
+.tk { margin: 0 0 12px; padding: 8px 18px 10px; border: 2px dashed var(--line2); border-radius: 14px; background: var(--panel); }
+.tk h3 { font-size: 1.1em; margin: 0 0 6px; text-align: center; }
+#done .tk dl, .tk dl { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 4px 18px; margin: 0; font-size: 1.15em; text-align: left; }
+.tk dt { color: var(--sub); }
+.tk dd { margin: 0; font-weight: 700; }
+.tk .ck { font-size: 1.5em; line-height: 1.1; letter-spacing: 0.3em; color: var(--pri2); }
+#nk { min-height: 56px; margin-top: 12px; padding: 4px 22px; font-size: 1.15em; }
+#nk2 { display: block; min-height: 48px; margin: 8px auto 0; padding: 4px 22px; }
 
 @media (prefers-reduced-motion: reduce) { button, input, textarea { transition: none; } button:not(:disabled):active { transform: none; } }
 @media (max-height: 740px) {
@@ -491,8 +499,9 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 </main>
 <section id="done" hidden>
   <h2>✓ 제출됨</h2>
-  <dl><dt>학번</dt><dd id="d-id"></dd><dt>제출 시각</dt><dd id="d-t"></dd><dt>접수 번호</dt><dd id="d-r"></dd></dl>
+  <div class="tk"><h3>확인 티켓에 옮겨 적음</h3><dl><dt>입력한 학번</dt><dd id="d-id"></dd><dt>접수 번호</dt><dd id="d-r"></dd><dt>제출 시각</dt><dd id="d-t"></dd><dt>걸린 시간</dt><dd id="d-el"></dd><dt>확인 코드</dt><dd id="d-ck" class="ck"></dd></dl></div>
   <p class="hand">손을 들어 선생님께 알림</p>
+  <button type="button" id="nk" class="go">티켓 다 적었음 → 다음 학생</button>
 </section>
 <div id="cf" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="cfh">
   <h2 id="cfh">제출 확인</h2>
@@ -505,7 +514,13 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   <p id="sft"></p>
   <div class="row" id="sfrow"><button type="button" id="sfre" class="go">다시 보내기</button><button type="button" id="sfsave">이 PC 에 파일로 저장</button></div>
   <p id="sfok"></p>
+  <div class="tk" id="sftk" hidden><h3>확인 티켓에 옮겨 적음</h3><dl><dt>입력한 학번</dt><dd id="k-id"></dd><dt>제출 시각</dt><dd id="k-t"></dd><dt>걸린 시간</dt><dd id="k-el"></dd><dt>확인 코드</dt><dd id="k-ck" class="ck"></dd></dl><button type="button" id="nk2" class="go">티켓 다 적었음 → 다음 학생</button></div>
   <button type="button" id="sfback">돌아가서 더 쓰기</button>
+</div></div>
+<div id="nkd" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="nkh">
+  <h2 id="nkh">티켓에 다 적었나요?</h2>
+  <p class="warn">· 이 PC 에 남은 이 학생 기록을 지움 · 이 화면은 다시 볼 수 없음<br>· 다음 학생은 학번 입력부터 시작</p>
+  <div class="row"><button type="button" id="nkback">취소</button><button type="button" id="nkgo" class="go">확인</button></div>
 </div></div>
 
 <div id="bad"></div>
@@ -854,7 +869,7 @@ function begin() {
   $('i-dh').textContent = '−' + (-v.dH); $('i-ean').textContent = v.EaN; $('i-eac').textContent = v.EaC;
   $('i-tobs').textContent = v.tObs; $('i-tg').textContent = v.target.toFixed(2); $('i-tref').textContent = v.Tref;
   s = null; sv = null; selT = 0; selCat = false; rate = 0; finishing = false; fresh = true; got = false; log.clear();
-  curId = id; sheet = blank(); started = new Date().toISOString(); sec = 1;
+  curId = id; sheet = blank(); started = new Date().toISOString(); sec = 1; try { const a = JSON.parse(localStorage.getItem(SEAT) || '[]'); if (!a.includes(id)) localStorage.setItem(SEAT, JSON.stringify(a.concat(id))); } catch (err) { }
   if (old) { sheet = old.sheet; started = old.started || started; for (const r of old.runs || []) log.set(r.T + (r.cat ? '+' : '-'), { T: r.T, cat: r.cat, aa: r.aa, nB: r.nB, times: r.times || 1 }); }
   hs = [JSON.stringify(sheet)]; hi = 0; lastKey = null; pend = null; drawLog();
   $('start').hidden = true; $('s2').hidden = true; $('s1').hidden = PRACTICE; $('lab').hidden = false; $('home').hidden = PRACTICE; $('calcbtn').hidden = false;
@@ -1273,7 +1288,7 @@ function doSubmit() {
 }
 async function send() {
   if (sending || !curId) return;
-  sending = true; lastBody = payload();
+  sending = true; lastBody = payload(); lastBody.check = ckCode(lastBody); $('sftk').hidden = true;
   $('sfh').textContent = '보내는 중'; $('sft').textContent = '잠시 기다림'; $('sfrow').hidden = true; $('sfback').hidden = true; $('sfok').textContent = ''; ovl('sf', true);
   try { const o = await post(lastBody); sending = false; ovl('sf', false); finishEval(lastBody, o.receipt); }
   catch (err) {
@@ -1285,7 +1300,7 @@ async function send() {
 const pad2 = n => String(n).padStart(2, '0');
 const stamp = iso => { const d = new Date(iso); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); };
 function finishEval(body, receipt) {
-  const rec = { format: 'ME2-save-1', mode: 'eval', id: body.id, code: body.code, done: true, submitted: body.submitted, receipt: String(receipt || '') };
+  const rec = { format: 'ME2-save-1', mode: 'eval', id: body.id, code: body.code, done: true, submitted: body.submitted, receipt: String(receipt || ''), started: body.started, check: body.check };
   const id = curId; curId = '';
   try { localStorage.setItem(skey(id), JSON.stringify(rec)); } catch (err) { note('제출은 됨 · 이 PC 기록을 못 지움 · 손 들기', 8000); }
   showDone(rec);
@@ -1296,14 +1311,53 @@ function showDone(rec) {
   for (const id of ['calcbtn', 'home']) $(id).hidden = true;
   $('clock').textContent = ''; $('lab').hidden = true; $('start').hidden = true;
   $('d-id').textContent = rec.id; $('d-t').textContent = stamp(rec.submitted); $('d-r').textContent = rec.receipt || '';
-  $('done').hidden = false;
+  $('done').hidden = false; tk('d-', rec); $('d-r').textContent = rec.receipt || '없음'; doneId = rec.id; $('nk').focus();
+}
+let doneId = '';
+const SEAT = 'ME2-seat:' + window.ME2_EVAL_CODE;
+function tk(p, b) {
+  const s = Math.floor((Date.parse(b.submitted) - Date.parse(b.started)) / 1000);
+  $(p + 'id').textContent = b.id; $(p + 't').textContent = stamp(b.submitted);
+  $(p + 'el').textContent = s >= 0 ? Math.floor(s / 60) + '분 ' + s % 60 + '초' : '';
+  $(p + 'ck').textContent = b.check || '';
+}
+function nextGo() {
+  ovl('nkd', false);
+  if (curId) { ovl('sf', false); showDone({ id: curId, submitted: lastBody.submitted, started, check: lastBody.check, receipt: '' }); }
+  let ids = []; try { ids = JSON.parse(localStorage.getItem(SEAT) || '[]'); } catch (err) { }
+  try { for (const i of [doneId].concat(ids)) localStorage.removeItem(skey(i)); localStorage.removeItem(SEAT); } catch (err) { note('이 PC 기록을 못 지움 · 손 들기', 8000); }
+  doneId = ''; pendId = '';
+  for (const k of ['d-id', 'd-t', 'd-r', 'd-el', 'd-ck']) $(k).textContent = '';
+  $('done').hidden = true; $('who').textContent = ''; $('msg').textContent = ''; $('idbig').textContent = ''; $('sid').value = '';
+  $('s2').hidden = true; $('s1').hidden = false; $('start').hidden = false; $('sid').focus();
+}
+$('nk').onclick = $('nk2').onclick = () => { ovl('sf', false); ovl('nkd', true); $('nkback').focus(); };
+$('nkback').onclick = () => { ovl('nkd', false); if (curId) ovl('sf', true); }; $('nkgo').onclick = nextGo;
+function ckCode(b) {
+  const g = (x, ...ks) => ks.reduce((y, k) => (y && typeof y === 'object' ? y[k] : undefined), x), v = x => (x === undefined || x === null ? '' : String(x));
+  const S = g(b, 'sheet'), f = (...ks) => v(g(S, ...ks)), list = x => (Array.isArray(x) ? x : []);
+  const t5 = side => Object.keys(g(S, 's5', side) || {}).sort((x, y) => x - y).map(k => [k, f('s5', side, k)]);
+  const arrow = k => { const w = g(S, 's3', 'arrows', k); return w ? [v(g(w, 'from')), v(g(w, 'to')), v(g(w, 'value'))] : null; };
+  const line = JSON.stringify([v(g(b, 'id')), v(g(b, 'code')),
+    ['dH', 'EaN', 'EaC', 'tObs', 'target', 'Tref'].map(k => f('s1', k)),
+    ['no', 'cat'].map(side => ['aa', 'eff', 'nB', 'ratio'].map(k => f('s2', side, k))),
+    ['R', 'P', 'TSn', 'TSc'].map(k => f('s3', 'levels', k)), ['EaN', 'EaC', 'dH'].map(arrow),
+    list(g(S, 's4', 'basis')).map(v), ['formula', 'sub', 'ans'].map(k => f('s4', k)),
+    t5('no'), t5('cat'), f('s5', 'tminN'), f('s5', 'tminC'), ['ga', 'na', 'da'].map(k => f('s6', k)),
+    list(g(b, 'runs')).map(r => ['T', 'cat', 'aa', 'eff', 'nB', 'ratio', 'times'].map(k => v(g(r, k))))]);
+  let h = 0x811c9dc5;
+  for (const c of new TextEncoder().encode(line)) h = Math.imul(h ^ c, 0x01000193);
+  h >>>= 2;
+  let out = '';
+  for (let i = 25; i >= 0; i -= 5) out += 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[(h >>> i) & 31];
+  return out;
 }
 function saveFile() {
   const b = lastBody || payload(), d = new Date(b.submitted);
   const nm = '제출_' + String(b.id).replace(/[^0-9A-Za-z-]/g, '_') + '_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '_' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds()) + '.json';
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(b, null, 1) + '\n'], { type: 'application/json' })); a.download = nm;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-  $('sfok').textContent = '저장함 · 다운로드 폴더 「' + nm.replace(/\.json$/, '') + '」 · 손 들기';
+  $('sfok').textContent = '저장함 · 다운로드 폴더 「' + nm.replace(/\.json$/, '') + '」 · 손 들기'; tk('k-', b); $('sftk').hidden = false;
 }
 $('sub').onclick = askSubmit; $('cfback').onclick = () => ovl('cf', false); $('cfgo').onclick = doSubmit;
 function firstEmpty(i) {
