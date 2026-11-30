@@ -1515,7 +1515,7 @@ const pad2 = n => String(n).padStart(2, '0');
 const stamp = iso => { const d = new Date(iso); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); };
 function finishEval(body, receipt) {
   const rec = { format: 'ME2-save-1', mode: 'eval', id: body.id, code: body.code, done: true, submitted: body.submitted, receipt: String(receipt || '') };
-  const id = curId; curId = '';
+  const id = curId; curId = ''; note('');
   try { localStorage.setItem(skey(id), JSON.stringify(rec)); } catch (err) { note('제출됨 · 손 들기', 8000); }
   showDone(rec);
 }
@@ -1833,8 +1833,9 @@ $('sbody').addEventListener('scroll', ptLater, { passive: true }); window.addEve
 for (const b of $('tabs').children) b.insertAdjacentHTML('beforeend', '<span class="x"></span>');
 function pbad4(j) { return j.rd && j.rd.op !== '나눗셈' ? '나눗셈으로' : j.memo.includes('나누는 순서 반대') ? '나누는 순서 반대' : ''; }
 const PSAY = { '답 칸에 계산 과정': ['계산 과정은 식 · 대입 칸에 씀', '답 칸에는 수만 씀'], '답 칸 수를 못 읽음': ['답 칸에는 수만 씀'],
-  '식 칸 수를 대입으로 못 봄': ['대입 칸에 「수 ÷ 수」 형식으로 씀'], '식 칸의 대입 수로 봄': [], '대입 수가 [2] · 화면 값과 다름': ['대입의 두 수를 [2] 값으로 씀'],
-  'Ea 보다 큰 충돌 수가 정답표와 다름': ['Ea 보다 큰 충돌 수를 화면 값 그대로 씀'], '셈 기호: 모름': ['두 수 사이에 ÷ 를 씀'] };
+  '식 칸 수를 대입으로 못 봄': ['대입 칸에 「수 ÷ 수」 로 씀'], '식 칸의 대입 수로 봄': [], '대입 수가 [2] · 화면 값과 다름': ['대입의 두 수를 [2] 값으로 씀'],
+  'Ea 보다 큰 충돌 수가 정답표와 다름': ['Ea 보다 큰 충돌 수를 화면 값 그대로 씀'], '셈 기호: 모름': ['두 수 사이에 ÷ 를 씀'], '셈 기호: 뺄셈': ['두 수 사이에 ÷ 를 씀'],
+  '셈 기호: 곱셈': ['두 수 사이에 ÷ 를 씀'], '셈 기호: 덧셈': ['두 수 사이에 ÷ 를 씀'], '나누는 순서 반대': [] };
 function pmemo(m, w4) {
   const c = x => x.endsWith('교사 확인'), k = m.filter(x => x !== w4 && x !== '대입 칸 빈 칸' && !x.startsWith('식 칸 빈 칸'));
   const t = k.filter(x => !c(x)).concat(k.filter(c)).map(x => x.replace(/ · 교사 확인$/, ''));
@@ -1925,14 +1926,14 @@ function showResult(body, k, rc, again) {
   const rd = j.rd ? (j.rd.raw4 ? fr(j.rd.raw4[0], j.rd.raw4[1]) + ' · ' + fr(j.rd.raw4[2], j.rd.raw4[3]) : j.rd.op === '나눗셈' ? fr(j.rd.aw, j.rd.bw) : '<span class="nw">' + escH(j.rd.aw + ' ' + (j.rd.op === '모름' ? psym(sh.s4.sub) : { 뺄셈: '−', 곱셈: '×', 덧셈: '+' }[j.rd.op] || j.rd.op) + ' ' + j.rd.bw) + '</span>') : '—';
   const tm = k.answers.Tmin_screen.no_cat, w4 = pbad4(j), pm = pmemo(j.memo, w4);
   const b4 = f => filled(sh.s4[f]) ? '' : no('빈 칸'), no2 = (a, b) => '<span class="no wb"><span class="nw">✗ ' + escH(a) + '</span> <span class="nw">' + escH(b) + '</span></span>';
-  const e2 = (filled(sh.s4.formula) ? '' : tr('식', '—', b4('formula'))) + tr('대입의 두 수', rd, w4 ? (w4 === '나눗셈으로' ? no2('나눗셈으로', '써야 함') : no2('나누는', '순서 반대')) : j.memo.includes('식 칸의 대입 수로 봄') ? yes('식 칸에 있음') : b4('sub') || (!j.rd ? no2('「수 ÷ 수」 형식으로', '써야 함') : '')) + tr('다시 계산한 값', j.recalc === null || w4 ? '—' : String(+j.recalc.toFixed(4)), '') + tr('내 답', my(sh.s4.ans), b4('ans'))
+  const e2 = (filled(sh.s4.formula) ? '' : tr('식', '—', b4('formula'))) + tr('대입의 두 수', rd, w4 ? (w4 === '나눗셈으로' ? no2('나눗셈으로', '써야 함') : no2('나누는', '순서 반대')) : j.memo.includes('식 칸의 대입 수로 봄') ? yes('식 칸에 있음') : b4('sub') || (!j.rd ? no2('「수 ÷ 수」 로', '써야 함') : '')) + tr('다시 계산한 값', j.recalc === null || w4 ? '—' : String(+j.recalc.toFixed(4)), '') + tr('내 답', my(sh.s4.ans), b4('ans'))
     + tr('<span class="nw">±2 % 안</span>', j.recalc === null || w4 || !filled(sh.s4.ans) ? '—' : j.inRange ? yes('맞음') : no('틀림'), '') + (pm ? '<tr><td>메모</td><td colspan="2">' + escH(pm) + '</td></tr>' : '')
     + tr('최저 온도(촉매 없음)', my(sh.s5.tminN), j.minN ? yes('맞음') : no(filled(sh.s5.tminN) ? '틀림' : '빈 칸') + ' · 화면 ' + shown(tm == null ? '없음' : tm + ' K'));
   $('rc1').innerHTML = box('요소 1 = [1]~[3] · 틀린 칸 ' + j.E, '<div class="big1">판정: ' + escH(e1t) + '</div>') + box('[1] 반응 조건', '<table class="rt">' + s1 + '</table>') + box('[3] 그래프 표시 셋 · 높낮이', '<table class="rt">' + gm + '</table>');
   $('rc2').innerHTML = box('[2] 기준 온도 측정값', '<table class="rt">' + s2 + '</table>');
   $('rc3').innerHTML = box('요소 2 = [4] 속도 증가비 · [5] 최저 온도', '<table class="rt">' + e2 + '</table>')
     + '<p>· [6] (가) 는 연습 학습지 「스스로 점검」 에서 봄</p>'
-    + (rc === null ? '' : '<p>' + (rc ? '· 접수 ' + escH(rc) : '· 제출이 닿지 않음 · 결과 화면은 그대로 보임') + '</p>');
+    + (rc === null ? '' : '<p>' + (rc ? '· 접수 ' + escH(rc) : '· 제출이 닿지 않음') + '</p>');
   ovl('sf', false); for (const b of ['calcbtn', 'home']) $(b).hidden = true; $('clock').textContent = '';
   const nx = $('res').querySelectorAll('.no').length;
   let rec = pfget(body.id);

@@ -1295,14 +1295,14 @@ async function send() {
   catch (err) {
     sending = false;
     $('sfh').textContent = '제출이 닿지 않음'; $('sft').innerHTML = '· 쓴 칸은 그대로 있음<br>· 창을 그대로 두고 손 들기';
-    $('sfrow').hidden = false; $('sfback').hidden = false; $('sfre').focus();
+    $('sfrow').hidden = false; $('sfback').hidden = false; if (sfSaved) { $('sfok').textContent = sfSaved; $('sftk').hidden = false; $('sfback').hidden = true; } $('sfre').focus();
   }
 }
 const pad2 = n => String(n).padStart(2, '0');
 const stamp = iso => { const d = new Date(iso); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); };
 function finishEval(body, receipt) {
   const rec = { format: 'ME2-save-1', mode: 'eval', id: body.id, code: body.code, done: true, submitted: body.submitted, receipt: String(receipt || ''), started: body.started, check: body.check };
-  const id = curId; curId = '';
+  const id = curId; curId = ''; note('');
   try { localStorage.setItem(skey(id), JSON.stringify(rec)); } catch (err) { note('제출됨 · 손 들기', 8000); }
   showDone(rec);
 }
@@ -1312,9 +1312,9 @@ function showDone(rec) {
   for (const id of ['calcbtn', 'home']) $(id).hidden = true;
   $('clock').textContent = ''; $('lab').hidden = true; $('start').hidden = true;
   $('d-id').textContent = rec.id; $('d-t').textContent = stamp(rec.submitted); $('d-r').textContent = rec.receipt || '';
-  $('done').hidden = false; tk('d-', rec); $('d-r').textContent = rec.receipt || '없음'; doneId = rec.id; $('nk').focus();
+  $('done').hidden = false; tk('d-', rec); $('d-r').textContent = rec.receipt || '없음'; doneId = rec.id; sfSaved = ''; $('nk').focus();
 }
-let doneId = '';
+let doneId = '', sfSaved = '';
 const SEAT = 'ME2-seat:' + window.ME2_EVAL_CODE;
 function tk(p, b) {
   const s = Math.floor((Date.parse(b.submitted) - Date.parse(b.started)) / 1000);
@@ -1358,7 +1358,7 @@ function saveFile() {
   const nm = '제출_' + String(b.id).replace(/[^0-9A-Za-z-]/g, '_') + '_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '_' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds()) + '.json';
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(b, null, 1) + '\n'], { type: 'application/json' })); a.download = nm;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-  $('sfok').textContent = '파일로 저장됨 「' + nm.replace(/\.json$/, '') + '」 · 손 들기'; tk('k-', b); $('sftk').hidden = false; $('sfback').hidden = true;
+  $('sfok').textContent = '파일로 저장됨 「' + nm.replace(/\.json$/, '') + '」 · 손 들기'; tk('k-', b); $('sftk').hidden = false; $('sfback').hidden = true; sfSaved = $('sfok').textContent;
 }
 $('sub').onclick = askSubmit; $('cfback').onclick = () => ovl('cf', false); $('cfgo').onclick = doSubmit;
 function firstEmpty(i) {
