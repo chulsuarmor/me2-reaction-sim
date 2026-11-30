@@ -14,6 +14,7 @@ window.ME2_API = 'https://script.google.com/macros/s/AKfycbxnDBR2wZY_LtNBib7EuXC
   --a:#2f6fd0; --b:#e07b1a; --mark:#c92a2a; --red:#e03131; --go:#087f5b; --ok:#0ca678; --warn:#f08c00; --pick:#3b5bdb;
   --sh:0 1px 2px rgba(16,24,40,.06), 0 6px 16px rgba(16,24,40,.05); --sh2:0 1px 2px rgba(16,24,40,.06), 0 16px 40px rgba(16,24,40,.10); }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; font-size: clamp(19px, 0.75vw + 10px, 24px); line-height: 1.3; word-break: keep-all; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; }
 header { display: flex; align-items: center; gap: 0.6em; padding: 4px 16px; border-bottom: 1px solid var(--line); height: 2.6em; background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
@@ -377,7 +378,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   </div>
   <div id="p1">
     <h2>연습</h2>
-    <p>· 학번을 넣지 않음<br>· 연습 조건은 연습마다 새로 정해짐<br>· 본평가 조건은 평가 때 학번으로 정해짐<br>· 제출하면 칸마다 맞음 · 틀림이 나옴</p>
+    <p>· 학번을 넣지 않음<br>· 연습마다 값이 바뀜<br>· 본평가 값은 학번마다 따로 나옴<br>· 제출하면 칸마다 맞음 · 틀림이 나옴</p>
     <button id="pgo" type="button" class="go">연습 시작</button>
   </div>
 </section>
@@ -547,7 +548,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 <div id="sf" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sfh">
   <h2 id="sfh"></h2>
   <p id="sft"></p>
-  <div class="row" id="sfrow"><button type="button" id="sfre" class="go">다시 보내기</button><button type="button" id="sfsave">이 PC 에 파일로 저장</button></div>
+  <div class="row" id="sfrow"><button type="button" id="sfre" class="go">다시 보내기</button><button type="button" id="sfsave">파일로 저장</button></div>
   <p id="sfok"></p>
   <button type="button" id="sfback">돌아가서 더 쓰기</button>
 </div></div>
@@ -558,12 +559,12 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 </section>
 <div id="nx" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="nxh">
   <h2 id="nxh">다음 사람</h2>
-  <p class="warn">· 이 연습의 기록 · 실험 목록 · 결과를 모두 지움<br>· 다음 사람은 새 조건으로 연습 시작</p>
+  <p class="warn">· 쓴 칸 · 실험 목록 · 결과가 모두 지워짐<br>· 새 조건 연습의 처음 화면으로 넘어감</p>
   <div class="row"><button type="button" id="nxback">그대로 두기</button><button type="button" id="nxgo" class="go">모두 지우고 다음 사람</button></div>
 </div></div>
 <div id="nw" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="nwh">
   <h2 id="nwh">새 조건으로 한 번 더</h2>
-  <p class="warn">· 이 연습 기록 · 실험 목록 · 결과를 지우고 새 조건으로 다시 시작</p>
+  <p class="warn">· 쓴 칸 · 실험 목록 · 결과를 지우고 새 조건으로 다시 시작</p>
   <div class="row"><button type="button" id="nwback">그대로 두기</button><button type="button" id="nwgo" class="go">새 조건으로 시작</button></div>
 </div></div>
 <div id="bad"></div>
@@ -1086,12 +1087,12 @@ function begin() {
   if (old) { sheet = old.sheet; started = old.started || started; for (const r of old.runs || []) log.set(r.T + (r.cat ? '+' : '-'), { T: r.T, cat: r.cat, aa: r.aa, nB: r.nB, times: r.times || 1 }); }
   hs = [JSON.stringify(sheet)]; hi = 0; lastKey = null; pend = null; drawLog();
   $('start').hidden = true; $('s2').hidden = true; $('s1').hidden = PRACTICE; $('lab').hidden = false; $('home').hidden = PRACTICE; $('calcbtn').hidden = false;
-  showSec(1); render(); if (!(old && old.done)) save(); tick(); note(old ? '이어서 씀 · 이 PC 에 남은 기록을 불러옴' : '', 10000);
+  showSec(1); render(); if (!(old && old.done)) save(); tick(); note(old ? '앞서 쓴 칸 · 실험 목록에 이어서 씀' : '', 10000);
   fit(); paint(); hist(); stats(); setStatus('준비');
    if (PRACTICE && old && old.done) practiceSubmit(true); 
 }
 function home() {
-  if (!confirm('처음 화면으로 돌아감 · 쓴 기록 · 실험 목록은 이 PC 에 남음\n같은 학번으로 다시 들어오면 이어서 씀')) return;
+  if (!confirm('처음 화면으로 돌아감\n같은 학번으로 다시 들어오면 쓴 칸 · 실험 목록이 그대로 있음')) return;
   save(); rate = 0; finishing = false; s = null; log.clear(); drawLog(); curId = ''; pend = null; note('');
   calcOpen(false); calc.press('C'); cshow(); $('calcbtn').hidden = true; $('clock').textContent = '';
   $('lab').hidden = true; $('start').hidden = false; $('home').hidden = true; $('who').textContent = ''; $('sid').value = ''; $('sid').focus();
@@ -1291,7 +1292,7 @@ function runs() { return [...log.values()].sort((a, b) => a.cat - b.cat || a.T -
 function save() {
   if (!curId) return;
   try { localStorage.setItem(skey(curId), JSON.stringify({ format: 'ME2-save-1', mode: PRACTICE ? 'practice' : 'eval', id: curId, code: window.ME2_EVAL_CODE, started, saved: new Date().toISOString(), sheet, runs: runs() })); }
-  catch (err) { note('이 PC 에 저장 안 됨 · 손 들기', 8000); }
+  catch (err) { note('창이 꺼지면 쓴 칸이 안 남음 · 손 들기', 8000); }
 }
 function load(id) {
   try { const o = JSON.parse(localStorage.getItem(skey(id)) || 'null'); if (o && o.done && !o.sheet) return o; if (!o || !o.sheet) return null; o.sheet = merge(blank(), o.sheet); return o; }
@@ -1506,7 +1507,7 @@ async function send() {
   try { const o = await post(lastBody); sending = false; ovl('sf', false); finishEval(lastBody, o.receipt); }
   catch (err) {
     sending = false;
-    $('sfh').textContent = '제출이 닿지 않음'; $('sft').innerHTML = '· 쓴 기록은 이 PC 에 그대로 남음<br>· 창을 그대로 두고 손 들기';
+    $('sfh').textContent = '제출이 닿지 않음'; $('sft').innerHTML = '· 쓴 칸은 그대로 있음<br>· 창을 그대로 두고 손 들기';
     $('sfrow').hidden = false; $('sfback').hidden = false; $('sfre').focus();
   }
 }
@@ -1515,7 +1516,7 @@ const stamp = iso => { const d = new Date(iso); return d.getFullYear() + '-' + p
 function finishEval(body, receipt) {
   const rec = { format: 'ME2-save-1', mode: 'eval', id: body.id, code: body.code, done: true, submitted: body.submitted, receipt: String(receipt || '') };
   const id = curId; curId = '';
-  try { localStorage.setItem(skey(id), JSON.stringify(rec)); } catch (err) { note('제출은 됨 · 이 PC 기록을 못 지움 · 손 들기', 8000); }
+  try { localStorage.setItem(skey(id), JSON.stringify(rec)); } catch (err) { note('제출됨 · 손 들기', 8000); }
   showDone(rec);
 }
 function showDone(rec) {
@@ -1531,7 +1532,7 @@ function saveFile() {
   const nm = '제출_' + String(b.id).replace(/[^0-9A-Za-z-]/g, '_') + '_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '_' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds()) + '.json';
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(b, null, 1) + '\n'], { type: 'application/json' })); a.download = nm;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-  $('sfok').textContent = '저장함 · 다운로드 폴더 「' + nm.replace(/\.json$/, '') + '」 · 손 들기';
+  $('sfok').textContent = '파일로 저장됨 「' + nm.replace(/\.json$/, '') + '」 · 손 들기';
 }
 $('sub').onclick = askSubmit; $('cfback').onclick = () => ovl('cf', false); $('cfgo').onclick = doSubmit;
 function firstEmpty(i) {
@@ -1831,11 +1832,14 @@ const ptLater = () => { cancelAnimationFrame(ptRaf); ptRaf = requestAnimationFra
 $('sbody').addEventListener('scroll', ptLater, { passive: true }); window.addEventListener('resize', ptLater);
 for (const b of $('tabs').children) b.insertAdjacentHTML('beforeend', '<span class="x"></span>');
 function pbad4(j) { return j.rd && j.rd.op !== '나눗셈' ? '나눗셈으로' : j.memo.includes('나누는 순서 반대') ? '나누는 순서 반대' : ''; }
+const PSAY = { '답 칸에 계산 과정': ['계산 과정은 식 · 대입 칸에 씀', '답 칸에는 수만 씀'], '답 칸 수를 못 읽음': ['답 칸에는 수만 씀'],
+  '식 칸 수를 대입으로 못 봄': ['대입 칸에 「수 ÷ 수」 형식으로 씀'], '식 칸의 대입 수로 봄': [], '대입 수가 [2] · 화면 값과 다름': ['대입의 두 수를 [2] 값으로 씀'],
+  'Ea 보다 큰 충돌 수가 정답표와 다름': ['Ea 보다 큰 충돌 수를 화면 값 그대로 씀'], '셈 기호: 모름': ['두 수 사이에 ÷ 를 씀'] };
 function pmemo(m, w4) {
   const c = x => x.endsWith('교사 확인'), k = m.filter(x => x !== w4 && x !== '대입 칸 빈 칸' && !x.startsWith('식 칸 빈 칸'));
-  const t = k.filter(x => !c(x)).concat(k.filter(c)).map(x => x.replace(/ · 교사 확인$/, '').replace('[2] · 화면 값', '화면 값').replace('정답표와', '화면 값과').replace('셈 기호: 모름', '셈 기호를 못 읽음'));
-  const u = t.includes('Ea 보다 큰 충돌 수가 화면 값과 다름') ? t.filter(x => x !== '대입 수가 화면 값과 다름') : t;
-  return [...new Set(u)].concat(k.some(c) ? ['본평가에서는 선생님이 따로 확인'] : []).join(' · ');
+  const t = k.filter(x => !c(x)).concat(k.filter(c)).map(x => x.replace(/ · 교사 확인$/, ''));
+  const u = t.includes('Ea 보다 큰 충돌 수가 정답표와 다름') ? t.filter(x => x !== '대입 수가 [2] · 화면 값과 다름') : t;
+  return [...new Set(u.flatMap(x => PSAY[x] || [x]))].join(' · ');
 }
 function psym(s) { for (const g of String(s).normalize('NFKC').replace(/[≈≒→]/g, '=').split('=')) { const n = [...g.matchAll(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+/g)]; if (n.length === 2) return g.slice(n[0].index + n[0][0].length, n[1].index).replace(/[\s()]/g, ''); } return ''; }
 window.__ptodo = () => { const e = ptEl; return { text: $('todo').hidden ? '' : $('todo').textContent, el: e && (e.id || ['data-f', 'data-t', 'data-cat', 'data-a', 'data-h'].map(a => e.getAttribute(a)).find(x => x) || e.className || e.textContent.trim()), bad: [...document.querySelectorAll('#sheet .bad')].map(x => x.dataset.f || x.id), live: curId ? plive() : [] }; };
@@ -1891,7 +1895,7 @@ function practiceSubmit(again) {
     (function step() {
       if (my !== pjob) return;
       const r = it.next();
-      if (!r.done) { $('sft').textContent = '잠시 기다림 · 실험 ' + r.value[0] + '개 계산함'; setTimeout(step, 0); return; }
+      if (!r.done) { $('sft').textContent = '계산 중 ' + r.value[0] + '/' + r.value[1]; setTimeout(step, 0); return; }
       fin(r.value);
     })();
   };
@@ -1918,10 +1922,10 @@ function showResult(body, k, rc, again) {
     return tr(cn, my(sh.s2[side][f]), mark('[2] ' + sn + ' · ' + cn, x));
   }).join('')).join('');
   const fr = (a, b) => '<span class="fr"><span>' + escH(a) + '</span><span>' + escH(b) + '</span></span>';
-  const rd = j.rd ? (j.rd.raw4 ? fr(j.rd.raw4[0], j.rd.raw4[1]) + ' · ' + fr(j.rd.raw4[2], j.rd.raw4[3]) : j.rd.op === '나눗셈' ? fr(j.rd.aw, j.rd.bw) : '<span class="nw">' + escH(j.rd.aw + ' ' + (j.rd.op === '모름' ? psym(sh.s4.sub) : { 뺄셈: '−', 곱셈: '×', 덧셈: '+' }[j.rd.op] || j.rd.op) + ' ' + j.rd.bw) + '</span>') : filled(sh.s4.sub) ? '두 수를 못 읽음' : '—';
+  const rd = j.rd ? (j.rd.raw4 ? fr(j.rd.raw4[0], j.rd.raw4[1]) + ' · ' + fr(j.rd.raw4[2], j.rd.raw4[3]) : j.rd.op === '나눗셈' ? fr(j.rd.aw, j.rd.bw) : '<span class="nw">' + escH(j.rd.aw + ' ' + (j.rd.op === '모름' ? psym(sh.s4.sub) : { 뺄셈: '−', 곱셈: '×', 덧셈: '+' }[j.rd.op] || j.rd.op) + ' ' + j.rd.bw) + '</span>') : '—';
   const tm = k.answers.Tmin_screen.no_cat, w4 = pbad4(j), pm = pmemo(j.memo, w4);
   const b4 = f => filled(sh.s4[f]) ? '' : no('빈 칸'), no2 = (a, b) => '<span class="no wb"><span class="nw">✗ ' + escH(a) + '</span> <span class="nw">' + escH(b) + '</span></span>';
-  const e2 = (filled(sh.s4.formula) ? '' : tr('식', '—', b4('formula'))) + tr('대입의 두 수', rd, w4 ? (w4 === '나눗셈으로' ? no2('나눗셈으로', '써야 함') : no2('나누는', '순서 반대')) : j.memo.includes('식 칸의 대입 수로 봄') ? yes('식 칸에서 읽음') : b4('sub') || (!j.rd ? no('못 읽음') : '')) + tr('다시 계산한 값', j.recalc === null || w4 ? '—' : String(+j.recalc.toFixed(4)), '') + tr('내 답', my(sh.s4.ans), b4('ans'))
+  const e2 = (filled(sh.s4.formula) ? '' : tr('식', '—', b4('formula'))) + tr('대입의 두 수', rd, w4 ? (w4 === '나눗셈으로' ? no2('나눗셈으로', '써야 함') : no2('나누는', '순서 반대')) : j.memo.includes('식 칸의 대입 수로 봄') ? yes('식 칸에 있음') : b4('sub') || (!j.rd ? no2('「수 ÷ 수」 형식으로', '써야 함') : '')) + tr('다시 계산한 값', j.recalc === null || w4 ? '—' : String(+j.recalc.toFixed(4)), '') + tr('내 답', my(sh.s4.ans), b4('ans'))
     + tr('<span class="nw">±2 % 안</span>', j.recalc === null || w4 || !filled(sh.s4.ans) ? '—' : j.inRange ? yes('맞음') : no('틀림'), '') + (pm ? '<tr><td>메모</td><td colspan="2">' + escH(pm) + '</td></tr>' : '')
     + tr('최저 온도(촉매 없음)', my(sh.s5.tminN), j.minN ? yes('맞음') : no(filled(sh.s5.tminN) ? '틀림' : '빈 칸') + ' · 화면 ' + shown(tm == null ? '없음' : tm + ' K'));
   $('rc1').innerHTML = box('요소 1 = [1]~[3] · 틀린 칸 ' + j.E, '<div class="big1">판정: ' + escH(e1t) + '</div>') + box('[1] 반응 조건', '<table class="rt">' + s1 + '</table>') + box('[3] 그래프 표시 셋 · 높낮이', '<table class="rt">' + gm + '</table>');

@@ -14,6 +14,7 @@ window.ME2_API = 'https://script.google.com/macros/s/AKfycbxnDBR2wZY_LtNBib7EuXC
   --a:#2f6fd0; --b:#e07b1a; --mark:#c92a2a; --red:#e03131; --go:#087f5b; --ok:#0ca678; --warn:#f08c00; --pick:#3b5bdb;
   --sh:0 1px 2px rgba(16,24,40,.06), 0 6px 16px rgba(16,24,40,.05); --sh2:0 1px 2px rgba(16,24,40,.06), 0 16px 40px rgba(16,24,40,.10); }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; font-size: clamp(19px, 0.75vw + 10px, 24px); line-height: 1.3; word-break: keep-all; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; }
 header { display: flex; align-items: center; gap: 0.6em; padding: 4px 16px; border-bottom: 1px solid var(--line); height: 2.6em; background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
@@ -501,7 +502,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   <h2>✓ 제출됨</h2>
   <div class="tk"><h3>확인 티켓에 옮겨 적음</h3><dl><dt>입력한 학번</dt><dd id="d-id"></dd><dt>접수 번호</dt><dd id="d-r"></dd><dt>제출 시각</dt><dd id="d-t"></dd><dt>걸린 시간</dt><dd id="d-el"></dd><dt>확인 코드</dt><dd id="d-ck" class="ck"></dd></dl></div>
   <p class="hand">「입력한 학번」 이 내 학번과 다르면<br>손을 들어 선생님께 알림</p>
-  <button type="button" id="nk" class="go">티켓 다 적었음 → 다음 학생</button>
+  <button type="button" id="nk" class="go">티켓 다 적었음 → 마치기</button>
 </section>
 <div id="cf" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="cfh">
   <h2 id="cfh">제출 확인</h2>
@@ -512,14 +513,14 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 <div id="sf" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sfh">
   <h2 id="sfh"></h2>
   <p id="sft"></p>
-  <div class="row" id="sfrow"><button type="button" id="sfre" class="go">다시 보내기</button><button type="button" id="sfsave">이 PC 에 파일로 저장</button></div>
+  <div class="row" id="sfrow"><button type="button" id="sfre" class="go">다시 보내기</button><button type="button" id="sfsave">파일로 저장</button></div>
   <p id="sfok"></p>
-  <div class="tk" id="sftk" hidden><h3>확인 티켓에 옮겨 적음</h3><dl><dt>입력한 학번</dt><dd id="k-id"></dd><dt>제출 시각</dt><dd id="k-t"></dd><dt>걸린 시간</dt><dd id="k-el"></dd><dt>확인 코드</dt><dd id="k-ck" class="ck"></dd></dl><button type="button" id="nk2" class="go">티켓 다 적었음 → 다음 학생</button></div>
+  <div class="tk" id="sftk" hidden><h3>확인 티켓에 옮겨 적음</h3><dl><dt>입력한 학번</dt><dd id="k-id"></dd><dt>제출 시각</dt><dd id="k-t"></dd><dt>걸린 시간</dt><dd id="k-el"></dd><dt>확인 코드</dt><dd id="k-ck" class="ck"></dd></dl><button type="button" id="nk2" class="go">티켓 다 적었음 → 마치기</button></div>
   <button type="button" id="sfback">돌아가서 더 쓰기</button>
 </div></div>
 <div id="nkd" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="nkh">
   <h2 id="nkh">티켓에 다 적었나요?</h2>
-  <p class="warn">· 이 PC 에 남은 이 학생 기록을 지움 · 이 화면은 다시 볼 수 없음<br>· 다음 학생은 학번 입력부터 시작</p>
+  <p class="warn">· 확인을 누르면 처음 화면으로 넘어감 · 이 화면은 다시 볼 수 없음</p>
   <div class="row"><button type="button" id="nkback">취소</button><button type="button" id="nkgo" class="go">확인</button></div>
 </div></div>
 
@@ -873,12 +874,12 @@ function begin() {
   if (old) { sheet = old.sheet; started = old.started || started; for (const r of old.runs || []) log.set(r.T + (r.cat ? '+' : '-'), { T: r.T, cat: r.cat, aa: r.aa, nB: r.nB, times: r.times || 1 }); }
   hs = [JSON.stringify(sheet)]; hi = 0; lastKey = null; pend = null; drawLog();
   $('start').hidden = true; $('s2').hidden = true; $('s1').hidden = PRACTICE; $('lab').hidden = false; $('home').hidden = PRACTICE; $('calcbtn').hidden = false;
-  showSec(1); render(); if (!(old && old.done)) save(); tick(); note(old ? '이어서 씀 · 이 PC 에 남은 기록을 불러옴' : '', 10000);
+  showSec(1); render(); if (!(old && old.done)) save(); tick(); note(old ? '앞서 쓴 칸 · 실험 목록에 이어서 씀' : '', 10000);
   fit(); paint(); hist(); stats(); setStatus('준비');
   
 }
 function home() {
-  if (!confirm('처음 화면으로 돌아감 · 쓴 기록 · 실험 목록은 이 PC 에 남음\n같은 학번으로 다시 들어오면 이어서 씀')) return;
+  if (!confirm('처음 화면으로 돌아감\n같은 학번으로 다시 들어오면 쓴 칸 · 실험 목록이 그대로 있음')) return;
   save(); rate = 0; finishing = false; s = null; log.clear(); drawLog(); curId = ''; pend = null; note('');
   calcOpen(false); calc.press('C'); cshow(); $('calcbtn').hidden = true; $('clock').textContent = '';
   $('lab').hidden = true; $('start').hidden = false; $('home').hidden = true; $('who').textContent = ''; $('sid').value = ''; $('sid').focus();
@@ -1078,7 +1079,7 @@ function runs() { return [...log.values()].sort((a, b) => a.cat - b.cat || a.T -
 function save() {
   if (!curId) return;
   try { localStorage.setItem(skey(curId), JSON.stringify({ format: 'ME2-save-1', mode: PRACTICE ? 'practice' : 'eval', id: curId, code: window.ME2_EVAL_CODE, started, saved: new Date().toISOString(), sheet, runs: runs() })); }
-  catch (err) { note('이 PC 에 저장 안 됨 · 손 들기', 8000); }
+  catch (err) { note('창이 꺼지면 쓴 칸이 안 남음 · 손 들기', 8000); }
 }
 function load(id) {
   try { const o = JSON.parse(localStorage.getItem(skey(id)) || 'null'); if (o && o.done && !o.sheet) return o; if (!o || !o.sheet) return null; o.sheet = merge(blank(), o.sheet); return o; }
@@ -1293,7 +1294,7 @@ async function send() {
   try { const o = await post(lastBody); sending = false; ovl('sf', false); finishEval(lastBody, o.receipt); }
   catch (err) {
     sending = false;
-    $('sfh').textContent = '제출이 닿지 않음'; $('sft').innerHTML = '· 쓴 기록은 이 PC 에 그대로 남음<br>· 창을 그대로 두고 손 들기';
+    $('sfh').textContent = '제출이 닿지 않음'; $('sft').innerHTML = '· 쓴 칸은 그대로 있음<br>· 창을 그대로 두고 손 들기';
     $('sfrow').hidden = false; $('sfback').hidden = false; $('sfre').focus();
   }
 }
@@ -1302,7 +1303,7 @@ const stamp = iso => { const d = new Date(iso); return d.getFullYear() + '-' + p
 function finishEval(body, receipt) {
   const rec = { format: 'ME2-save-1', mode: 'eval', id: body.id, code: body.code, done: true, submitted: body.submitted, receipt: String(receipt || ''), started: body.started, check: body.check };
   const id = curId; curId = '';
-  try { localStorage.setItem(skey(id), JSON.stringify(rec)); } catch (err) { note('제출은 됨 · 이 PC 기록을 못 지움 · 손 들기', 8000); }
+  try { localStorage.setItem(skey(id), JSON.stringify(rec)); } catch (err) { note('제출됨 · 손 들기', 8000); }
   showDone(rec);
 }
 function showDone(rec) {
@@ -1322,10 +1323,10 @@ function tk(p, b) {
   $(p + 'ck').textContent = b.check || '';
 }
 function nextGo() {
-  ovl('nkd', false);
+  ovl('nkd', false); note('');
   if (curId) { ovl('sf', false); showDone({ id: curId, submitted: lastBody.submitted, started, check: lastBody.check, receipt: '' }); }
   let ids = []; try { ids = JSON.parse(localStorage.getItem(SEAT) || '[]'); } catch (err) { }
-  try { for (const i of [doneId].concat(ids)) localStorage.removeItem(skey(i)); localStorage.removeItem(SEAT); } catch (err) { note('이 PC 기록을 못 지움 · 손 들기', 8000); }
+  try { for (const i of [doneId].concat(ids)) localStorage.removeItem(skey(i)); localStorage.removeItem(SEAT); } catch (err) { note('손 들어 선생님께 알림', 8000); }
   doneId = ''; pendId = '';
   for (const k of ['d-id', 'd-t', 'd-r', 'd-el', 'd-ck']) $(k).textContent = '';
   $('done').hidden = true; $('who').textContent = ''; $('msg').textContent = ''; $('idbig').textContent = ''; $('sid').value = '';
@@ -1357,7 +1358,7 @@ function saveFile() {
   const nm = '제출_' + String(b.id).replace(/[^0-9A-Za-z-]/g, '_') + '_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '_' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds()) + '.json';
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(b, null, 1) + '\n'], { type: 'application/json' })); a.download = nm;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-  $('sfok').textContent = '저장함 · 다운로드 폴더 「' + nm.replace(/\.json$/, '') + '」 · 손 들기'; tk('k-', b); $('sftk').hidden = false;
+  $('sfok').textContent = '파일로 저장됨 「' + nm.replace(/\.json$/, '') + '」 · 손 들기'; tk('k-', b); $('sftk').hidden = false; $('sfback').hidden = true;
 }
 $('sub').onclick = askSubmit; $('cfback').onclick = () => ovl('cf', false); $('cfgo').onclick = doSubmit;
 function firstEmpty(i) {
