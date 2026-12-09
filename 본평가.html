@@ -342,6 +342,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #start h2 label { display: inline; margin: 0; color: inherit; }
 #s1 .note { margin: 14px 0 0; }
 @media (max-height: 620px) { #histwrap { min-height: 3.4em; } }
+@media (max-height: 620px) { .sec[data-s="3"] { gap: 2px; } .sec[data-s="3"] .note { margin: 0; } #g3 { min-height: 0; height: 16em; align-self: flex-start; } }
 #prob .nw { white-space: nowrap; }
 @media (max-height: 620px) { #lab.s45 #ckeys { grid-template-columns: repeat(5, 1fr); } #lab.s45 #ckeys [data-k="("] { grid-area: 1 / 5; } #lab.s45 #ckeys [data-k=")"] { grid-area: 2 / 5; } #lab.s45 #ckeys [data-k="⌫"] { grid-area: 3 / 5; } #lab.s45 #ckeys [data-k="C"] { grid-area: 4 / 5; } }
 </style>
@@ -1290,6 +1291,7 @@ sh.addEventListener('keydown', e => {
   (list[i + 1] || $(sec === 7 ? 'sub' : 'next')).focus();
 });
 document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => { const c = e.code; if (c === 'F12' || e.ctrlKey && (e.shiftKey ? /^Key[IJC]$/.test(c) : c === 'KeyU')) e.preventDefault(); }, true);
 window.addEventListener('resize', () => { const w = innerWidth, h = innerHeight; if (curId && w < lastW * 0.85 && Math.abs(h - lastH) <= lastH * 0.05 && nlog.length < 50) { nlog.push({ t: new Date().toISOString(), w0: lastW, w1: w }); save(); } lastW = w; lastH = h; });
 document.addEventListener('keydown', e => {
   if (!(e.ctrlKey || e.metaKey) || e.altKey || $('lab').hidden || $('lab').inert || typing(e.target)) return;
