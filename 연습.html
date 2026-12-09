@@ -38,6 +38,8 @@ button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
 #start label { display: block; margin-bottom: 8px; color: var(--sub); font-weight: 700; }
 #start input { width: 100%; padding: 8px 14px; border: 1px solid var(--field); border-radius: 12px; font-size: max(22px, 1em); min-height: 48px; background: #fff; color: var(--ink); transition: border-color .15s; }
 #start input:focus { outline: 3px solid var(--pri); outline-offset: 1px; border-color: var(--pri); }
+#pwrow { margin-top: 14px; }
+#start #pw { width: 10em; letter-spacing: 0.06em; text-transform: uppercase; }
 #start button { min-height: 56px; padding: 4px 22px; }
 #start .row { display: flex; gap: 12px; margin-top: 16px; align-items: center; }
 #idbig { font-size: 2.4em; font-weight: 700; color: var(--pri2); letter-spacing: 0.05em; }
@@ -93,6 +95,8 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #histwrap { position: relative; width: 100%; flex: 1 1 0; min-height: 4.5em; }
 .notes { flex: none; }
 #tail { min-height: 1.3em; }
+#tail:empty { display: none; }
+.stk #tail { margin: 0 0 6px; }
 #logwrap { flex: none; height: 9.6em; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: var(--sh); }
 .main > .lh { margin: 0; }
 #lab.nolog .lh, #lab.nolog #logwrap { display: none; }
@@ -118,12 +122,10 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #lab.calcon #figs > :not(#calc) { visibility: hidden; }
 .tabs, .foot { display: flex; gap: 6px; align-items: center; }
 .tabs button { flex: 1; padding: 0 4px; white-space: nowrap; border-radius: 999px; }
-.tabs button .n { font-weight: 500; display: inline-block; padding: 0 4px; border-radius: 999px; background: var(--tint); color: var(--pri2); line-height: 1.3; }
-.tabs button.on .n { background: #fff; color: var(--pri2); }
 #sheet button { min-height: 48px; }
 .foot .sp { flex: 1; }
 .foot button { flex: none; padding: 4px 8px; white-space: nowrap; }
-#prev, #next { background: var(--tint); border-color: var(--tint2); color: var(--pri2); font-weight: 700; box-shadow: none; }
+#prev { background: var(--tint); border-color: var(--tint2); color: var(--pri2); font-weight: 700; box-shadow: none; }
 #sbody { flex: 1; min-height: 0; overflow-y: auto; border: 1px solid var(--line); border-radius: 14px; padding: 4px 10px 6px; container: sb / inline-size; background: #fff; box-shadow: var(--sh); }
 .sec { display: flex; flex-direction: column; gap: 6px; }
 .sec .ask { margin: 0; }
@@ -133,6 +135,11 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 .sec input:placeholder-shown, .sec textarea:placeholder-shown { border-style: dashed; background: var(--panel); }
 .sec input:focus, .sec textarea:focus { outline: 3px solid var(--pri); outline-offset: 1px; border-color: var(--pri); border-style: solid; background: #fff; }
 .sec input:disabled { opacity: 0.45; }
+.sec select { font-size: max(22px, 1em); min-height: 48px; width: 100%; min-width: 0; border: 1px solid var(--field); border-radius: 10px; padding: 2px 6px; background: #fff; color: var(--ink); text-overflow: ellipsis; }
+.sec select:focus { outline: 3px solid var(--pri); outline-offset: 1px; border-color: var(--pri); }
+.sec .tline select { width: auto; }
+.g7 .s6h .syms { flex-wrap: wrap; }
+.g7 textarea { min-height: calc(2.6em + 8px); }
 .u { color: var(--sub); white-space: nowrap; }
 .g1 { display: grid; grid-template-columns: repeat(auto-fill, minmax(12em, 1fr)); gap: 6px 12px; }
 .g1 .w { display: flex; align-items: center; gap: 6px; }
@@ -146,7 +153,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 .tline input { width: 3.6em; }
 .syms { display: flex; gap: 6px; }
 .syms button { min-width: 44px; padding: 0 8px; background: var(--tint); border-color: var(--tint2); color: var(--pri2); font-weight: 700; box-shadow: none; }
-.stk { position: sticky; top: 0; z-index: 1; background: #fff; }
+.stk { position: sticky; top: 0; z-index: 1; background: #fff; padding-bottom: 7px; }
 .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .pick button[aria-pressed="true"] { background: var(--pri); border-color: var(--pri); color: #fff; font-weight: 700; }
 .pick button[aria-pressed="true"]::before { content: "✓ "; }
@@ -154,11 +161,11 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 .g4 .ans { display: flex; align-items: center; gap: 6px; }
 .g4 .ans input { width: 7em; }
 .g6:not([hidden]) { min-height: 100%; }
-.g6 .s6h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
-.g6 .s6h h2 { margin: 0; }
-.g6 .s6h .syms { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; }
-.g6 .s6h .syms button { flex: none; padding: 0 2px; }
-@container sb (max-width: 28.5em) { .g6 .s6h .syms button { line-height: 1.05; } .g6 .syms .sb2 { display: block; } }
+.s6h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.s6h h2 { margin: 0; }
+.s6h .syms { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; }
+.s6h .syms button { flex: none; padding: 0 2px; }
+@container sb (max-width: 28.5em) { .s6h .syms button { line-height: 1.05; } .s6h .syms .sb2 { display: block; } }
 .g6 textarea { flex: 1 0 auto; min-height: calc(6.5em + 8px); }
 .s3h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.8em; }
 .lg { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
@@ -218,8 +225,20 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #lab.calcon .tile, #lab.calcon #logb td:not(:nth-child(2)):not([colspan]) { cursor: pointer; }
 #lab.calcon .tile .v, #lab.calcon #logb td:not(:nth-child(2)):not([colspan]) { text-decoration: underline dotted #8a96a8; text-underline-offset: 4px; }
 #ckeys [data-k="÷"], #ckeys [data-k="×"], #ckeys [data-k="−"], #ckeys [data-k="+"], #ckeys [data-k="."] { font-size: 1.7em; font-weight: 700; line-height: 1; }
-#sub, .go { background: var(--pri2); border-color: var(--pri2); color: #fff; font-weight: 700; box-shadow: 0 1px 2px rgba(16,24,40,.08), 0 4px 12px rgba(47,74,192,.28); }
-#sub { margin-left: 10px; padding: 4px 16px; font-size: 1.1em; }
+#sub, #next, .go { background: var(--pri2); border-color: var(--pri2); color: #fff; font-weight: 700; box-shadow: 0 1px 2px rgba(16,24,40,.08), 0 4px 12px rgba(47,74,192,.28); }
+#sub, #next { padding: 4px 16px; font-size: 1.1em; }
+#prob .dlg { width: min(66em, 100%); gap: 6px; padding: 12px 22px; line-height: 1.35; }
+#prob.first { background: var(--bg); }
+#prob ul { margin: 0; padding: 0; list-style: none; }
+#prob .pf { display: flex; align-items: center; gap: 6px 18px; }
+#prob figure { flex: none; margin: 0; text-align: center; color: var(--sub); }
+#prob figure svg { display: block; width: 21em; height: auto; }
+#prob figure text { font-size: 18px; fill: var(--ink); }
+#prob .ask { font-weight: 700; }
+#prob .row button { flex: none; min-width: 10em; margin-left: auto; }
+#c1 { display: flex; align-items: center; gap: 6px 12px; }
+#c1 .kv { flex: 1 1 0; min-width: 0; }
+#pq { flex: none; min-height: 44px; padding: 0 10px; background: var(--tint); border-color: var(--tint2); color: var(--pri2); font-weight: 700; box-shadow: none; white-space: nowrap; }
 .ovl { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 12px 16px; background: rgba(16, 24, 40, 0.55); }
 .ovl[hidden], #done[hidden] { display: none; }
 .dlg { width: min(40em, 100%); max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 18px 24px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 48px rgba(16,24,40,.22); }
@@ -261,11 +280,6 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 @keyframes tdd { 50% { stroke: #f8c9ad; } }
 #sheet input.todo.tjust:focus { outline: 5px solid #e8590c; outline-offset: 2px; animation: tdo 1s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .todo, #g3 .hd.todo .dot, #sheet input.todo.tjust:focus { animation: none; } }
-#sheet .sec input.bad, #sheet .sec textarea.bad { border: 4px solid var(--mark); background-color: #fff5f5; }
-#g3.bad { border: 4px solid var(--mark); }
-.tabs .x { color: var(--mark); font-weight: 700; }
-.tabs .x:not(:empty) { background: #fff5f5; border-radius: 999px; padding: 0 4px; }
-.tabs .hasx .n { display: none; }
 .rgrid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 12px; }
 .rcol { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
 .rbox { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 3px 10px 4px; box-shadow: var(--sh); }
@@ -280,7 +294,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #rc3 .no.wb { white-space: normal; }
 .no { color: var(--mark); font-weight: 700; background: #fff5f5; border-radius: 6px; padding: 0 4px; }
 .big1 { font-size: 1.15em; font-weight: 700; }
-@media (max-height: 620px) { #res { padding-top: 4px; gap: 4px; } .rcol { gap: 4px; } .rbox { padding: 1px 8px 2px; } .rt tr.sub td { padding-top: 1px; } .rhead button { min-height: 48px; } }
+@media (max-height: 620px) { #res { padding-top: 4px; gap: 4px; } .rcol { gap: 4px; } .rbox { padding: 1px 8px 2px; } .rt tr.sub td { padding-top: 1px; } .rhead button { min-height: 48px; } .rt td { padding-top: 0; padding-bottom: 0; } }
 
 @media (prefers-reduced-motion: reduce) { button, input, textarea { transition: none; } button:not(:disabled):active { transform: none; } }
 @media (max-height: 740px) {
@@ -358,6 +372,8 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #start h2 label { display: inline; margin: 0; color: inherit; }
 #s1 .note { margin: 14px 0 0; }
 @media (max-height: 620px) { #histwrap { min-height: 3.4em; } }
+#prob .nw { white-space: nowrap; }
+@media (max-height: 620px) { #lab.s45 #ckeys { grid-template-columns: repeat(5, 1fr); } #lab.s45 #ckeys [data-k="("] { grid-area: 1 / 5; } #lab.s45 #ckeys [data-k=")"] { grid-area: 2 / 5; } #lab.s45 #ckeys [data-k="⌫"] { grid-area: 3 / 5; } #lab.s45 #ckeys [data-k="C"] { grid-area: 4 / 5; } }
 </style>
 </head>
 <body>
@@ -368,6 +384,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   <div id="s1">
     <h2><label for="sid">학번 입력</label></h2>
     <input id="sid" autocomplete="off" spellcheck="false" placeholder="예: 2301" autofocus>
+    
     <div class="row"><button id="go" type="button">확인</button><span id="msg"></span></div>
     
   </div>
@@ -388,14 +405,15 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
       <div class="kv">
         <h2>① 반응 정보</h2>
         <span>반응식 <b>2A(g) → B(g)</b></span>
-        <span>반응 엔탈피 ΔH <b><span id="i-dh"></span> kJ/mol (발열)</b></span>
-        <span>활성화 에너지 <b>촉매 없음 <span id="i-ean"></span> · 촉매 있음 <span id="i-eac"></span> kJ/mol</b></span>
-        <span>기체 분자 수 <b>2 → 1</b></span>
+        <span>반응 엔탈피 ΔH <b><span id="i-dh" data-c="dh"></span> kJ/mol (발열)</b></span>
+        <span>활성화 에너지 <b>촉매 없음 <span id="i-ean" data-c="ean"></span> · 촉매 있음 <span id="i-eac" data-c="eac"></span> kJ/mol</b></span>
+        <span>기체 분자 수 <b>2 → 1</b> · ΔS계 <b><span id="i-ds" data-c="ds"></span> J/(mol·K)</b></span>
         <span>반응기 A <b>늘 100개</b></span>
-        <span>관찰 시간 <b><span id="i-tobs"></span> 초</b></span>
-        <span>목표 생성물 비율 <b id="i-tg"></b></span>
-        <span>기준 온도 <b><span id="i-tref"></span> K</b></span>
+        <span>관찰 시간 <b><span id="i-tobs" data-c="tobs"></span> 초</b></span>
+        <span>목표 생성물 비율 <b id="i-tg" data-c="tg"></b></span>
+        <span>기준 온도(촉매 비교) <b><span id="i-tref" data-c="tref"></span> K</b></span>
       </div>
+      <button id="pq" type="button">문제 다시 보기</button>
     </div>
   <aside>
     <div id="exp">
@@ -415,10 +433,9 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         <div class="tile"><div class="k">전체 충돌</div><div class="v" id="o-aa">—</div></div>
         <div class="tile"><div class="k">유효 충돌</div><div class="v" id="o-eff">—</div></div>
         <div class="tile"><div class="k">반응기 A</div><div class="v" id="o-na">—</div></div>
-        <div class="tile"><div class="k">회수한 B</div><div class="v" id="o-nb">—</div></div>
+        <div class="tile"><div class="k">생성된 B</div><div class="v" id="o-nb">—</div></div>
         <div class="tile"><div class="k">생성물 비율</div><div class="v" id="o-r">—</div></div>
       </div>
-      <div class="note" id="tail"></div>
     </div>
   </aside>
   <section id="figs">
@@ -428,22 +445,21 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
     <div id="histwrap"><canvas id="hist"></canvas><p id="pre" class="note" hidden>· 온도 · 촉매를 고르고 「실험하기」</p></div>
     <div class="card notes" id="words" hidden>
       <div class="note">전체 충돌 = A 끼리 부딪친 횟수 · 유효 충돌 = 그중 B 를 만든 충돌</div>
-      <div class="note">생성물 비율 = <span class="fr"><span>회수한 B</span><span>반응기 A 100 + 회수한 B</span></span></div>
+      <div class="note">생성물 비율 = <span class="fr"><span>생성된 B</span><span>반응기 A 100 + 생성된 B</span></span></div>
       <div class="note">기준 온도 = <span class="nw">촉매 없음 · 있음을 비교하는 온도</span> <span class="nw">· 속도 증가비를 구하는 온도</span></div>
-      <div class="note">충돌 수 · 회수한 B = 관찰 시간 동안 센 값</div>
+      <div class="note">충돌 수 · 생성된 B = 관찰 시간 동안 센 값</div>
     </div>
     <div class="card notes" id="g4n">
       <div id="g4all" hidden>
       <p class="t">쓸 수 있는 식</p>
-      <p>· 생성물 비율 = <span class="fr"><span>회수한 B</span><span>반응기 A 100 + 회수한 B</span></span></p>
-      <p>· 유효 충돌 몫 = <span class="fr"><span>유효 충돌</span><span>전체 충돌</span></span></p>
+      <p>· 생성물 비율 = <span class="fr"><span>생성된 B</span><span>반응기 A 100 + 생성된 B</span></span></p>
+      <p>· 유효 충돌 비율 = <span class="fr"><span>유효 충돌</span><span>전체 충돌</span></span></p>
       <p>· ΔS전체 = ΔS계 + ΔS주위</p>
+      <p>· ΔS주위 = −ΔH ÷ T</p>
       <p>· 속도 증가비 = <span class="fr"><span>촉매 있음 값</span><span>촉매 없음 값</span></span></p>
       <p class="ind">같은 온도 · 같은 관찰 시간</p>
-      <p class="ind">값 = 회수한 B 또는 유효 충돌 몫</p>
-      <p>· 또는 속도 증가비 =</p>
-      <p class="ind"><span class="fr"><span>Ea(촉매 있음)보다 큰 충돌 수</span><span>Ea(촉매 없음)보다 큰 충돌 수</span></span></p>
-      <p class="ind">한 번의 실행에서</p>
+      <p class="ind">값 = 생성된 B 또는 유효 충돌 비율</p>
+      <p class="ind">또는 한 번의 실행에서 값 = 활성화 에너지보다 큰 충돌 수</p>
       <p>· 교육과정 밖 식은 교육과정 안 식으로 풀어 설명하면 인정(설명 못 하면 0점)</p>
       <p class="ind"><span class="nw">(아레니우스 식 · 깁스 에너지 식 등)</span></p>
       <p class="ind">· 교과서 · 수업에서 배운 식은 0점 아님</p>
@@ -451,7 +467,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
       </div>
       <div id="g4s">
       <p>· 속도 증가비 = <span class="fr"><span>촉매 있음 값</span><span>촉매 없음 값</span></span></p>
-      <p>· 유효 충돌 몫 = <span class="fr"><span>유효 충돌</span><span>전체 충돌</span></span></p>
+      <p>· 유효 충돌 비율 = <span class="fr"><span>유효 충돌</span><span>전체 충돌</span></span></p>
       <p>· 교육과정 밖 식은 교육과정 안 식으로 풀어 설명하면 인정(설명 못 하면 0점)</p>
       </div>
     </div>
@@ -483,15 +499,15 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
           <h2>[2] 기준 온도 측정값</h2>
           <p class="ask">기준 온도에서 촉매 없음 · 있음 각각 「실험하기」 → ④ 값을 그 줄에 적음</p>
           <div class="g2">
-            <span></span><span class="lab">전체 충돌</span><span class="lab">유효 충돌</span><span class="lab">회수한 B</span><span class="lab">생성물 비율</span>
-            <span class="lab">촉매 없음</span><input data-f="s2.no.aa" aria-label="촉매 없음 전체 충돌"><input data-f="s2.no.eff" aria-label="촉매 없음 유효 충돌"><input data-f="s2.no.nB" aria-label="촉매 없음 회수한 B"><input data-f="s2.no.ratio" aria-label="촉매 없음 생성물 비율">
-            <span class="lab">촉매 있음</span><input data-f="s2.cat.aa" aria-label="촉매 있음 전체 충돌"><input data-f="s2.cat.eff" aria-label="촉매 있음 유효 충돌"><input data-f="s2.cat.nB" aria-label="촉매 있음 회수한 B"><input data-f="s2.cat.ratio" aria-label="촉매 있음 생성물 비율">
+            <span></span><span class="lab">전체 충돌</span><span class="lab">유효 충돌</span><span class="lab">생성된 B</span><span class="lab">생성물 비율</span>
+            <span class="lab">촉매 없음</span><input data-f="s2.no.aa" aria-label="촉매 없음 전체 충돌"><input data-f="s2.no.eff" aria-label="촉매 없음 유효 충돌"><input data-f="s2.no.nB" aria-label="촉매 없음 생성된 B"><input data-f="s2.no.ratio" aria-label="촉매 없음 생성물 비율">
+            <span class="lab">촉매 있음</span><input data-f="s2.cat.aa" aria-label="촉매 있음 전체 충돌"><input data-f="s2.cat.eff" aria-label="촉매 있음 유효 충돌"><input data-f="s2.cat.nB" aria-label="촉매 있음 생성된 B"><input data-f="s2.cat.ratio" aria-label="촉매 있음 생성물 비율">
           </div>
         </div>
         <div class="sec" data-s="3" hidden>
           <div class="s3h"><h2>[3] 에너지 변화 그래프</h2><span class="lg"><i></i>촉매 없음<i class="dash"></i>촉매 있음</span></div>
           <p class="ask">반응물 · 생성물 높이와 촉매 없음 · 있음 두 경로를 그리고 Ea 두 개 · ΔH를 화살표와 값으로 표시하시오.</p>
-          <p class="note" id="ahint"></p>
+          <p class="note">동그라미를 끌어 높이 정함<br><span id="ahint"></span></p>
           <div class="g3">
             <svg id="g3" role="img" aria-label="에너지 변화 그래프"></svg>
             <div class="ap">
@@ -504,34 +520,52 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         <div class="sec" data-s="4" hidden>
           <h2>[4] 속도 증가비 (기준 온도)</h2>
           <p class="ask">기준 온도에서 촉매 없음 · 있음의 속도 증가비를 구하시오.</p>
-          <div class="pick"><span class="lab">쓴 값 (하나 고름)</span><button type="button" data-b="nB" aria-pressed="false">회수한 B</button><button type="button" data-b="frac" aria-pressed="false">유효 충돌 몫</button><button type="button" data-b="above" aria-pressed="false">Ea보다 큰 충돌 수</button></div>
-          <div class="syms stk" data-k="÷ × ( ) ="></div>
+          <div class="stk"><p class="note" id="tail"></p><div class="syms" data-k="÷ × ( ) ="></div></div>
           <div class="g4">
+            <label for="f-fsel">식 고르기</label><select id="f-fsel" data-sel="s4.fsel"><option value="" disabled hidden>목록에서 고름</option><option value="1">생성된 B(촉매 있음) ÷ 생성된 B(촉매 없음)</option><option value="2">유효 충돌 비율(촉매 있음) ÷ 유효 충돌 비율(촉매 없음)</option><option value="3">활성화 에너지(촉매 있음)보다 큰 충돌 수 ÷ 활성화 에너지(촉매 없음)보다 큰 충돌 수</option><option value="4">전체 충돌(촉매 있음) ÷ 전체 충돌(촉매 없음)</option><option value="5">생성된 B(촉매 없음) ÷ 생성된 B(촉매 있음)</option><option value="6">직접 쓰기</option></select>
             <label for="f-formula">식</label><textarea id="f-formula" data-f="s4.formula" rows="1"></textarea>
             <label for="f-sub">대입</label><textarea id="f-sub" data-f="s4.sub" rows="1"></textarea>
-            <label for="f-ans">답</label><div class="ans"><input id="f-ans" data-f="s4.ans"><button type="button" id="calc2">계산기</button><span class="u">(소수 둘째 자리까지)</span></div>
+            <label for="f-ans">답</label><div class="ans"><input id="f-ans" data-f="s4.ans"><button type="button" id="calc2">계산기</button><span class="u">(소수 둘째 자리까지 · 예 3.67)</span></div>
           </div>
         </div>
         <div class="sec" data-s="5" hidden>
           <h2>[5] 최저 온도 찾기</h2>
-          <p class="ask">목표 생성물 비율을 얻는 최저 온도를 촉매 없음에서 찾으시오.</p>
-          <p class="ask">· 최저 온도: 300~500 K 가운데 목표 이상이 되는 가장 낮은 온도</p>
+          <p class="ask">목표 생성물 비율을 얻는 최저 온도를 촉매 없음 · 있음 각각 찾으시오.</p>
+          <p class="ask">· 단추 온도(20 K 간격) 가운데 목표 이상이 처음 되는 온도 · 계산 아님</p>
+          <p class="ask">예) 목표 0.40: 460 K 0.38 · 480 K 0.42 → 480 K</p>
           <div id="g5"></div>
-          <div class="tline"><span class="lab">최저 온도</span><label for="f-tminN">촉매 없음</label><input id="f-tminN" data-f="s5.tminN"><span class="u">K</span></div>
+          <div class="tline"><span class="lab">최저 온도</span><label for="f-tminN">촉매 없음</label><input id="f-tminN" data-f="s5.tminN"><span class="u">K</span><label for="f-tminC">촉매 있음</label><input id="f-tminC" data-f="s5.tminC"><span class="u">K</span></div>
         </div>
         <div class="sec g6" data-s="6" hidden>
           <h2>[6] 설명</h2><div class="s6h stk"><div class="syms" data-k="ΔH ΔS계 ΔS주위 ΔS전체 Ea &gt; &lt; = →"></div></div>
           <label for="f-ga">(가) 촉매가 반응을 빠르게 하는 까닭을 [2] 측정값(전체 충돌 · 유효 충돌)을 근거로 쓰시오.</label>
           <textarea id="f-ga" data-f="s6.ga"></textarea>
-          
+          <label for="f-na">(나) 기체 분자 수 변화로 ΔS계 가 음수인 까닭을 쓰시오.</label>
+          <textarea id="f-na" data-f="s6.na"></textarea>
+        </div>
+        <div class="sec g7" data-s="7" hidden>
+          <h2>[7] 자발성 · 공정 조건</h2><div class="s6h stk"><div class="syms" data-k="ΔH ΔS계 ΔS주위 ΔS전체 Ea &gt; &lt; = → ÷ ×"></div></div>
+          <p class="ask">(가) ΔS전체 = 0 이 되는 온도 T 를 구하시오.</p>
+          <div class="g4">
+            <label for="f-7fsel">식 고르기</label><select id="f-7fsel" data-sel="s7.fsel"><option value="" disabled hidden>목록에서 고름</option><option value="1">T = ΔH ÷ ΔS계</option><option value="2">T = ΔS계 ÷ ΔH</option><option value="3">T = ΔH × ΔS계</option><option value="4">직접 쓰기</option></select>
+            <label for="f-7f">식</label><textarea id="f-7f" data-f="s7.f" rows="1"></textarea>
+            <label for="f-7sub">대입</label><textarea id="f-7sub" data-f="s7.sub" rows="1"></textarea>
+            <label for="f-7ans">답</label><div class="ans"><input id="f-7ans" data-f="s7.ans"><span class="u">K (정수 K · 예 467)</span></div>
+          </div>
+          <p class="ask">(나) 이 반응이 자발적인 온도 범위를 고르고 까닭을 쓰시오.</p>
+          <div class="pick" data-pk="s7.dir"><button type="button" data-v="low" aria-pressed="false">T 보다 낮을 때</button><button type="button" data-v="high" aria-pressed="false">T 보다 높을 때</button></div>
+          <label for="f-7dwhy">까닭</label><textarea id="f-7dwhy" data-f="s7.dwhy"></textarea>
+          <p class="ask">(다) 관찰 시간 안에 목표 생성물 비율에 닿으면서 자발적인 조건은 하나가 아님. 이런 조건이 되는 촉매와 온도 범위를 쓰시오.</p>
+          <div class="tline"><span class="lab">촉매</span><div class="pick" data-pk="s7.cat"><button type="button" data-v="0" aria-pressed="false">없음</button><button type="button" data-v="1" aria-pressed="false">있음</button></div></div>
+          <div class="tline"><label for="f-7lo">단추 온도</label><select id="f-7lo" data-sel="s7.lo"><option value="" disabled hidden>고름</option></select><span class="u">K 이상</span><select id="f-7hi" data-sel="s7.hi" aria-label="단추 온도 K 이하"><option value="" disabled hidden>고름</option></select><span class="u">K 이하</span></div>
         </div>
       </div>
       <p id="more" hidden>▼ 아래에 칸 더 있음</p>
-      <div class="foot"><button type="button" id="prev">◀ 이전</button><button type="button" id="next">다음 ▶</button><span class="sp"></span><button type="button" id="undo" title="방금 고친 것 되돌림 (Ctrl+Z)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2 6l3.5 3.5M2.5 6H10a4 4 0 0 1 0 8H7"/></svg>되돌리기</button><button type="button" id="again" title="되돌린 것 다시 함 (Ctrl+Y)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2 6l3.5 3.5M2.5 6H10a4 4 0 0 1 0 8H7"/></svg>되살리기</button><button type="button" id="sub">제출</button></div>
+      <div class="foot"><button type="button" id="prev">◀ 이전</button><button type="button" id="next">다음 ▶</button><button type="button" id="sub" hidden>제출</button><span class="sp"></span><button type="button" id="undo" title="방금 고친 것 되돌림 (Ctrl+Z)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2 6l3.5 3.5M2.5 6H10a4 4 0 0 1 0 8H7"/></svg>되돌리기</button><button type="button" id="again" title="되돌린 것 다시 함 (Ctrl+Y)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2 6l3.5 3.5M2.5 6H10a4 4 0 0 1 0 8H7"/></svg>되살리기</button></div>
     </div>
     </div>
     <h2 class="lh" id="lh">지금까지 한 실험</h2>
-    <div id="logwrap"><table id="log"><thead><tr><th>온도</th><th>촉매</th><th>전체 충돌</th><th>유효 충돌</th><th>회수한 B</th><th>생성물 비율</th></tr></thead><tbody id="logb"></tbody></table></div>
+    <div id="logwrap"><table id="log"><thead><tr><th>온도</th><th>촉매</th><th>전체 충돌</th><th>유효 충돌</th><th>생성된 B</th><th>생성물 비율</th></tr></thead><tbody id="logb"></tbody></table></div>
   </section>
 </main>
 <section id="done" hidden>
@@ -544,6 +578,32 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   <div class="cfn" id="cfn"></div>
   <p class="warn">· 빈 칸이 있어도 제출됨<br>· 연습은 결과 뒤 틀린 칸을 고쳐 다시 낼 수 있음<br>· 본평가는 제출하면 못 고침</p>
   <div class="row"><button type="button" id="cfback">돌아가서 더 쓰기</button><button type="button" id="cfgo" class="go">제출하기</button></div>
+</div></div>
+<div id="prob" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="probh">
+  <h2 id="probh">문제</h2>
+  <div class="pf">
+    <figure><svg viewBox="0 0 378 136" role="img" aria-label="공정 그림"><g fill="none" stroke-width="3"><path d="M4 80 H90" stroke="#2f6fd0"/><path d="M252 80 H278" stroke="#e07b1a"/></g><path d="M100 80 L88 73 L88 87 Z" fill="#2f6fd0"/><path d="M290 80 L278 73 L278 87 Z" fill="#e07b1a"/>
+      <rect x="102" y="30" width="146" height="100" rx="4" fill="#fff" stroke="#5b6675" stroke-width="2"/><rect x="293" y="92" width="82" height="37" fill="rgba(224,123,26,0.30)"/><rect x="292" y="30" width="84" height="100" rx="4" fill="none" stroke="#5b6675" stroke-width="2"/>
+      <g fill="#2f6fd0"><circle cx="124" cy="52" r="7"/><circle cx="160" cy="46" r="7"/><circle cx="200" cy="56" r="7"/><circle cx="232" cy="46" r="7"/><circle cx="118" cy="92" r="7"/><circle cx="150" cy="80" r="7"/><circle cx="186" cy="100" r="7"/><circle cx="222" cy="86" r="7"/><circle cx="136" cy="116" r="7"/><circle cx="178" cy="72" r="7"/><circle cx="210" cy="118" r="7"/><circle cx="236" cy="112" r="7"/></g>
+      <g fill="#e07b1a"><circle cx="306" cy="106" r="7"/><circle cx="328" cy="116" r="7"/><circle cx="350" cy="104" r="7"/><circle cx="366" cy="118" r="7"/></g>
+      <text x="0" y="20">공급구</text><text x="175" y="20" text-anchor="middle">반응기</text><text x="334" y="20" text-anchor="middle">회수 탱크</text>
+      <text x="46" y="108" text-anchor="middle" font-weight="700" style="fill:#2f6fd0">A</text><text x="266" y="108" text-anchor="middle" font-weight="700" style="fill:#e07b1a">B</text></svg>
+      <figcaption>[그림 1]</figcaption></figure>
+    <ul>
+      <li>· 반응: 2A(g) → B(g) · A 두 개가 부딪쳐 B 한 개가 됨 · 발열</li>
+      <li>· 반응기: A 가 늘 100개가 되게 채움 · 생긴 B 는 회수 탱크로 옮김</li>
+      <li>· 생성물 비율 = 생성된 B ÷ (A 100 + 생성된 B)</li>
+      <li>· 관찰 시간 <span data-c="tobs"></span>초 동안 생성물 비율이 목표 <span data-c="tg"></span> 이상이면 성공</li>
+      <li>· 기준 온도 <span data-c="tref"></span> K = 촉매 없음 · 있음의 속도를 비교하는 온도([2] · [4])</li>
+      <li>· 반응 정보: ΔH <span data-c="dh"></span> kJ/mol · Ea(촉매 없음) <span data-c="ean"></span> · Ea(촉매 있음) <span data-c="eac"></span> kJ/mol · <span class="nw">ΔS계 <span data-c="ds"></span> J/(mol·K)</span></li>
+    </ul>
+  </div>
+  <p class="ask">온도(300~500 K)와 촉매를 바꿔 가며 실험하여, 관찰 시간 안에 목표 생성물 비율에 닿으면서 자발적인 공정 조건을 찾으시오. (단, 그런 조건은 하나가 아님)</p>
+  <ul>
+    <li>· 순서: [1] 조건 → [2] 기준 온도 측정 → [3] 에너지 그래프 → [4] 속도 증가비 → [5] 최저 온도 → [6] 촉매 · 엔트로피 → [7] 자발성 · 공정 조건</li>
+    <li>· 적는 자릿수: 비율 · 속도 증가비 = 소수 둘째 자리까지(예 3.666… → 3.67) · 온도 = 정수 K(예 466.667 K → 467 K) · 더 긴 자릿수는 계산 오류로 봄</li>
+  </ul>
+  <div class="row"><button type="button" id="probgo" class="go">실험 시작</button></div>
 </div></div>
 <div id="sf" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sfh">
   <h2 id="sfh"></h2>
@@ -797,7 +857,7 @@ if (root) root.RxModel = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>
-const COMBOS = [[24,17,-92,0.3,70,500],[24,17,-71,0.3,70,500],[24,17,-84,0.3,70,500],[24,17,-63,0.3,70,500],[20,15,-97,0.35,55,380],[20,15,-76,0.35,55,400],[20,15,-88,0.35,55,420],[20,15,-67,0.35,55,440],[20,16,-80,0.35,55,380],[20,16,-95,0.35,55,400],[20,16,-74,0.35,55,420],[20,16,-86,0.35,55,440],[20,17,-65,0.35,55,380],[20,17,-99,0.35,55,400],[20,17,-78,0.35,55,420],[20,17,-90,0.35,55,440],[21,15,-69,0.35,55,420],[21,15,-82,0.35,55,440],[21,15,-92,0.35,55,460],[21,15,-71,0.35,55,480],[21,16,-84,0.35,55,400],[21,16,-63,0.35,55,420],[21,16,-97,0.35,55,440],[21,16,-76,0.35,55,460],[21,17,-88,0.35,55,400],[21,17,-67,0.35,55,420],[21,17,-80,0.35,55,440],[21,17,-95,0.35,55,460],[21,18,-74,0.35,55,400],[21,18,-86,0.35,55,420],[21,18,-65,0.35,55,440],[21,18,-99,0.35,55,460],[18,14,-78,0.4,50,360],[18,14,-90,0.4,50,380],[18,14,-69,0.4,50,400],[18,14,-82,0.4,50,420],[18,15,-92,0.4,50,360],[18,15,-71,0.4,50,380],[18,15,-84,0.4,50,400],[18,15,-63,0.4,50,420],[19,14,-97,0.4,50,380],[19,14,-76,0.4,50,400],[19,14,-88,0.4,50,420],[19,14,-67,0.4,50,440],[19,15,-80,0.4,50,380],[19,15,-95,0.4,50,400],[19,15,-74,0.4,50,420],[19,15,-86,0.4,50,440],[19,16,-65,0.4,50,380],[19,16,-99,0.4,50,400],[19,16,-78,0.4,50,420],[19,16,-90,0.4,50,440],[20,14,-69,0.4,50,420],[20,14,-82,0.4,50,440],[20,14,-92,0.4,50,460],[20,14,-71,0.4,50,480],[20,15,-84,0.4,50,380],[20,15,-63,0.4,50,400],[20,15,-97,0.4,50,420],[20,15,-76,0.4,50,440],[20,16,-88,0.4,50,380],[20,16,-67,0.4,50,400],[20,16,-80,0.4,50,420],[20,16,-95,0.4,50,440],[20,17,-74,0.4,50,380],[20,17,-86,0.4,50,400],[20,17,-65,0.4,50,420],[20,17,-99,0.4,50,440],[21,14,-78,0.4,50,500],[21,14,-90,0.4,50,500],[21,14,-69,0.4,50,500],[21,14,-82,0.4,50,500],[21,15,-92,0.4,50,420],[21,15,-71,0.4,50,440],[21,15,-84,0.4,50,460],[21,15,-63,0.4,50,480],[21,16,-97,0.4,50,400],[21,16,-76,0.4,50,420],[21,16,-88,0.4,50,440],[21,16,-67,0.4,50,460],[21,17,-80,0.4,50,400],[21,17,-95,0.4,50,420],[21,17,-74,0.4,50,440],[21,17,-86,0.4,50,460],[21,18,-65,0.4,50,400],[21,18,-99,0.4,50,420],[21,18,-78,0.4,50,440],[21,18,-90,0.4,50,460],[21,17,-69,0.4,65,400],[21,17,-82,0.4,65,420],[21,17,-92,0.4,65,440],[21,17,-71,0.4,65,460],[21,18,-84,0.4,65,400],[21,18,-63,0.4,65,420],[21,18,-97,0.4,65,440],[21,18,-76,0.4,65,460],[22,17,-88,0.4,65,400],[22,17,-67,0.4,65,420],[22,17,-80,0.4,65,440],[22,17,-95,0.4,65,460],[22,18,-74,0.4,65,400],[22,18,-86,0.4,65,420],[22,18,-65,0.4,65,440],[22,18,-99,0.4,65,460],[22,19,-78,0.4,65,400],[22,19,-90,0.4,65,420],[22,19,-69,0.4,65,440],[22,19,-82,0.4,65,460],[23,17,-92,0.4,65,420],[23,17,-71,0.4,65,440],[23,17,-84,0.4,65,460],[23,17,-63,0.4,65,480],[23,18,-97,0.4,65,420],[23,18,-76,0.4,65,440],[23,18,-88,0.4,65,460],[23,18,-67,0.4,65,480],[23,19,-80,0.4,65,420],[23,19,-95,0.4,65,440],[23,19,-74,0.4,65,460],[23,19,-86,0.4,65,480],[19,15,-65,0.4,70,360],[19,15,-99,0.4,70,380],[19,15,-78,0.4,70,400],[19,15,-90,0.4,70,420],[20,15,-69,0.4,70,380],[20,15,-82,0.4,70,400],[20,15,-92,0.4,70,420],[20,15,-71,0.4,70,440],[20,17,-84,0.4,70,380],[20,17,-63,0.4,70,400],[20,17,-97,0.4,70,420],[20,17,-76,0.4,70,440],[18,14,-88,0.45,60,340],[18,14,-67,0.45,60,360],[18,14,-80,0.45,60,380],[18,14,-95,0.45,60,400],[18,15,-74,0.45,60,340],[18,15,-86,0.45,60,360],[18,15,-65,0.45,60,380],[18,15,-99,0.45,60,400],[19,14,-78,0.45,60,360],[19,14,-90,0.45,60,380],[19,14,-69,0.45,60,400],[19,14,-82,0.45,60,420],[19,15,-92,0.45,60,360],[19,15,-71,0.45,60,380],[19,15,-84,0.45,60,400],[19,15,-63,0.45,60,420],[19,16,-97,0.45,60,360],[19,16,-76,0.45,60,380],[19,16,-88,0.45,60,400],[19,16,-67,0.45,60,420],[20,14,-80,0.45,60,420],[20,14,-95,0.45,60,440],[20,14,-74,0.45,60,460],[20,14,-86,0.45,60,480],[20,15,-65,0.45,60,380],[20,15,-99,0.45,60,400],[20,15,-78,0.45,60,420],[20,15,-90,0.45,60,440],[20,16,-69,0.45,60,380],[20,16,-82,0.45,60,400],[20,16,-92,0.45,60,420],[20,16,-71,0.45,60,440],[20,17,-84,0.45,60,380],[20,17,-63,0.45,60,400],[20,17,-97,0.45,60,420],[20,17,-76,0.45,60,440],[21,14,-88,0.45,60,500],[21,14,-67,0.45,60,500],[21,14,-80,0.45,60,500],[21,14,-95,0.45,60,500],[21,15,-74,0.45,60,420],[21,15,-86,0.45,60,440],[21,15,-65,0.45,60,460],[21,15,-99,0.45,60,480],[21,16,-78,0.45,60,400],[21,16,-90,0.45,60,420],[21,16,-69,0.45,60,440],[21,16,-82,0.45,60,460],[21,17,-92,0.45,60,400],[21,17,-71,0.45,60,420],[21,17,-84,0.45,60,440],[21,17,-63,0.45,60,460],[21,18,-97,0.45,60,400],[21,18,-76,0.45,60,420],[21,18,-88,0.45,60,440],[21,18,-67,0.45,60,460],[22,15,-80,0.45,60,500],[22,15,-95,0.45,60,500],[22,15,-74,0.45,60,500],[22,15,-86,0.45,60,500],[22,16,-65,0.45,60,420],[22,16,-99,0.45,60,440],[22,16,-78,0.45,60,460],[22,16,-90,0.45,60,480],[22,17,-69,0.45,60,420],[22,17,-82,0.45,60,440],[22,17,-92,0.45,60,460],[22,17,-71,0.45,60,480],[22,18,-84,0.45,60,420],[22,18,-63,0.45,60,440],[22,18,-97,0.45,60,460],[22,18,-76,0.45,60,480],[22,19,-88,0.45,60,420],[22,19,-67,0.45,60,440],[22,19,-80,0.45,60,460],[22,19,-95,0.45,60,480]];
+const COMBOS = [[24,17,-92,0.3,70,500,-214],[24,17,-71,0.3,70,500,-165],[24,17,-84,0.3,70,500,-195],[24,17,-63,0.3,70,500,-147],[20,15,-97,0.35,55,380,-249],[20,15,-76,0.35,55,400,-195],[20,15,-88,0.35,55,420,-226],[20,15,-67,0.35,55,440,-172],[20,16,-80,0.35,55,380,-205],[20,16,-95,0.35,55,400,-244],[20,16,-74,0.35,55,420,-190],[20,16,-86,0.35,55,440,-221],[20,17,-65,0.35,55,380,-167],[20,17,-99,0.35,55,400,-254],[20,17,-78,0.35,55,420,-200],[20,17,-90,0.35,55,440,-231],[21,15,-69,0.35,55,420,-168],[21,15,-82,0.35,55,440,-200],[21,15,-92,0.35,55,460,-224],[21,15,-71,0.35,55,480,-173],[21,16,-84,0.35,55,400,-205],[21,16,-63,0.35,55,420,-154],[21,16,-97,0.35,55,440,-237],[21,16,-76,0.35,55,460,-185],[21,17,-88,0.35,55,400,-215],[21,17,-67,0.35,55,420,-163],[21,17,-80,0.35,55,440,-195],[21,17,-95,0.35,55,460,-232],[21,18,-74,0.35,55,400,-180],[21,18,-86,0.35,55,420,-210],[21,18,-65,0.35,55,440,-159],[21,18,-99,0.35,55,460,-241],[18,14,-78,0.4,50,360,-211],[18,14,-90,0.4,50,380,-243],[18,14,-69,0.4,50,400,-186],[18,14,-82,0.4,50,420,-222],[18,15,-92,0.4,50,360,-249],[18,15,-71,0.4,50,380,-192],[18,15,-84,0.4,50,400,-227],[18,15,-63,0.4,50,420,-170],[19,14,-97,0.4,50,380,-249],[19,14,-76,0.4,50,400,-195],[19,14,-88,0.4,50,420,-226],[19,14,-67,0.4,50,440,-172],[19,15,-80,0.4,50,380,-205],[19,15,-95,0.4,50,400,-244],[19,15,-74,0.4,50,420,-190],[19,15,-86,0.4,50,440,-221],[19,16,-65,0.4,50,380,-167],[19,16,-99,0.4,50,400,-254],[19,16,-78,0.4,50,420,-200],[19,16,-90,0.4,50,440,-231],[20,14,-69,0.4,50,420,-168],[20,14,-82,0.4,50,440,-200],[20,14,-92,0.4,50,460,-224],[20,14,-71,0.4,50,480,-173],[20,15,-84,0.4,50,380,-205],[20,15,-63,0.4,50,400,-154],[20,15,-97,0.4,50,420,-237],[20,15,-76,0.4,50,440,-185],[20,16,-88,0.4,50,380,-215],[20,16,-67,0.4,50,400,-163],[20,16,-80,0.4,50,420,-195],[20,16,-95,0.4,50,440,-232],[20,17,-74,0.4,50,380,-180],[20,17,-86,0.4,50,400,-210],[20,17,-65,0.4,50,420,-159],[20,17,-99,0.4,50,440,-241],[21,14,-78,0.4,50,500,-181],[21,14,-90,0.4,50,500,-209],[21,14,-69,0.4,50,500,-160],[21,14,-82,0.4,50,500,-191],[21,15,-92,0.4,50,420,-214],[21,15,-71,0.4,50,440,-165],[21,15,-84,0.4,50,460,-195],[21,15,-63,0.4,50,480,-147],[21,16,-97,0.4,50,400,-226],[21,16,-76,0.4,50,420,-177],[21,16,-88,0.4,50,440,-205],[21,16,-67,0.4,50,460,-156],[21,17,-80,0.4,50,400,-186],[21,17,-95,0.4,50,420,-221],[21,17,-74,0.4,50,440,-172],[21,17,-86,0.4,50,460,-200],[21,18,-65,0.4,50,400,-151],[21,18,-99,0.4,50,420,-230],[21,18,-78,0.4,50,440,-181],[21,18,-90,0.4,50,460,-209],[21,17,-69,0.4,65,400,-168],[21,17,-82,0.4,65,420,-200],[21,17,-92,0.4,65,440,-224],[21,17,-71,0.4,65,460,-173],[21,18,-84,0.4,65,400,-205],[21,18,-63,0.4,65,420,-154],[21,18,-97,0.4,65,440,-237],[21,18,-76,0.4,65,460,-185],[22,17,-88,0.4,65,400,-205],[22,17,-67,0.4,65,420,-156],[22,17,-80,0.4,65,440,-186],[22,17,-95,0.4,65,460,-221],[22,18,-74,0.4,65,400,-172],[22,18,-86,0.4,65,420,-200],[22,18,-65,0.4,65,440,-151],[22,18,-99,0.4,65,460,-230],[22,19,-78,0.4,65,400,-181],[22,19,-90,0.4,65,420,-209],[22,19,-69,0.4,65,440,-160],[22,19,-82,0.4,65,460,-191],[23,17,-92,0.4,65,420,-204],[23,17,-71,0.4,65,440,-158],[23,17,-84,0.4,65,460,-187],[23,17,-63,0.4,65,480,-140],[23,18,-97,0.4,65,420,-216],[23,18,-76,0.4,65,440,-169],[23,18,-88,0.4,65,460,-196],[23,18,-67,0.4,65,480,-149],[23,19,-80,0.4,65,420,-178],[23,19,-95,0.4,65,440,-211],[23,19,-74,0.4,65,460,-164],[23,19,-86,0.4,65,480,-191],[19,15,-65,0.4,70,360,-176],[19,15,-99,0.4,70,380,-268],[19,15,-78,0.4,70,400,-211],[19,15,-90,0.4,70,420,-243],[20,15,-69,0.4,70,380,-177],[20,15,-82,0.4,70,400,-210],[20,15,-92,0.4,70,420,-236],[20,15,-71,0.4,70,440,-182],[20,17,-84,0.4,70,380,-215],[20,17,-63,0.4,70,400,-162],[20,17,-97,0.4,70,420,-249],[20,17,-76,0.4,70,440,-195],[18,14,-88,0.45,60,340,-238],[18,14,-67,0.45,60,360,-181],[18,14,-80,0.45,60,380,-216],[18,14,-95,0.45,60,400,-257],[18,15,-74,0.45,60,340,-200],[18,15,-86,0.45,60,360,-232],[18,15,-65,0.45,60,380,-176],[18,15,-99,0.45,60,400,-268],[19,14,-78,0.45,60,360,-200],[19,14,-90,0.45,60,380,-231],[19,14,-69,0.45,60,400,-177],[19,14,-82,0.45,60,420,-210],[19,15,-92,0.45,60,360,-236],[19,15,-71,0.45,60,380,-182],[19,15,-84,0.45,60,400,-215],[19,15,-63,0.45,60,420,-162],[19,16,-97,0.45,60,360,-249],[19,16,-76,0.45,60,380,-195],[19,16,-88,0.45,60,400,-226],[19,16,-67,0.45,60,420,-172],[20,14,-80,0.45,60,420,-195],[20,14,-95,0.45,60,440,-232],[20,14,-74,0.45,60,460,-180],[20,14,-86,0.45,60,480,-210],[20,15,-65,0.45,60,380,-159],[20,15,-99,0.45,60,400,-241],[20,15,-78,0.45,60,420,-190],[20,15,-90,0.45,60,440,-220],[20,16,-69,0.45,60,380,-168],[20,16,-82,0.45,60,400,-200],[20,16,-92,0.45,60,420,-224],[20,16,-71,0.45,60,440,-173],[20,17,-84,0.45,60,380,-205],[20,17,-63,0.45,60,400,-154],[20,17,-97,0.45,60,420,-237],[20,17,-76,0.45,60,440,-185],[21,14,-88,0.45,60,500,-205],[21,14,-67,0.45,60,500,-156],[21,14,-80,0.45,60,500,-186],[21,14,-95,0.45,60,500,-221],[21,15,-74,0.45,60,420,-172],[21,15,-86,0.45,60,440,-200],[21,15,-65,0.45,60,460,-151],[21,15,-99,0.45,60,480,-230],[21,16,-78,0.45,60,400,-181],[21,16,-90,0.45,60,420,-209],[21,16,-69,0.45,60,440,-160],[21,16,-82,0.45,60,460,-191],[21,17,-92,0.45,60,400,-214],[21,17,-71,0.45,60,420,-165],[21,17,-84,0.45,60,440,-195],[21,17,-63,0.45,60,460,-147],[21,18,-97,0.45,60,400,-226],[21,18,-76,0.45,60,420,-177],[21,18,-88,0.45,60,440,-205],[21,18,-67,0.45,60,460,-156],[22,15,-80,0.45,60,500,-178],[22,15,-95,0.45,60,500,-211],[22,15,-74,0.45,60,500,-164],[22,15,-86,0.45,60,500,-191],[22,16,-65,0.45,60,420,-144],[22,16,-99,0.45,60,440,-220],[22,16,-78,0.45,60,460,-173],[22,16,-90,0.45,60,480,-200],[22,17,-69,0.45,60,420,-153],[22,17,-82,0.45,60,440,-182],[22,17,-92,0.45,60,460,-204],[22,17,-71,0.45,60,480,-158],[22,18,-84,0.45,60,420,-187],[22,18,-63,0.45,60,440,-140],[22,18,-97,0.45,60,460,-216],[22,18,-76,0.45,60,480,-169],[22,19,-88,0.45,60,420,-196],[22,19,-67,0.45,60,440,-149],[22,19,-80,0.45,60,460,-178],[22,19,-95,0.45,60,480,-211]];
 </script>
 <script id="jsg">
 'use strict';
@@ -813,6 +873,7 @@ function grNum(s) {
 const grAnsEq = s => grNorm(s).replace(/[≈≒→]/g, '=');
 const grAns = s => (grBlank(s) ? null : grNum(grAnsEq(s).replace(/^.*=/, '').replace(/^\s*약/, '').replace(/\(?\s*배\s*\)?\s*$/, '')));
 const grSame = (v, x) => v !== null && x !== null && Math.abs(v - x) <= 1e-9 * Math.max(1, Math.abs(x));
+const grDec = s => { const m = /\.(\d+)/.exec(grAnsEq(s).replace(/^.*=/, '').replace(/,/g, '')); return m ? m[1].replace(/0+$/, '').length : 0; };
 const grNear = (w, x) => { const d = (/\.(\d+)/.exec(w) || ['', ''])[1].length; return Math.abs(+w - x) < Math.pow(10, -d) + 1e-12; };
 const GR_NUM = /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+/g;
 const grOpOf = s => { const t = s.replace(/[\s()]/g, ''); return /^[÷/]$/.test(t) ? '나눗셈' : /^-$/.test(t) ? '뺄셈' : /^[×x*·]$/i.test(t) ? '곱셈' : /^\+$/.test(t) ? '덧셈' : '모름'; };
@@ -828,7 +889,10 @@ function grReadSub(s) {
 }
 const GR_S1 = [['dH', '[1] 반응 엔탈피 ΔH', 'dH'], ['EaN', '[1] 활성화 에너지 Ea(촉매 없음)', 'EaN'], ['EaC', '[1] 활성화 에너지 Ea(촉매 있음)', 'EaC'],
   ['tObs', '[1] 관찰 시간', 't_obs'], ['target', '[1] 목표 생성물 비율', 'target'], ['Tref', '[1] 기준 온도', 'Tref']];
-const GR_S2 = [['aa', '전체 충돌'], ['eff', '유효 충돌'], ['nB', '회수한 B'], ['ratio', '생성물 비율']];
+const GR_S2 = [['aa', '전체 충돌'], ['eff', '유효 충돌'], ['nB', '생성된 B'], ['ratio', '생성물 비율']];
+const GR_FSEL = { 1: ['nB'], 2: ['frac'], 3: ['above'] };
+const grSpont = (M, c, tminC) => { const ts = c.dH * 1000 / c.dS, ok = tminC == null ? [] : M.TEMPS.filter(t => t >= tminC && t < ts);
+  return { dS_sys: c.dS, T_star: Math.round(ts * 10) / 10, T_star_int: Math.round(ts), dir: 'low', cat: '1', ok_T: ok, lo: ok.length ? ok[0] : null, hi: ok.length ? ok[ok.length - 1] : null }; };
 const GR_SIDES = [['no', '촉매 없음', false], ['cat', '촉매 있음', true]];
 const grG = (o, ...ks) => ks.reduce((v, k) => (v && typeof v === 'object' ? v[k] : undefined), o);
 const grLvl = v => (grBlank(v) || !isFinite(+v) ? null : +v);
@@ -870,9 +934,14 @@ function grJudge(sub, k) {
   const s12blank = GR_S1.every(([f]) => grBlank(grG(sh, 's1', f))) && GR_SIDES.every(([s]) => GR_S2.every(([f]) => grBlank(grG(sh, 's2', s, f))));
   const e1empty = s12blank && gr.empty;
   const e1 = gr.reversed ? '하 20 (높낮이 반대)' : e1empty ? '하 20 (요소 1 통째 빈)' : E >= 3 ? '하 20 (E 3 이상)' : E === 0 ? '상 40' : '중 30';
-  const s4 = sh.s4 || {}, s5 = sh.s5 || {}, basis = Array.isArray(s4.basis) ? s4.basis : [];
+  const s4 = sh.s4 || {}, s5 = sh.s5 || {}, fsel = grBlank(s4.fsel) ? '' : String(s4.fsel).trim();
+  const basis = fsel ? (/^[1-3]$/.test(fsel) ? GR_FSEL[fsel] : []) : Array.isArray(s4.basis) ? s4.basis : [];
+  const wrongF = fsel === '4', sel5 = fsel === '5';
   const noF = grBlank(s4.formula), noSub = grBlank(s4.sub), hasProc = !noF || !noSub, ans = grAns(s4.ans), memo = [];
   if (hasProc && noF) memo.push('식 칸 빈 칸 → 상 아님(경계안 3절)');
+  if (wrongF) memo.push('고른 식 ④ 전체 충돌 비 = 식 틀림');
+  const longDec = ans !== null && grDec(s4.ans) >= 3;
+  if (longDec) memo.push('자릿수 오류(소수 둘째 자리까지)');
   const fStr = noSub && !noF ? grNorm(s4.formula).replace(/([A-Za-zΑ-Ωα-ω가-힣])\d+/g, '$1') : '';
   let rdF = fStr ? grReadSub(fStr) : null;
   if (rdF && rdF.op === '모름') rdF = null;
@@ -901,7 +970,7 @@ function grJudge(sub, k) {
     const { scr, mi, rev } = hit(rd);
     method = ['nB', 'above', 'frac'].find(m => scr[m]) || ['nB', 'frac'].find(m => mi[m]) || (rev ? (rd.raw4 ? 'frac' : 'nB') : null) || (basis.length === 1 ? basis[0] : null);
     viaScreen = !!['nB', 'above', 'frac'].find(m => scr[m]); viaMine = !!['nB', 'frac'].find(m => mi[m]);
-    const back = rev || (rd.op === '나눗셈' && rd.a / rd.b < 1);
+    const back = sel5 || rev || (!wrongF && rd.op === '나눗셈' && rd.a / rd.b < 1);
     if (back && !viaScreen && !viaMine) memo.push('나누는 순서 반대');
     if (method && !viaScreen && !viaMine && !back) memo.push('대입 수가 [2] · 화면 값과 다름 · 교사 확인');
     if (rd.op !== '나눗셈') memo.push('셈 기호: ' + rd.op);
@@ -911,23 +980,27 @@ function grJudge(sub, k) {
     else if (method === 'above') {
       const far = r => Math.abs(rd.a - r.qC) / r.qC + Math.abs(rd.b - r.qN) / r.qN, q = !rd.raw4 && far(rc) < far(rn) ? rc : rn;
       recalc = q.qC / q.qN;
-      if (!back) memo.push('Ea 보다 큰 충돌 수가 정답표와 다름 · 교사 확인');
+      if (!back) memo.push('활성화 에너지보다 큰 충돌 수가 정답표와 다름 · 교사 확인');
     }
     if (recalc === null) teacher = !back && (rd.op === '나눗셈' || rd.op === '모름');
   } else if (!noSub) teacher = true;
+  if (sel5 && !memo.includes('나누는 순서 반대')) memo.push('나누는 순서 반대');
   const inRange = recalc !== null && ans !== null && ans / recalc >= 0.98 - 1e-12 && ans / recalc <= 1.02 + 1e-12;
   const calcOK = !teacher && inRange && rd && rd.op === '나눗셈' && !memo.includes('나누는 순서 반대');
   const minN = grSame(grNum(s5.tminN), k.answers.Tmin_screen.no_cat), minC = grSame(grNum(s5.tminC), k.answers.Tmin_screen.cat), nMin = minN + minC;
-  const s45blank = ['formula', 'sub', 'ans'].every(f => grBlank(s4[f])) && !basis.length && Object.values(s5).every(v => (v && typeof v === 'object') ? Object.values(v).every(grBlank) : grBlank(v));
-  const e2 = s45blank ? '하 10 (요소 2 통째 빈)' : !hasProc && !ansProc ? '하 10 (계산 과정 없음)' : nMin === 0 ? '하 10 (최저 온도 둘 다 틀림)' : nMin === 1 || noF ? '중 20'
+  const s45blank = ['formula', 'sub', 'ans'].every(f => grBlank(s4[f])) && !basis.length && !fsel && Object.values(s5).every(v => (v && typeof v === 'object') ? Object.values(v).every(grBlank) : grBlank(v));
+  const e2 = s45blank ? '하 10 (요소 2 통째 빈)' : !hasProc && !ansProc ? '하 10 (계산 과정 없음)' : nMin === 0 ? '하 10 (최저 온도 둘 다 틀림)' : nMin === 1 || noF || longDec || wrongF || sel5 ? '중 20'
     : teacher ? '교사 확인 (상 30 또는 중 20 · ' + (rd ? '다시 계산 못 함' : '대입 줄에서 두 수를 못 읽음') + ')' : calcOK ? '상 30' : '중 20';
   const why = [];
   const s2blank = GR_SIDES.every(([s]) => GR_S2.every(([f]) => grBlank(grG(sh, 's2', s, f))));
   if (ans !== null && !hasProc && !ansProc && s2blank) why.push('측정 기록 · 계산 과정 없이 답만 있음');
   const fromMine = [mine.nB && mine.nB[0] / mine.nB[1], mine.frac && mine.frac[0] / mine.frac[1]].filter(x => x);
   const viaA = ansProc && ['nB', 'above', 'frac'].some(m => hit(rdA).scr[m]);
-  if (ans !== null && !viaScreen && !viaMine && !viaA && !fromMine.some(x => ans / x >= 0.98 && ans / x <= 1.02)) why.push('적은 측정값으로 나올 수 없는 답');
-  const outside = ['formula', 'sub', 'ans'].map(f => s4[f]).concat(['ga', 'na', 'da'].map(f => grG(sh, 's6', f))).filter(x => !grBlank(x)).some(x => GR_OUTSIDE.test(grNorm(x)));
+  const viaAA = wrongF && !!rd && !rd.raw4 && [[rc.aa, rn.aa], [sv('cat', 'aa'), sv('no', 'aa')]].some(p => pairEq([rd.a, rd.b], p)) && ans !== null && Math.abs(ans / (rd.a / rd.b) - 1) <= 0.02;
+  const viaRev = !!rd && hit(rd).rev && ans !== null && Math.abs(ans - rd.a / rd.b) <= Math.max(0.02 * Math.abs(rd.a / rd.b), 0.5 * 10 ** -grDec(s4.ans) + 1e-9);
+  if (ans !== null && !viaScreen && !viaMine && !viaA && !viaAA && !viaRev && !fromMine.some(x => ans / x >= 0.98 && ans / x <= 1.02)) why.push('적은 측정값으로 나올 수 없는 답');
+  const outside = ['formula', 'sub', 'ans'].map(f => s4[f]).concat(['ga', 'na', 'da'].map(f => grG(sh, 's6', f)), ['f', 'dwhy', 'cwhy'].map(f => grG(sh, 's7', f)))
+    .filter(x => !grBlank(x)).some(x => GR_OUTSIDE.test(grNorm(x)));
   if (outside) why.push('교육과정 밖 식 흔적 · 풀이가 없을 때만 질의');
   const runs = Array.isArray(sub.runs) ? sub.runs : [];
   for (const [side, sn, cat] of GR_SIDES) {
@@ -937,7 +1010,16 @@ function grJudge(sub, k) {
   }
   const ref4 = rr['4_reference_model_k_ratio_teacher_only'];
   return { E, wrong, marks: gr.marks, reversed: gr.reversed, e1, rd, method, recalc, ans, inRange, minN, minC, e2, memo, why,
-    ref4: ans !== null && Math.abs(ans - ref4) <= 0.005, basis };
+    ref4: ans !== null && Math.abs(ans - ref4) <= 0.005, basis, e3c: grE3c(sh.s7, k) };
+}
+function grE3c(s7, k) {
+  const s = k && k.answers && k.answers.spont, x = s7;
+  if (!s || !x || typeof x !== 'object' || x.T !== undefined || x.cwhy !== undefined) return null;
+  const T = grAns(x.ans), digitErr = !grBlank(x.ans) && grDec(x.ans) > 0, cat = String(x.cat) === '1';
+  const condLo = s.lo !== null && grNum(x.lo) === s.lo, condHi = s.hi !== null && grNum(x.hi) === s.hi;
+  return { ans: T, tOK: T !== null && !digitErr && Number.isInteger(T) && Math.abs(T - s.T_star_int) <= 1, digitErr,
+    fOK: String(x.fsel) === '1' ? true : ['2', '3'].includes(String(x.fsel)) ? false : grBlank(x.fsel) && grBlank(x.f) ? false : null,
+    dirOK: x.dir === 'low', cond: cat && condLo && condHi, condLo, condHi, condPart: cat && condLo !== condHi, T_star: s.T_star_int, lo: s.lo, hi: s.hi, ok_T: s.ok_T };
 }
 function grAllBlank(sub) {
   const walk = (v, key) => v === null || v === undefined ? true : Array.isArray(v) ? v.length === 0
@@ -959,13 +1041,14 @@ function* grKeyGen(M, combos, id, code, sides) {
     const cat = side === 'cat';
     for (const t of M.TEMPS) { const r = at(t, cat); yield [rows.length, most]; if (M.ratioH(r.nB) >= tg) { tmin[cat ? 'cat' : 'no_cat'] = t; break; } }
   }
+  const tC = tmin.cat !== null ? tmin.cat : M.tminOf(M.TEMPS.map(t => M.nBstar(t, c.EaC, c.tObs)), c.target);
   return { id: nid, eval_code: code || M.DEFAULT_CODE,
-    on_screen: { dH: c.dH, EaN: c.EaN, EaC: c.EaC, t_obs: c.tObs, target: c.target.toFixed(2), Tref: c.Tref },
+    on_screen: { dH: c.dH, EaN: c.EaN, EaC: c.EaC, dS: c.dS, t_obs: c.tObs, target: c.target.toFixed(2), Tref: c.Tref },
     answers: { Tmin_screen: tmin, rate_ratio: { T: c.Tref, '4_reference_model_k_ratio_teacher_only': Math.round(M.kPair(c.Tref, c.EaC) / M.kPair(c.Tref, c.EaN) * 1000) / 1000 },
-      energy: { dH: c.dH, EaN: c.EaN, EaC: c.EaC } },
+      energy: { dH: c.dH, EaN: c.EaN, EaC: c.EaC }, spont: grSpont(M, c, tC) },
     rows };
 }
-const API = { judge: grJudge, graph: grGraph, allBlank: grAllBlank, keyGen: grKeyGen, num: grNum, readSub: grReadSub, S1: GR_S1, S2: GR_S2, SIDES: GR_SIDES };
+const API = { judge: grJudge, graph: grGraph, allBlank: grAllBlank, keyGen: grKeyGen, num: grNum, readSub: grReadSub, spont: grSpont, e3c: grE3c, S1: GR_S1, S2: GR_S2, SIDES: GR_SIDES };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (root) root.ME2Grade = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -1009,7 +1092,11 @@ window.RxCalc = function () {
       if (ex.length >= MAXLEN) return;
       const last = ex.slice(-1), prev = ex.slice(-2, -1);
       if (!ex || last === '(') { if (k === '−') ex += k; else if (!ex) ex = '0' + k; }
-      else if (OPS.includes(last)) { if (prev && prev !== '(') ex = ex.slice(0, -1) + k; }
+      else if (OPS.includes(last)) {
+        const sign = !prev || prev === '(' || OPS.includes(prev);
+        if (!sign) ex = k === '−' ? ex + k : ex.slice(0, -1) + k;
+        else if (k !== '−' && OPS.includes(prev)) ex = ex.slice(0, -2) + k;
+      }
       else ex += k;
     }
     else if (/^[\d.]$/.test(k)) {
@@ -1040,7 +1127,7 @@ const SLOW = 0.041, FAST = 4 * SLOW, AUTO_MS = 8000;
 let CANVAS_FONT = 18;
 const ML = 90, MT = 48, GAP = 80, TW = 100, LW = ML + M.W + GAP + TW + 10, LH = MT + M.H + 10;
 const OUT_Y = (M.INLET[0] + M.INLET[1]) / 2, TANK_FULL = 200;
-const combos = COMBOS.map(a => ({ EaN: a[0], EaC: a[1], dH: a[2], target: a[3], tObs: a[4], Tref: a[5] }));
+const combos = COMBOS.map(a => ({ EaN: a[0], EaC: a[1], dH: a[2], target: a[3], tObs: a[4], Tref: a[5], dS: a[6] }));
 const pos = new Float64Array(2 * M.NA), drawn = {};
 const log = new Map();
 let seed = 0, v = null, s = null, sv = null, rate = 0, tShow = 0, finishing = false, lastHist = -1, lastT = 0, autoEnd = 0;
@@ -1072,27 +1159,30 @@ function check() {
   const id = M.normId($('sid').value);
   if (!id) { $('msg').textContent = '학번 입력 필요'; return; }
   if (!/^\d{4,5}$/.test(id)) { $('msg').textContent = '학번은 숫자 4~5자리(예: 2301)'; return; }
-  pendId = id; $('msg').textContent = ''; $('idbig').textContent = id; $('s1').hidden = true; $('s2').hidden = false; $('ok').focus();
+
+  idOK(id);
 }
+function idOK(id) { pendId = id; $('msg').textContent = ''; $('idbig').textContent = id; $('s1').hidden = true; $('s2').hidden = false; $('ok').focus(); }
 function reenter() { $('s2').hidden = true; $('s1').hidden = false; $('sid').focus(); $('sid').select(); }
 function begin() {
   const id = pendId, old = load(id);
   $('who').textContent = PRACTICE ? '연습' : '학번 ' + id;
   if (old && old.done && !PRACTICE) { $('start').hidden = true; $('s2').hidden = true; $('s1').hidden = false; showDone(old); return; }
   seed = M.seedOf(id); v = combos[M.comboOf(id, combos)];
-  $('i-dh').textContent = '−' + (-v.dH); $('i-ean').textContent = v.EaN; $('i-eac').textContent = v.EaC;
-  $('i-tobs').textContent = v.tObs; $('i-tg').textContent = v.target.toFixed(2); $('i-tref').textContent = v.Tref;
+  const neg = x => String(x).replace('-', '−'), cv = { dh: neg(v.dH), ean: v.EaN, eac: v.EaC, ds: neg(v.dS), tobs: v.tObs, tg: v.target.toFixed(2), tref: v.Tref };
+  for (const el of document.querySelectorAll('[data-c]')) el.textContent = cv[el.dataset.c];
   s = null; sv = null; selT = 0; selCat = false; rate = 0; finishing = false; fresh = true; got = false; log.clear();
-  curId = id; sheet = blank(); started = new Date().toISOString(); sec = 1;
-  if (old) { sheet = old.sheet; started = old.started || started; for (const r of old.runs || []) log.set(r.T + (r.cat ? '+' : '-'), { T: r.T, cat: r.cat, aa: r.aa, nB: r.nB, times: r.times || 1 }); }
+  curId = id; sheet = blank(); started = new Date().toISOString(); sec = 1; nlog = [];
+  if (old) { sheet = old.sheet; started = old.started || started; nlog = old.log && Array.isArray(old.log.narrow) ? old.log.narrow : []; for (const r of old.runs || []) log.set(r.T + (r.cat ? '+' : '-'), { T: r.T, cat: r.cat, aa: r.aa, nB: r.nB, times: r.times || 1 }); }
   hs = [JSON.stringify(sheet)]; hi = 0; lastKey = null; pend = null; drawLog();
   $('start').hidden = true; $('s2').hidden = true; $('s1').hidden = PRACTICE; $('lab').hidden = false; $('home').hidden = PRACTICE; $('calcbtn').hidden = false;
-  showSec(1); render(); if (!(old && old.done)) save(); tick(); note(old ? '앞서 쓴 칸 · 실험 목록에 이어서 씀' : '', 10000);
+  showSec(old && +old.sec || 1); render(); if (!(old && old.done)) save(); tick(); note(old ? '앞서 쓴 칸 · 실험 목록에 이어서 씀' : '', 10000);
   fit(); paint(); hist(); stats(); setStatus('준비');
+  if (!old) prob(true);
    if (PRACTICE && old && old.done) practiceSubmit(true); 
 }
 function home() {
-  if (!confirm('처음 화면으로 돌아감\n같은 학번으로 다시 들어오면 쓴 칸 · 실험 목록이 그대로 있음')) return;
+  if (!confirm('처음 화면으로 돌아감\n같은 학번 · 같은 암호로 다시 들어오면 쓴 칸 · 실험 목록이 그대로 있음')) return;
   save(); rate = 0; finishing = false; s = null; log.clear(); drawLog(); curId = ''; pend = null; note('');
   calcOpen(false); calc.press('C'); cshow(); $('calcbtn').hidden = true; $('clock').textContent = '';
   $('lab').hidden = true; $('start').hidden = false; $('home').hidden = true; $('who').textContent = ''; $('sid').value = ''; $('sid').focus();
@@ -1164,10 +1254,10 @@ function stats() {
     : finishing ? '계산 중' : fresh ? '· 새 조건 · 「실험하기」 누름' : sv.done ? '· 장면 끝 · 값은 「실험하기」 로' : '· 장면 보는 중 · 값은 「실험하기」 로';
   $('scene').textContent = scene ? '장면 ' + tShow.toFixed(1) + ' / ' + sv.tObs + ' 초' : '';
   $('pre').hidden = !!s || log.size > 0;
-  $('tail').innerHTML = got ? '<span class="nw">이 실험: Ea(촉매 없음)보다 큰 충돌 ' + fmt(s.qN) + '회</span> · <span class="nw">Ea(촉매 있음)보다 큰 충돌 ' + fmt(s.qC) + '회</span>' : '';
+  $('tail').innerHTML = got ? '이 실험(' + s.T + ' K · 촉매 ' + (s.cat ? '있음' : '없음') + '): <span class="nw">활성화 에너지(촉매 없음)보다</span> <span class="nw">큰 충돌 ' + fmt(s.qN) + '회</span> · <span class="nw">활성화 에너지(촉매 있음)보다</span> <span class="nw">큰 충돌 ' + fmt(s.qC) + '회</span>' : '';
 }
 function record() {
-  const k = s.T + (s.cat ? '+' : '-'); log.set(k, { T: s.T, cat: s.cat, aa: s.aa, nB: s.nB, times: (log.has(k) ? log.get(k).times : 0) + 1 }); drawLog(k); save(); counts();
+  const k = s.T + (s.cat ? '+' : '-'); log.set(k, { T: s.T, cat: s.cat, aa: s.aa, nB: s.nB, times: (log.has(k) ? log.get(k).times : 0) + 1 }); drawLog(k); save();
   showNew();
 }
 function showNew() {
@@ -1273,15 +1363,16 @@ const svg = $('g3'), NS = svg.namespaceURI, T5 = M.TEMPS.map(String), STORE = 'M
 const AN = { EaN: 'Ea(촉매 없음)', EaC: 'Ea(촉매 있음)', dH: 'ΔH' }, ACOL = { EaN: '#b03a2e', EaC: '#1f5fbf', dH: '#1d7a46' };
 const HN = { R: '반응물', TSn: '봉우리(촉매 없음)', TSc: '봉우리(촉매 있음)', P: '생성물' }, HX = { R: 0.08, TSn: 0.33, TSc: 0.67, P: 0.92 };
 const GP = { l: 36, r: 14, b: 62, top: 28, t: 28 };
-let sheet = null, hs = [], hi = 0, lastKey = null, sec = 1, started = '', curId = '', pend = null, drag = null, lastField = null, noteT = 0;
+let sheet = null, hs = [], hi = 0, lastKey = null, sec = 1, started = '', curId = '', pend = null, drag = null, lastField = null, noteT = 0, nlog = [], lastW = innerWidth, lastH = innerHeight;
 function blank() {
   const o = () => Object.fromEntries(T5.map(t => [t, '']));
   return { s1: { dH: '', EaN: '', EaC: '', tObs: '', target: '', Tref: '' },
     s2: { no: { aa: '', eff: '', nB: '', ratio: '' }, cat: { aa: '', eff: '', nB: '', ratio: '' } },
     s3: { levels: { R: 50, P: 50, TSn: 50, TSc: 50 }, arrows: { EaN: null, EaC: null, dH: null } },
-    s4: { basis: [], formula: '', sub: '', ans: '' },
+    s4: { fsel: '', basis: [], formula: '', sub: '', ans: '' },
     s5: { no: o(), cat: o(), tminN: '', tminC: '' },
-    s6: { ga: '', na: '', da: '' } };
+    s6: { ga: '', na: '' },
+    s7: { fsel: '', f: '', sub: '', ans: '', dir: '', dwhy: '', cat: '', lo: '', hi: '' } };
 }
 sheet = blank();
 function merge(a, b) { for (const k in a) if (b && typeof b === 'object' && k in b) { if (a[k] && typeof a[k] === 'object' && !Array.isArray(a[k])) merge(a[k], b[k]); else a[k] = b[k]; } return a; }
@@ -1291,7 +1382,7 @@ const skey = id => STORE + ':' + (PRACTICE ? 'practice' : 'eval') + ':' + window
 function runs() { return [...log.values()].sort((a, b) => a.cat - b.cat || a.T - b.T).map(r => ({ T: r.T, cat: r.cat, aa: r.aa, eff: r.nB, nB: r.nB, ratio: M.ratioStr(r.nB), times: r.times || 1 })); }
 function save() {
   if (!curId) return;
-  try { localStorage.setItem(skey(curId), JSON.stringify({ format: 'ME2-save-1', mode: PRACTICE ? 'practice' : 'eval', id: curId, code: window.ME2_EVAL_CODE, started, saved: new Date().toISOString(), sheet, runs: runs() })); }
+  try { localStorage.setItem(skey(curId), JSON.stringify({ format: 'ME2-save-1', mode: PRACTICE ? 'practice' : 'eval', id: curId, code: window.ME2_EVAL_CODE, started, saved: new Date().toISOString(), sec, sheet, runs: runs(), log: { narrow: nlog } })); }
   catch (err) { note('창이 꺼지면 쓴 칸이 안 남음 · 손 들기', 8000); }
 }
 function load(id) {
@@ -1316,33 +1407,26 @@ function redo() { if (hi < hs.length - 1) { hi++; sheet = JSON.parse(hs[hi]); la
 const filled = x => String(x == null ? '' : x).trim() !== '';
 function s5nd() {
   const S = sheet, vals = o => Object.values(o).filter(filled).length;
-  return [vals(S.s5.no) + vals(S.s5.cat) + [S.s5.tminN, S.s5.tminC].filter(filled).length, PRACTICE ? [...log.values()].filter(r => !r.cat).length + 1 : log.size + 2];
+  return [vals(S.s5.no) + vals(S.s5.cat) + [S.s5.tminN, S.s5.tminC].filter(filled).length, log.size + 2];
 }
-function counts() {
-  const S = sheet, vals = o => Object.values(o).filter(filled).length;
-  const n = [vals(S.s1), vals(S.s2.no) + vals(S.s2.cat), Object.values(S.s3.arrows).filter(a => a && filled(a.value)).length,
-    (S.s4.basis.length ? 1 : 0) + ['formula', 'sub', 'ans'].filter(k => filled(S.s4[k])).length,
-    s5nd()[0], vals(S.s6)];
-  const d = [6, 8, 3, 4, s5nd()[1], PRACTICE ? 1 : 3];
-  [...$('tabs').children].forEach((b, i) => { b.querySelector('.n').textContent = n[i] + '/' + d[i]; });
-}
+const drawnA = a => !!(sheet.s3.arrows[a] && sheet.s3.arrows[a].to);
 function render() {
   for (const el of document.querySelectorAll('#sheet [data-f]')) {
     const p = el.dataset.f, val = getP(p), t = val == null ? '' : String(val);
-    if (p.startsWith('s3.arrows.')) el.disabled = !sheet.s3.arrows[p.split('.')[2]];
     if (el.value !== t) el.value = t;
   }
-  for (const b of document.querySelectorAll('#sheet [data-b]')) b.setAttribute('aria-pressed', String(sheet.s4.basis.includes(b.dataset.b)));
-  for (const b of document.querySelectorAll('.abtn')) { const a = b.dataset.a; b.textContent = (sheet.s3.arrows[a] ? '✓ ' : '') + AN[a]; b.classList.toggle('on', !!pend && pend.a === a); }
+  for (const el of document.querySelectorAll('#sheet [data-sel]')) el.value = getP(el.dataset.sel);
+  for (const b of document.querySelectorAll('#sheet [data-pk] button')) b.setAttribute('aria-pressed', String(getP(b.parentElement.dataset.pk) === b.dataset.v));
+  for (const b of document.querySelectorAll('.abtn')) { const a = b.dataset.a; b.textContent = (drawnA(a) ? '✓ ' : '') + AN[a]; b.classList.toggle('on', !!pend && pend.a === a); }
   for (const b of document.querySelectorAll('.adel')) b.disabled = !sheet.s3.arrows[b.dataset.a];
   $('undo').disabled = hi <= 0; $('again').disabled = hi >= hs.length - 1;
-  hint(); drawGraph(); counts(); grow6(); g5cols(); more(); ptodo();
+  hint(); drawGraph(); grow6(); g5cols(); more(); ptodo();
 }
 function more() { const sb = $('sbody'); $('more').hidden = !sb.clientHeight || sb.scrollHeight - sb.clientHeight - sb.scrollTop <= 2; }
 function g5cols() {
   const g = $('g5'), on = new Set();
-  for (const r of log.values()) if (!PRACTICE || !r.cat) on.add((r.cat ? 'cat.' : 'no.') + r.T);
-  for (const k of PRACTICE ? ['no'] : ['no', 'cat']) for (const t of T5) if (filled(sheet.s5[k][t])) on.add(k + '.' + t);
+  for (const r of log.values()) on.add((r.cat ? 'cat.' : 'no.') + r.T);
+  for (const k of ['no', 'cat']) for (const t of T5) if (filled(sheet.s5[k][t])) on.add(k + '.' + t);
   const vis = T5.filter(t => on.has('no.' + t) || on.has('cat.' + t)), n = vis.length;
   const nb = n > Math.max(1, Math.floor((g.clientWidth - g.querySelector('.rl').offsetWidth - 3) / 51)) ? 2 : 1, per = Math.max(1, Math.ceil(n / nb));
   g.style.setProperty('--n', per);
@@ -1355,9 +1439,9 @@ function g5cols() {
   }
 }
 function grow6() {
-  if (sec !== 6 && sec !== 4) return;
+  if (sec !== 6 && sec !== 4 && sec !== 7) return;
   const sb = $('sbody'), st = sb.scrollTop;
-  for (const t of document.querySelectorAll(sec === 6 ? '.g6 textarea' : '.g4 textarea')) { t.style.flex = 'none'; t.style.height = '0'; t.style.height = t.scrollHeight + 4 + 'px'; t.style.flex = ''; }
+  for (const t of document.querySelectorAll('.sec[data-s="' + sec + '"] textarea')) { t.style.flex = 'none'; t.style.height = '0'; t.style.height = t.scrollHeight + 4 + 'px'; t.style.flex = ''; }
   sb.scrollTop = st;
 }
 function keep(el) {
@@ -1370,24 +1454,25 @@ function stk(el) {
   return b && !b.contains(el) ? b.getBoundingClientRect() : null;
 }
 function showSec(i) {
-  sec = Math.max(1, Math.min(6, i)); pend = null;
+  sec = Math.max(1, Math.min(7, i)); pend = null;
   for (const el of document.querySelectorAll('.sec')) el.hidden = +el.dataset.s !== sec;
   [...$('tabs').children].forEach((b, k) => { b.classList.toggle('on', k + 1 === sec); b.setAttribute('aria-current', k + 1 === sec ? 'step' : 'false'); });
-  $('lab').classList.toggle('nolog', sec === 1 || sec === 3 || sec === 6); $('lab').classList.toggle('s4', sec === 4); $('lab').classList.toggle('s2', sec === 2);
+  $('lab').classList.toggle('nolog', sec === 1 || sec === 3 || sec >= 6); $('lab').classList.toggle('s4', sec === 4); $('lab').classList.toggle('s2', sec === 2);
   $('lab').classList.toggle('s5', sec === 5); $('lab').classList.toggle('s45', sec === 4 || sec === 5);
   const lp = sec === 4 || sec === 5 ? $('figs') : document.querySelector('#lab .main'); if ($('logwrap').parentElement !== lp) lp.append($('lh'), $('logwrap'));
-  $('prev').disabled = sec === 1; $('next').disabled = sec === 6; $('sbody').scrollTop = 0; render();
+  $('prev').disabled = sec === 1; $('next').hidden = sec === 7; $('sub').hidden = sec !== 7; $('sbody').scrollTop = 0; render();
 }
-for (let i = 1; i <= 6; i++) { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '[' + i + '] <span class="n"></span>'; b.onclick = () => showSec(i); $('tabs').appendChild(b); }
+for (let i = 1; i <= 7; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '[' + i + ']'; b.onclick = () => showSec(i); $('tabs').appendChild(b); }
 (function () {
   const g = $('g5'), cell = (tag, cls, html, d) => { const el = document.createElement(tag); if (cls) el.className = cls; if (html) el.innerHTML = html; Object.assign(el.dataset, d); g.appendChild(el); return el; };
-  for (const blk of [0, 1]) { cell('span', 'lab', '온도(K)', { lb: blk, row: 1 }); cell('span', 'lab rl', '생성물 비율<br>촉매 없음', { lb: blk, row: 2 }); if (!PRACTICE) cell('span', 'lab rl', '생성물 비율<br>촉매 있음', { lb: blk, row: 3 }); }
+  for (const blk of [0, 1]) { cell('span', 'lab', '온도(K)', { lb: blk, row: 1 }); cell('span', 'lab rl', '생성물 비율<br>촉매 없음', { lb: blk, row: 2 }); cell('span', 'lab rl', '생성물 비율<br>촉매 있음', { lb: blk, row: 3 }); }
   T5.forEach(t => cell('span', 'lab', t, { t, row: 1 }));
-  for (const [k, r, nm] of PRACTICE ? [['no', 2, '없음']] : [['no', 2, '없음'], ['cat', 3, '있음']]) T5.forEach(t => {
+  for (const [k, r, nm] of [['no', 2, '없음'], ['cat', 3, '있음']]) T5.forEach(t => {
     const el = cell('input', '', '', { f: 's5.' + k + '.' + t, row: r }); el.setAttribute('aria-label', '촉매 ' + nm + ' ' + t + ' K 생성물 비율');
     cell('span', 'ph', '실험<br>전', { p: 's5.' + k + '.' + t, row: r });
   });
 })();
+for (const t of T5) for (const q of ['f-7lo', 'f-7hi']) $(q).add(new Option(t, t));
 for (const bar of document.querySelectorAll('.syms')) for (const t of bar.dataset.k.split(' ')) {
   const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.tabIndex = -1; b.dataset.sym = t;
   if (/^ΔS./.test(t)) { b.textContent = 'ΔS'; const s = document.createElement('span'); s.className = 'sb2'; s.textContent = t.slice(2); b.append(s); b.setAttribute('aria-label', t); }
@@ -1400,7 +1485,13 @@ for (const bar of document.querySelectorAll('.syms')) for (const t of bar.datase
 }
 for (const el of document.querySelectorAll('#sheet [data-f]')) { el.placeholder = el.closest('.ap') ? (el.dataset.f === 's3.arrows.dH.value' ? '값(부호까지)' : '값') : ' '; el.autocomplete = 'off'; el.spellcheck = false; }
 const sh = $('sheet');
-sh.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.f || !getP(el.dataset.f.split('.').slice(0, -1).join('.'))) return; setP(el.dataset.f, el.value); commit('f:' + el.dataset.f); if (el.closest('.g6')) keep(el); });
+sh.addEventListener('input', e => {
+  const el = e.target, a3 = el.dataset && /^s3\.arrows\.(\w+)\.value$/.exec(el.dataset.f || '');
+  if (a3 && !sheet.s3.arrows[a3[1]]) sheet.s3.arrows[a3[1]] = { from: '', to: '', value: '' };
+  if (!el.dataset || !el.dataset.f || !getP(el.dataset.f.split('.').slice(0, -1).join('.'))) return; setP(el.dataset.f, el.value);
+  if (a3 && !drawnA(a3[1]) && !filled(el.value)) sheet.s3.arrows[a3[1]] = null;
+  commit('f:' + el.dataset.f); if (el.closest('.g6, .g7')) keep(el);
+});
 sh.addEventListener('focusin', e => {
   if (!typing(e.target)) return;
   lastField = e.target; const el = e.target;
@@ -1417,15 +1508,25 @@ sh.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || el.tagName !== 'INPUT' || e.isComposing || e.keyCode === 229) return;
   e.preventDefault();
   const list = [...document.querySelectorAll('.sec:not([hidden]) [data-f]')].filter(x => !x.disabled), i = list.indexOf(el);
-  (list[i + 1] || $('next')).focus();
+  (list[i + 1] || $(sec === 7 ? 'sub' : 'next')).focus();
 });
+document.addEventListener('contextmenu', e => e.preventDefault());
+window.addEventListener('resize', () => { const w = innerWidth, h = innerHeight; if (curId && w < lastW * 0.85 && Math.abs(h - lastH) <= lastH * 0.05 && nlog.length < 50) { nlog.push({ t: new Date().toISOString(), w0: lastW, w1: w }); save(); } lastW = w; lastH = h; });
 document.addEventListener('keydown', e => {
   if (!(e.ctrlKey || e.metaKey) || e.altKey || $('lab').hidden || $('lab').inert || typing(e.target)) return;
   const z = e.code === 'KeyZ', y = e.code === 'KeyY';
   if (!z && !y) return;
   e.preventDefault(); if (y || e.shiftKey) redo(); else undo();
 });
-for (const b of document.querySelectorAll('#sheet [data-b]')) b.onclick = () => { sheet.s4.basis = [b.dataset.b]; commit(null); };
+for (const b of document.querySelectorAll('#sheet [data-pk] button')) b.onclick = () => { setP(b.parentElement.dataset.pk, b.dataset.v); commit(null); };
+function fpick(q, f, own) {
+  const el = $(q), v = el.value, k = el.dataset.sel.split('.')[0];
+  sheet[k].fsel = v; sheet[k][f] = v === own ? '' : el.selectedOptions[0].textContent;
+  if (k === 's4') sheet.s4.basis = { 1: ['nB'], 2: ['frac'], 3: ['above'] }[v] || [];
+  commit(null); if (v === own) document.querySelector('[data-f="' + k + '.' + f + '"]').focus();
+}
+$('f-fsel').onchange = () => fpick('f-fsel', 'formula', '6'); $('f-7fsel').onchange = () => fpick('f-7fsel', 'f', '4');
+for (const q of ['f-7lo', 'f-7hi']) $(q).onchange = () => { setP($(q).dataset.sel, $(q).value); commit(null); };
 $('prev').onclick = () => showSec(sec - 1); $('next').onclick = () => showSec(sec + 1);
 $('undo').onclick = undo; $('again').onclick = redo;
 
@@ -1434,12 +1535,13 @@ function ovl(id, on) {
   const any = !!document.querySelector('.ovl:not([hidden])');
   $('lab').inert = any; document.querySelector('header').inert = any;
 }
+function prob(first) { $('prob').classList.toggle('first', first); $('probgo').textContent = first ? '실험 시작' : '닫기'; ovl('prob', true); $('probgo').focus(); }
+$('pq').onclick = () => prob(false); $('probgo').onclick = () => ovl('prob', false);
 function empties() {
   const S = sheet, nb = o => Object.values(o).filter(x => !filled(x)).length;
-  return [nb(S.s1), nb(S.s2.no) + nb(S.s2.cat), Object.values(S.s3.arrows).filter(a => !a || !filled(a.value)).length,
-    (S.s4.basis.length ? 0 : 1) + ['formula', 'sub', 'ans'].filter(k => !filled(S.s4[k])).length,
-    Math.max(0, s5nd()[1] - s5nd()[0]),
-    (PRACTICE ? [S.s6.ga] : Object.values(S.s6)).filter(x => !filled(x)).length];
+  return [nb(S.s1), nb(S.s2.no) + nb(S.s2.cat), Object.keys(S.s3.arrows).filter(a => !drawnA(a) || !filled(S.s3.arrows[a].value)).length,
+    ['fsel', 'formula', 'sub', 'ans'].filter(k => !filled(S.s4[k])).length,
+    Math.max(0, s5nd()[1] - s5nd()[0]), nb(S.s6), nb(S.s7)];
 }
 function askSubmit() {
   if (!curId) return;
@@ -1449,7 +1551,7 @@ function askSubmit() {
 }
 function payload() {
   return { format: 'ME2-submit-1', mode: PRACTICE ? 'practice' : 'eval', id: curId, code: window.ME2_EVAL_CODE, pc: pcid(), started, submitted: new Date().toISOString(),
-    sheet: JSON.parse(JSON.stringify(sheet)), runs: runs() };
+    sheet: JSON.parse(JSON.stringify(sheet)), runs: runs(), log: { narrow: nlog.slice() } };
 }
 const pcNew = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => 'abcdefghijkmnpqrstuvwxyz23456789'[b & 31]).join('');
 function pcid() { try { let v = localStorage.getItem('ME2-pc'); if (!/^[a-z2-9]{8}$/.test(v || '')) { v = pcNew(); localStorage.setItem('ME2-pc', v); } return v; } catch (err) { return pcNew(); } }
@@ -1484,12 +1586,14 @@ async function post(body) {
 }
 const gate = (h, t) => { $('gh').textContent = h; $('gt').textContent = t ? '· ' + t : ''; $('gate').hidden = !h; };
 const lock = on => { for (const k of ['go', 'pgo']) if ($(k)) $(k).disabled = on; };
+let cfgCode = '';
 if (API) {
   const shut = (h, t) => { for (const k of ['s1', 's2', 'p1']) if ($(k)) $(k).hidden = true; gate(h, t); };
   lock(true); gate('연결 중', '잠시 기다림');
   fetch(API + '?api=config', { credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(r => r.json()).then(c => {
-    if (!c || c.ok !== true || c.mode !== (PRACTICE ? '연습' : '본평가')) return shut('지금은 열려 있지 않음', '선생님께 알림');
-    if (!PRACTICE) { if (!/^[A-Za-z0-9-]{1,40}$/.test(c.code || '')) return shut('평가 화면을 열 수 없음', '선생님께 알림'); window.ME2_EVAL_CODE = c.code; }
+    const f = c && (PRACTICE ? c.practice : c.eval), open = typeof f === 'boolean' ? f : !!c && c.mode === (PRACTICE ? '연습' : '본평가');
+    if (!c || c.ok !== true || !open) return shut('지금은 열려 있지 않음', '선생님께 알림');
+    if (!PRACTICE) { if (c.code && !/^[A-Za-z0-9-]{1,40}$/.test(c.code)) return shut('평가 화면을 열 수 없음', '선생님께 알림'); if (c.code) window.ME2_EVAL_CODE = cfgCode = c.code; }
     gate(''); lock(false);
   }).catch(() => shut('연결 안 됨', '새로 고침'));
 }
@@ -1537,9 +1641,9 @@ function saveFile() {
 $('sub').onclick = askSubmit; $('cfback').onclick = () => ovl('cf', false); $('cfgo').onclick = doSubmit;
 function firstEmpty(i) {
   const box = document.querySelector('.sec[data-s="' + i + '"]'), A = sheet.s3.arrows;
-  if (i === 3) { const a = Object.keys(AN).find(k => !A[k] || !filled(A[k].value)); return a ? box.querySelector(A[a] ? '[data-f="s3.arrows.' + a + '.value"]' : '.abtn[data-a="' + a + '"]') : null; }
-  if (i === 4 && !sheet.s4.basis.length) return box.querySelector('[data-b]');
-  return [...box.querySelectorAll('[data-f]')].find(el => !el.disabled && !el.hidden && !filled(el.value)) || null;
+  if (i === 3) { const a = Object.keys(AN).find(k => !drawnA(k) || !filled(A[k].value)); return a ? box.querySelector(drawnA(a) ? '[data-f="s3.arrows.' + a + '.value"]' : '.abtn[data-a="' + a + '"]') : null; }
+  const el = [...box.querySelectorAll('[data-f], [data-sel], [data-pk]')].find(x => !x.disabled && !x.hidden && !filled(getP(x.dataset.f || x.dataset.sel || x.dataset.pk)));
+  return el && el.dataset.pk ? el.querySelector('button') : el || null;
 }
 $('cfn').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -1626,7 +1730,7 @@ function drawGraph() {
   const dots = Object.keys(HX).map(h => bx(X[h] - 15, Y[h] - 24, X[h] + 15, Y[h] + 24)), lines = [], put = [];
   for (const a in AN) {
     const A = G.ar[a], r = sheet.s3.arrows[a];
-    if (!r) { A.g.style.display = 'none'; continue; }
+    if (!r || !r.from || !r.to) { A.g.style.display = 'none'; continue; }
     A.g.style.display = '';
     const y0 = Y[r.from], y1 = Y[r.to], top = Math.min(y0, y1), bot = Math.max(y0, y1), dn = y1 > y0, big = bot - top > 12;
     const cand = [X[r.to] - 34, X[r.to] + 34, X[r.to] - 62, X[r.to] + 62, X[r.from] + 34, X[r.from] - 34].filter(x => x > GP.l + 12 && x < w - GP.r - 12);
@@ -1681,8 +1785,8 @@ new ResizeObserver(drawGraph).observe(svg);
 svg.addEventListener('focusin', drawGraph); svg.addEventListener('focusout', () => requestAnimationFrame(drawGraph));
 function hint() {
   svg.classList.toggle('picking', !!pend);
-  $('ahint').textContent = !pend ? '화살표: 오른쪽 단추 → 시작 동그라미 → 끝 동그라미'
-    : (pend.from ? '끝' : '시작') + ' 동그라미 누름 · 그만두기 = 단추 다시';
+  $('ahint').textContent = !pend ? '단추 누름 → 시작 · 끝 동그라미 누름 → 값 씀'
+    : (pend.from ? '화살표 끝' : '시작') + ' 동그라미 누름 · 그만두기 = 단추 다시 누름';
 }
 function pickH(h) {
   if (!pend) return;
@@ -1754,16 +1858,9 @@ function plive() {
 }
 const pval = p => p.startsWith('s3.g.') ? JSON.stringify([sheet.s3.levels, sheet.s3.arrows[p.slice(5)]]) : JSON.stringify(getP(p));
 const pel = p => p === 's3.levels' || p.startsWith('s3.g.') ? $('g3') : document.querySelector('#sheet [data-f="' + (p.startsWith('s3.arrows.') ? p + '.value' : p) + '"]');
-const pels = p => p.startsWith('s3.g.') ? [$('g3'), pel('s3.arrows.' + p.slice(5))] : [pel(p)];
-function pmarks(live) {
-  for (const el of document.querySelectorAll('#sheet .bad')) el.classList.remove('bad');
-  const cnt = [0, 0, 0, 0, 0, 0];
-  for (const p of live) { for (const el of pels(p)) if (el) el.classList.add('bad'); cnt[+p[1] - 1]++; }
-  [...$('tabs').children].forEach((b, i) => { b.classList.toggle('hasx', cnt[i] > 0); b.querySelector('.x').textContent = cnt[i] ? '✗ ' + cnt[i] : ''; });
-}
 function pjtrack() {
   const AR = sheet.s3.arrows, m = {}, P = pjPrev && pjPrev.id === curId ? pjPrev : null;
-  for (const a in AN) m[a] = AR[a] ? AR[a].from + '>' + AR[a].to : '';
+  for (const a in AN) m[a] = drawnA(a) ? AR[a].from + '>' + AR[a].to : '';
   if (!P) pjust = ''; else for (const a in AN) if (m[a] && m[a] !== P.m[a]) pjust = a;
   pjPrev = { id: curId, m };
   if (pjust && !(AR[pjust] && !filled(AR[pjust].value))) pjust = '';
@@ -1774,27 +1871,26 @@ function pltrack() {
   else for (const h in HX) if (+L[h] !== +plPrev.L[h]) pmoved[h] = 1;
   plPrev = { id: curId, L: Object.assign({}, L) };
 }
-function pstep(live) {
+function pstep() {
   const S = sheet, F = p => document.querySelector('#sheet [data-f="' + p + '"]'), emp = ps => ps.find(p => !filled(getP(p)));
   pjtrack(); pltrack();
-  if (pfx && pfx.marks) {
-    if (!live.length) return { n: 0, text: '다 고침 · 「제출」 누름', el: $('sub') };
-    const here = live.find(p => +p[1] === sec), el = here && pel(here);
-    return { n: 0, text: '빨간 표시 ' + live.length + '개 고치기', el: !here ? $('tabs').children[+live[0][1] - 1] : el.disabled ? document.querySelector('.abtn[data-a="' + here.split('.')[2] + '"]') : el };
-  }
-  const P1 = ['dH', 'EaN', 'EaC', 'tObs', 'target', 'Tref'].map(k => 's1.' + k), P2 = sd => ['aa', 'eff', 'nB', 'ratio'].map(k => 's2.' + sd + '.' + k), P4 = ['s4.formula', 's4.sub', 's4.ans'];
+  if (pfx && pfx.marks) return { n: 0, text: '학습지에 적은 ✗ 칸 고치기 → [7] 에서 제출', el: sec === 7 ? $('sub') : null };
+  const P1 = ['dH', 'EaN', 'EaC', 'tObs', 'target', 'Tref'].map(k => 's1.' + k), P2 = sd => ['aa', 'eff', 'nB', 'ratio'].map(k => 's2.' + sd + '.' + k), P4 = ['s4.formula', 's4.sub', 's4.ans'], P7 = ['s7.f', 's7.sub', 's7.ans'];
   const A = ['EaN', 'EaC', 'dH'], AR = S.s3.arrows, has = (T, cat) => log.has(T + (cat ? '+' : '-'));
   const noH = ['R', 'P', 'TSn', 'TSc'].find(h => +S.s3.levels[h] === 50 && !pmoved[h]), shows = (T, cat) => got && !!s && s.T === T && s.cat === cat;
-  const tb = T => $('temps').querySelector('[data-t="' + T + '"]'), cb = cat => $('cats').children[cat ? 1 : 0];
+  const tb = T => $('temps').querySelector('[data-t="' + T + '"]'), cb = cat => $('cats').children[cat ? 1 : 0], pk = p => document.querySelector('#sheet [data-pk="' + p + '"] button');
   const go = cat => finishing ? null : selT !== v.Tref ? tb(v.Tref) : selCat !== cat ? cb(cat) : $('rend');
   const free = () => { if (finishing) return null; if (selT && !has(selT, selCat)) return $('rend'); const T = M.TEMPS.find(t => !has(t, selCat)); return T ? tb(T) : cb(!selCat); };
-  const noA = A.find(a => !AR[a]), noV = A.find(a => AR[a] && !filled(AR[a].value));
-  const pj = !pend && pjust, t3 = pend ? AN[pend.a] + ' 화살표 · ' + (pend.from ? '끝' : '시작') + ' 동그라미 누름' : pj ? '방금 놓은 ' + AN[pj] + ' 화살표 값 적음' : noH ? HN[noH] + ' 동그라미를 끌어 높이 정함' : noA ? '화살표 단추 → 시작 동그라미 → 끝 동그라미' : '화살표 값 칸에 값 적음';
-  const tg = v.target.toFixed(2), sT = got && s && !s.cat ? String(s.T) : '', w5 = t => G2.num(S.s5.no[t]);
-  const ti = T5.findIndex(t => { const x = w5(t); return x !== null && x >= v.target - 1e-9; }), ok5 = ti === 0 || (ti > 0 && w5(T5[ti - 1]) !== null);
-  const s5 = selCat ? ['② 에서 촉매 없음 고름', () => finishing ? null : cb(false)] : sT && !filled(S.s5.no[sT]) ? ['④ 비율을 [5] 표 ' + sT + ' K 칸에 적음', () => F('s5.no.' + sT)]
-    : ok5 ? ['표에서 ' + tg + ' 이상이 되는 가장 낮은 온도 → 최저 온도 칸', () => F('s5.tminN')] : ti > 0 ? ['더 낮은 온도로 「실험하기」', () => $('temps')]
-    : M.TEMPS.every(t => has(t, false)) ? ['표 비율을 「지금까지 한 실험」과 다시 확인', () => $('logwrap')] : ['다른 온도로 「실험하기」 · 비율 ' + tg + ' 이상이 되는 가장 낮은 온도 찾기', () => $('temps')];
+  const noA = A.find(a => !drawnA(a)), noV = A.find(a => drawnA(a) && !filled(AR[a].value));
+  const pj = !pend && pjust, t3 = pend ? AN[pend.a] + ' 화살표 · ' + (pend.from ? '끝' : '시작') + ' 동그라미 누름' : pj ? '방금 놓은 ' + AN[pj] + ' 화살표 값 적음' : noH ? HN[noH] + ' 동그라미를 끌어 높이 정함' : noA ? '단추 누름 → 시작 · 끝 동그라미 누름 → 값 씀' : '화살표 값 칸에 값 적음';
+  const tg = v.target.toFixed(2);
+  const s5f = cat => {
+    const sd = cat ? 'cat' : 'no', sT = got && s && s.cat === cat ? String(s.T) : '', w5 = t => G2.num(S.s5[sd][t]);
+    const ti = T5.findIndex(t => { const x = w5(t); return x !== null && x >= v.target - 1e-9; }), ok5 = ti === 0 || (ti > 0 && w5(T5[ti - 1]) !== null);
+    return selCat !== cat ? ['② 에서 촉매 ' + (cat ? '있음' : '없음') + ' 고름', () => finishing ? null : cb(cat)] : sT && !filled(S.s5[sd][sT]) ? ['④ 비율을 [5] 표 ' + sT + ' K 칸에 적음', () => F('s5.' + sd + '.' + sT)]
+      : ok5 ? ['표에서 ' + tg + ' 이상이 되는 가장 낮은 온도 → 최저 온도 칸', () => F(cat ? 's5.tminC' : 's5.tminN')] : ti > 0 ? ['더 낮은 온도로 「실험하기」', () => $('temps')]
+      : M.TEMPS.every(t => has(t, cat)) ? ['표 비율을 「지금까지 한 실험」과 다시 확인', () => $('logwrap')] : ['다른 온도로 「실험하기」 · 비율 ' + tg + ' 이상이 되는 가장 낮은 온도 찾기', () => $('temps')];
+  }, n5 = s5f(false), c5 = s5f(true);
   const st = [
     [1, log.size >= 2 || P1.some(p => filled(getP(p))), log.size ? '다른 온도나 촉매로 한 번 더 「실험하기」' : '온도 · 촉매를 바꿔 「실험하기」 두 번 해 보기', free],
     [1, !emp(P1), '① 반응 정보 값을 [1] 여섯 칸에 적음', () => F(emp(P1))],
@@ -1803,25 +1899,29 @@ function pstep(live) {
     [2, shows(v.Tref, true) || !emp(P2('cat')), '② 에서 ' + v.Tref + ' K · 촉매 있음 → 「실험하기」', () => go(true)],
     [2, !emp(P2('cat')), '④ 결과 네 값을 [2] 촉매 있음 줄에 적음', () => F(emp(P2('cat')))],
     [3, !noH && !noA && !noV, t3, () => pend ? $('g3') : pj ? F('s3.arrows.' + pj + '.value') : noH ? G.h[noH].g : noA ? document.querySelector('.abtn[data-a="' + noA + '"]') : F('s3.arrows.' + noV + '.value')],
-    [4, S.s4.basis.length > 0 && !emp(P4), '쓴 값 하나 고름 → 식 → 대입 → 답(「계산기」)', () => S.s4.basis.length ? F(emp(P4)) : document.querySelector('#sheet .pick')],
-    [5, filled(S.s5.tminN), s5[0], s5[1]],
-    [6, filled(S.s6.ga), '[2] 전체 충돌 · 유효 충돌 숫자로 (가) 씀', () => F('s6.ga')]];
-  const n = st.filter(x => x[1]).length + 1, i = st.findIndex(x => x[0] === sec && !x[1]);
-  if (i >= 0) return { n, text: st[i][2], el: st[i][3]() };
-  if (n === 11) return { n, text: '다 씀 · 「제출」 누름', el: $('sub') };
-  if (sec < 6 && st.some(x => x[0] === sec + 1 && !x[1])) return { n, text: '[' + sec + '] 끝 · 「다음 ▶」 누름', el: $('next') };
+    [4, filled(S.s4.fsel) && !emp(P4), '식 고르기 → 대입 → 답(「계산기」)', () => filled(S.s4.fsel) ? F(emp(P4)) : $('f-fsel')],
+    [5, filled(S.s5.tminN), n5[0], n5[1]],
+    [5, filled(S.s5.tminC), c5[0], c5[1]],
+    [6, filled(S.s6.ga), '[2] 전체 충돌 · 유효 충돌 숫자로 (가) 씀', () => F('s6.ga')],
+    [6, filled(S.s6.na), '기체 분자 수 변화로 (나) 씀', () => F('s6.na')],
+    [7, filled(S.s7.fsel) && !emp(P7), '(가) 식 고르기 → 대입 → 답(정수 K)', () => filled(S.s7.fsel) ? F(emp(P7)) : $('f-7fsel')],
+    [7, filled(S.s7.dir) && filled(S.s7.dwhy), '(나) 낮을 때 · 높을 때 고름 → 까닭 씀', () => filled(S.s7.dir) ? F('s7.dwhy') : pk('s7.dir')],
+    [7, filled(S.s7.cat) && filled(S.s7.lo) && filled(S.s7.hi), '(다) 촉매 · 온도 범위 고름', () => !filled(S.s7.cat) ? pk('s7.cat') : !filled(S.s7.lo) ? $('f-7lo') : $('f-7hi')]];
+  const n = st.filter(x => x[1]).length + 1, max = st.length + 1, i = st.findIndex(x => x[0] === sec && !x[1]);
+  if (i >= 0) return { n, max, text: st[i][2], el: st[i][3]() };
+  if (n === max) return { n, max, text: sec === 7 ? '다 씀 · 「제출」 누름' : '다 씀 · [7] 에서 「제출」 누름', el: $(sec === 7 ? 'sub' : 'next') };
+  if (sec < 7 && st.some(x => x[0] === sec + 1 && !x[1])) return { n, max, text: '[' + sec + '] 끝 · 「다음 ▶」 누름', el: $('next') };
   const k = st.find(x => !x[1])[0];
-  return { n, text: '[' + sec + '] 끝 · 남은 [' + k + '] 탭 누름', el: $('tabs').children[k - 1] };
+  return { n, max, text: '[' + sec + '] 끝 · 남은 [' + k + '] 탭 누름', el: $('tabs').children[k - 1] };
 }
 function ptodo() {
-  const on = !!curId && !$('lab').hidden, live = on ? plive() : [], t = on ? pstep(live) : null;
+  const on = !!curId && !$('lab').hidden, t = on ? pstep() : null;
   let el = t && t.el, where = '', tx = t && t.text;
   if (el && $('sbody').contains(el)) { const q = el.getBoundingClientRect(), B = $('sbody').getBoundingClientRect(), c = (q.top + q.bottom) / 2; where = c > B.bottom ? ' (아래)' : c < B.top ? ' (위)' : ''; }
   if (ptEl && ptEl !== el) ptEl.classList.remove('todo', 'tjust');
   ptEl = el || null; if (el) { el.classList.add('todo'); el.classList.toggle('tjust', !!pjust && !pend && el === pel('s3.arrows.' + pjust)); }
   $('todo').hidden = !t; document.querySelector('header h1').hidden = !!t;
-  if (t) { $('todok').textContent = '지금 할 일' + (t.n ? ' ' + pnum(t.n) + '/11' : ''); $('todot').textContent = tx + where; }
-  pmarks(live);
+  if (t) { $('todok').textContent = '지금 할 일' + (t.n ? ' ' + pnum(t.n) + '/' + t.max : ''); $('todot').textContent = tx + where; }
 }
 function pnum(n) {
   if (!ptop || ptop.id !== curId) { try { ptop = JSON.parse(localStorage.getItem(PTOP) || 'null'); } catch (err) { ptop = null; } if (!ptop || ptop.id !== curId) ptop = { id: curId, n: 0 }; }
@@ -1830,16 +1930,16 @@ function pnum(n) {
 }
 const ptLater = () => { cancelAnimationFrame(ptRaf); ptRaf = requestAnimationFrame(ptodo); };
 $('sbody').addEventListener('scroll', ptLater, { passive: true }); window.addEventListener('resize', ptLater);
-for (const b of $('tabs').children) b.insertAdjacentHTML('beforeend', '<span class="x"></span>');
 function pbad4(j) { return j.rd && j.rd.op !== '나눗셈' ? '나눗셈으로' : j.memo.includes('나누는 순서 반대') ? '나누는 순서 반대' : ''; }
 const PSAY = { '답 칸에 계산 과정': ['계산 과정은 식 · 대입 칸에 씀', '답 칸에는 수만 씀'], '답 칸 수를 못 읽음': ['답 칸에는 수만 씀'],
   '식 칸 수를 대입으로 못 봄': ['대입 칸에 「수 ÷ 수」 로 씀'], '식 칸의 대입 수로 봄': [], '대입 수가 [2] · 화면 값과 다름': ['대입의 두 수를 [2] 값으로 씀'],
-  'Ea 보다 큰 충돌 수가 정답표와 다름': ['Ea 보다 큰 충돌 수를 화면 값 그대로 씀'], '셈 기호: 모름': ['두 수 사이에 ÷ 를 씀'], '셈 기호: 뺄셈': ['두 수 사이에 ÷ 를 씀'],
-  '셈 기호: 곱셈': ['두 수 사이에 ÷ 를 씀'], '셈 기호: 덧셈': ['두 수 사이에 ÷ 를 씀'], '나누는 순서 반대': [] };
+  '활성화 에너지보다 큰 충돌 수가 정답표와 다름': ['활성화 에너지보다 큰 충돌 수를 화면 값 그대로 씀'], '셈 기호: 모름': ['두 수 사이에 ÷ 를 씀'], '셈 기호: 뺄셈': ['두 수 사이에 ÷ 를 씀'],
+  '셈 기호: 곱셈': ['두 수 사이에 ÷ 를 씀'], '셈 기호: 덧셈': ['두 수 사이에 ÷ 를 씀'], '나누는 순서 반대': [],
+  '고른 식 ④ 전체 충돌 비 = 식 틀림': ['고른 식 다시 확인'], '자릿수 오류(소수 둘째 자리까지)': [] };
 function pmemo(m, w4) {
   const c = x => x.endsWith('교사 확인'), k = m.filter(x => x !== w4 && x !== '대입 칸 빈 칸' && !x.startsWith('식 칸 빈 칸'));
   const t = k.filter(x => !c(x)).concat(k.filter(c)).map(x => x.replace(/ · 교사 확인$/, ''));
-  const u = t.includes('Ea 보다 큰 충돌 수가 정답표와 다름') ? t.filter(x => x !== '대입 수가 [2] · 화면 값과 다름') : t;
+  const u = t.includes('활성화 에너지보다 큰 충돌 수가 정답표와 다름') ? t.filter(x => x !== '대입 수가 [2] · 화면 값과 다름') : t;
   return [...new Set(u.flatMap(x => PSAY[x] || [x]))].join(' · ');
 }
 function psym(s) { for (const g of String(s).normalize('NFKC').replace(/[≈≒→]/g, '=').split('=')) { const n = [...g.matchAll(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+/g)]; if (n.length === 2) return g.slice(n[0].index + n[0][0].length, n[1].index).replace(/[\s()]/g, ''); } return ''; }
@@ -1854,7 +1954,7 @@ function pfix() {
   for (const f of ['formula', 'sub', 'ans']) if (!filled(sh.s4[f]) && !(f === 'sub' && j.memo.includes('식 칸의 대입 수로 봄'))) mk['s4.' + f] = JSON.stringify(sh.s4[f]);
   const w4 = pbad4(j), f4 = j.memo.includes('식 칸의 대입 수로 봄') ? 'formula' : 'sub';
   if (w4) mk['s4.' + f4] = JSON.stringify(sh.s4[f4]);
-  if (j.recalc !== null && !j.inRange && !w4) mk['s4.ans'] = JSON.stringify(sh.s4.ans);
+  if (j.recalc !== null && !j.inRange && !w4 || j.memo.some(x => x.startsWith('자릿수 오류'))) mk['s4.ans'] = JSON.stringify(sh.s4.ans);
   if (!j.rd && filled(sh.s4.sub)) mk['s4.sub'] = JSON.stringify(sh.s4.sub);
   if (!j.minN) mk['s5.tminN'] = JSON.stringify(sh.s5.tminN);
   try { const o = JSON.parse(localStorage.getItem(skey(id))); delete o.done; localStorage.setItem(skey(id), JSON.stringify(o)); } catch (err) { }
@@ -1868,7 +1968,7 @@ function pkey(id) {
   pstop();
   const me = pw = { id, key: null, n: null, wait: null, slow: null, fail: false, w: null, url: '', t0: performance.now(), ms: null };
   try {
-    const src = $('jsm').textContent + '\n' + $('jsg').textContent + '\nself.onmessage = e => { const d = e.data, it = self.ME2Grade.keyGen(self.RxModel, d.combos, d.id, d.code, [\'no\']); let r; while (!(r = it.next()).done) self.postMessage({ n: r.value }); self.postMessage({ key: r.value }); };\n';
+    const src = $('jsm').textContent + '\n' + $('jsg').textContent + '\nself.onmessage = e => { const d = e.data, it = self.ME2Grade.keyGen(self.RxModel, d.combos, d.id, d.code, [\'no\', \'cat\']); let r; while (!(r = it.next()).done) self.postMessage({ n: r.value }); self.postMessage({ key: r.value }); };\n';
     me.url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
     me.w = new Worker(me.url);
     me.w.onmessage = e => {
@@ -1881,7 +1981,7 @@ function pkey(id) {
   } catch (err) { pfail(me); }
 }
 window.__pw = () => pw && { id: pw.id, done: !!pw.key, fail: pw.fail, n: pw.n, ms: pw.ms, worker: !!pw.w, key: pw.key && JSON.parse(JSON.stringify(pw.key)) };
-window.__pkeyMain = id => { const it = G2.keyGen(M, combos, id, window.ME2_EVAL_CODE, ['no']); let r; while (!(r = it.next()).done); return r.value; };
+window.__pkeyMain = id => { const it = G2.keyGen(M, combos, id, window.ME2_EVAL_CODE, ['no', 'cat']); let r; while (!(r = it.next()).done); return r.value; };
 function practiceSubmit(again) {
   const body = payload(), id = curId, my = ++pjob;
   try { const old = load(id); if (again && old && old.submitted) body.submitted = old.submitted; localStorage.setItem(skey(id), JSON.stringify(Object.assign({}, body, { format: 'ME2-save-1', saved: new Date().toISOString(), done: true }))); } catch (err) { }
@@ -1892,7 +1992,7 @@ function practiceSubmit(again) {
   const kk = presult && presult.body.id === id ? presult.key : (pfget(id) || {}).key;
   if (kk) { fin(kk); return; }
   const slow = () => {
-    const it = G2.keyGen(M, combos, id, window.ME2_EVAL_CODE, ['no']);
+    const it = G2.keyGen(M, combos, id, window.ME2_EVAL_CODE, ['no', 'cat']);
     (function step() {
       if (my !== pjob) return;
       const r = it.next();
@@ -1920,33 +2020,42 @@ function showResult(body, k, rc, again) {
   const e1t = String(j.e1).replace(/^(상|중|하) (\d+)(?: \((.*)\))?$/, (x, g, p, why) => g + '(' + p + '점)' + (why ? ' · ' + why.replace('E 3 이상', '틀린 칸 3개 이상').replace('요소 1 통째 빈', '요소 1 모두 빈 칸') : ''));
   const s2 = G2.SIDES.map(([side, sn, cat]) => '<tr class="sub"><td colspan="3">' + sn + '</td></tr>' + G2.S2.map(([f, cn]) => {
     const r = row(cat), x = f === 'ratio' ? r.ratio : fmt(r[f]);
-    return tr(cn, my(sh.s2[side][f]), mark('[2] ' + sn + ' · ' + cn, x));
+    return tr(cn.replace('회수한 B', '생성된 B'), my(sh.s2[side][f]), mark('[2] ' + sn + ' · ' + cn, x));
   }).join('')).join('');
   const fr = (a, b) => '<span class="fr"><span>' + escH(a) + '</span><span>' + escH(b) + '</span></span>';
   const rd = j.rd ? (j.rd.raw4 ? fr(j.rd.raw4[0], j.rd.raw4[1]) + ' · ' + fr(j.rd.raw4[2], j.rd.raw4[3]) : j.rd.op === '나눗셈' ? fr(j.rd.aw, j.rd.bw) : '<span class="nw">' + escH(j.rd.aw + ' ' + (j.rd.op === '모름' ? psym(sh.s4.sub) : { 뺄셈: '−', 곱셈: '×', 덧셈: '+' }[j.rd.op] || j.rd.op) + ' ' + j.rd.bw) + '</span>') : '—';
-  const tm = k.answers.Tmin_screen.no_cat, w4 = pbad4(j), pm = pmemo(j.memo, w4);
+  const tm = k.answers.Tmin_screen.no_cat, tc = k.answers.Tmin_screen.cat, w4 = pbad4(j), pm = pmemo(j.memo, w4);
   const b4 = f => filled(sh.s4[f]) ? '' : no('빈 칸'), no2 = (a, b) => '<span class="no wb"><span class="nw">✗ ' + escH(a) + '</span> <span class="nw">' + escH(b) + '</span></span>';
-  const e2 = (filled(sh.s4.formula) ? '' : tr('식', '—', b4('formula'))) + tr('대입의 두 수', rd, w4 ? (w4 === '나눗셈으로' ? no2('나눗셈으로', '써야 함') : no2('나누는', '순서 반대')) : j.memo.includes('식 칸의 대입 수로 봄') ? yes('식 칸에 있음') : b4('sub') || (!j.rd ? no2('「수 ÷ 수」 로', '써야 함') : '')) + tr('다시 계산한 값', j.recalc === null || w4 ? '—' : String(+j.recalc.toFixed(4)), '') + tr('내 답', my(sh.s4.ans), b4('ans'))
+  const e2 = (filled(sh.s4.formula) ? '' : tr('식', '—', b4('formula'))) + tr('대입의 두 수', rd, w4 ? (w4 === '나눗셈으로' ? no2('나눗셈으로', '써야 함') : no2('나누는', '순서 반대')) : j.memo.includes('식 칸의 대입 수로 봄') ? yes('식 칸에 있음') : b4('sub') || (!j.rd ? no2('「수 ÷ 수」 로', '써야 함') : '')) + tr('다시 계산한 값', j.recalc === null || w4 ? '—' : String(+j.recalc.toFixed(4)), '') + tr('내 답', my(sh.s4.ans), b4('ans') || (j.memo.some(x => x.startsWith('자릿수 오류')) ? no2('자릿수:', '소수 둘째 자리까지') : ''))
     + tr('<span class="nw">±2 % 안</span>', j.recalc === null || w4 || !filled(sh.s4.ans) ? '—' : j.inRange ? yes('맞음') : no('틀림'), '') + (pm ? '<tr><td>메모</td><td colspan="2">' + escH(pm) + '</td></tr>' : '')
-    + tr('최저 온도(촉매 없음)', my(sh.s5.tminN), j.minN ? yes('맞음') : no(filled(sh.s5.tminN) ? '틀림' : '빈 칸') + ' · 화면 ' + shown(tm == null ? '없음' : tm + ' K'));
+    + tr('최저 온도(촉매 없음)', my(sh.s5.tminN), j.minN ? yes('맞음') : no(filled(sh.s5.tminN) ? '틀림' : '빈 칸') + ' · 화면 ' + shown(tm == null ? '없음' : tm + ' K'))
+    + tr('최저 온도(촉매 있음)', my(sh.s5.tminC), j.minC ? yes('맞음') : no(filled(sh.s5.tminC) ? '틀림' : '빈 칸') + ' · 화면 ' + shown(tc == null ? '없음' : tc + ' K'));
+  const e3 = j.e3c, s7 = sh.s7 || {}, okT = e3 && Array.isArray(e3.ok_T) ? e3.ok_T : [], cOK = e3 && (typeof e3.cond === 'boolean' ? e3.cond : e3.condOK);
+  const cPart = !!(e3 && e3.condPart), cRange = okT.length ? ' · 맞는 범위 촉매 있음 · ' + Math.min(...okT) + ' K 이상 ' + Math.max(...okT) + ' K 이하' : '';
+  const e7 = !e3 ? '' : box('[7] 자발성 · 공정 조건', '<table class="rt">'
+    + tr('(가) 답', my(s7.ans), !filled(s7.ans) ? no('빈 칸') : e3.tOK ? yes('맞음') : (e3.digitErr ? no2('자릿수:', '정수 K') : no('틀림')) + ' · 바른 값 ' + e3.T_star + ' K')
+    + tr('(나) 범위', my({ low: 'T 보다 낮을 때', high: 'T 보다 높을 때' }[s7.dir] || ''), !filled(s7.dir) ? no('빈 칸') : e3.dirOK ? yes('맞음') : no('틀림'))
+    + tr('(다) 조건', my(filled(s7.cat) || filled(s7.lo) || filled(s7.hi) ? '촉매 ' + ({ 0: '없음', 1: '있음' }[s7.cat] || '—') + ' · ' + (s7.lo || '—') + ' K 이상 ' + (s7.hi || '—') + ' K 이하' : ''), !filled(s7.cat) || !filled(s7.lo) || !filled(s7.hi) ? no('빈 칸') : cOK ? yes('맞음') : no(cPart ? '한쪽만 맞음' : '틀림') + cRange)
+    + '</table>');
   $('rc1').innerHTML = box('요소 1 = [1]~[3] · 틀린 칸 ' + j.E, '<div class="big1">판정: ' + escH(e1t) + '</div>') + box('[1] 반응 조건', '<table class="rt">' + s1 + '</table>') + box('[3] 그래프 표시 셋 · 높낮이', '<table class="rt">' + gm + '</table>');
-  $('rc2').innerHTML = box('[2] 기준 온도 측정값', '<table class="rt">' + s2 + '</table>');
-  $('rc3').innerHTML = box('요소 2 = [4] 속도 증가비 · [5] 최저 온도', '<table class="rt">' + e2 + '</table>')
-    + '<p>· [6] (가) 는 연습 학습지 「스스로 점검」 에서 봄</p>'
+  $('rc2').innerHTML = box('[2] 기준 온도 측정값', '<table class="rt">' + s2 + '</table>')
+    + '<p>· [6] · [7] 까닭은 연습 학습지 「스스로 점검」 에서 봄</p>'
     + (rc === null ? '' : '<p>' + (rc ? '· 접수 ' + escH(rc) : '· 제출이 닿지 않음') + '</p>');
+  $('rc3').innerHTML = box('요소 2 = [4] 속도 증가비 · [5] 최저 온도', '<table class="rt">' + e2 + '</table>') + e7;
   ovl('sf', false); for (const b of ['calcbtn', 'home']) $(b).hidden = true; $('clock').textContent = '';
   const nx = $('res').querySelectorAll('.no').length;
   let rec = pfget(body.id);
   if (!again || !rec) { rec = { id: body.id, n: (rec ? rec.n : 0) + 1, prevE: rec ? rec.E : null, E: nx, key: k, marks: null }; pfput(rec); }
   $('pfix').hidden = !nx; $('pnew').classList.toggle('go', !nx);
   $('rtx').textContent = nx ? '' : '틀린 칸 없음';
-  $('rcmp').textContent = rec.n > 1 ? (nx ? '' : ' · ') + rec.n + '번째 제출 · 빨간 표시 지난번 ' + rec.prevE + ' → 이번 ' + rec.E : '';
+  $('rcmp').textContent = rec.n > 1 ? (nx ? '' : ' · ') + rec.n + '번째 제출 · 틀린 칸 지난번 ' + rec.prevE + ' → 이번 ' + rec.E : '';
   $('res').querySelector('.rtop').hidden = !$('rtx').textContent && !$('rcmp').textContent;
   $('lab').hidden = true; $('start').hidden = true; $('res').hidden = false; $(nx ? 'pfix' : 'pnew').focus(); ptodo();
 }
+function pwipe() { try { const ks = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(STORE + ':practice:')) ks.push(k); } ks.forEach(k => localStorage.removeItem(k)); } catch (err) { } }
 function pclear() {
   ++pjob; pstop();
-  try { const ks = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(STORE + ':practice:')) ks.push(k); } ks.forEach(k => localStorage.removeItem(k)); } catch (err) { }
+  pwipe();
   ovl('nx', false); ovl('nw', false); presult = null; pfx = null; pfxId = ''; curId = ''; s = null; rate = 0; finishing = false; log.clear(); drawLog(); sheet = blank(); hs = [JSON.stringify(sheet)]; hi = 0; lastBody = null; render();
   $('res').hidden = true; $('lab').hidden = true; $('start').hidden = false; $('who').textContent = '연습'; $('clock').textContent = ''; note(''); $('pgo').focus();
 }
@@ -1954,7 +2063,7 @@ $('pgo').onclick = () => pstart(); $('pfix').onclick = pfix;
 $('pnew').onclick = () => { ovl('nw', true); $('nwback').focus(); }; $('nwback').onclick = () => ovl('nw', false);
 $('nwgo').onclick = () => { const old = presult ? pcond(presult.body.id) : ''; pclear(); pstart(old); };
 $('pnext').onclick = () => { ovl('nx', true); $('nxback').focus(); }; $('nxback').onclick = () => ovl('nx', false); $('nxgo').onclick = pclear;
-if (PRACTICE) { $('s1').hidden = true; $('who').textContent = '연습'; }
+if (PRACTICE) { $('s1').hidden = true; $('who').textContent = '연습'; const id = pfind(), o = id && load(id); if (id && (!o || o.done || !(Date.now() - Date.parse(o.saved || o.started) < 20 * 60e3))) pwipe(); }
 window.__presult = () => presult && JSON.parse(JSON.stringify(presult));
 
 window.__sheet = () => JSON.parse(JSON.stringify(sheet));

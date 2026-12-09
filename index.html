@@ -28,7 +28,7 @@ h2 { font-size: 1.3em; margin: 0 0 10px; font-weight: 700; }
 (function () {
   const say = (h, t) => { document.getElementById('h').textContent = h; document.getElementById('t').textContent = '· ' + t; };
   fetch(window.ME2_API + '?api=config', { credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(r => r.json()).then(c => {
-    const to = !c || c.ok !== true ? '' : c.mode === '본평가' ? '본평가.html' : c.mode === '연습' ? '연습.html' : '';
+    const to = !c || c.ok !== true ? '' : ('eval' in c ? c.eval === true : c.mode === '본평가') ? '본평가.html' : ('practice' in c ? c.practice === true : c.mode === '연습') ? '연습.html' : '';
     if (to) location.replace(to); else say('지금은 열려 있지 않음', '선생님께 알림');
   }).catch(() => say('연결 안 됨', '새로 고침'));
 })();
