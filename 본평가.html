@@ -342,6 +342,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #start h2 label { display: inline; margin: 0; color: inherit; }
 #s1 .note { margin: 14px 0 0; }
 @media (max-height: 620px) { #histwrap { min-height: 3.4em; } }
+#figs.nohist > :is(#histh, #histwrap) { display: none; }
 @media (max-height: 620px) { .sec[data-s="3"] { gap: 2px; } .sec[data-s="3"] .note { margin: 0; } #g3 { min-height: 0; height: 16em; align-self: flex-start; } }
 #prob .nw { white-space: nowrap; }
 @media (max-height: 620px) { #lab.s45 #ckeys { grid-template-columns: repeat(5, 1fr); } #lab.s45 #ckeys [data-k="("] { grid-area: 1 / 5; } #lab.s45 #ckeys [data-k=")"] { grid-area: 2 / 5; } #lab.s45 #ckeys [data-k="⌫"] { grid-area: 3 / 5; } #lab.s45 #ckeys [data-k="C"] { grid-area: 4 / 5; } }
@@ -375,10 +376,10 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         <span>반응 엔탈피 ΔH <b><span id="i-dh" data-c="dh"></span> kJ/mol (발열)</b></span>
         <span>활성화 에너지 <b>촉매 없음 <span id="i-ean" data-c="ean"></span> · 촉매 있음 <span id="i-eac" data-c="eac"></span> kJ/mol</b></span>
         <span>기체 분자 수 <b>2 → 1</b> · ΔS계 <b><span id="i-ds" data-c="ds"></span> J/(mol·K)</b></span>
-        <span>반응기 A <b>늘 100개</b></span>
-        <span>관찰 시간 <b><span id="i-tobs" data-c="tobs"></span> 초</b></span>
+        <span>반응 용기 A <b>늘 100개</b></span>
+        <span>반응 시간 <b><span id="i-tobs" data-c="tobs"></span> 초</b></span>
         <span>목표 생성물 비율 <b id="i-tg" data-c="tg"></b></span>
-        <span>기준 온도(촉매 비교) <b><span id="i-tref" data-c="tref"></span> K</b></span>
+        <span>[2] 측정 온도 <b><span id="i-tref" data-c="tref"></span> K</b></span>
       </div>
       <button id="pq" type="button">문제 다시 보기</button>
     </div>
@@ -399,7 +400,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
       <div class="tiles">
         <div class="tile"><div class="k">전체 충돌</div><div class="v" id="o-aa">—</div></div>
         <div class="tile"><div class="k">유효 충돌</div><div class="v" id="o-eff">—</div></div>
-        <div class="tile"><div class="k">반응기 A</div><div class="v" id="o-na">—</div></div>
+        <div class="tile"><div class="k">반응 용기 A</div><div class="v" id="o-na">—</div></div>
         <div class="tile"><div class="k">생성된 B</div><div class="v" id="o-nb">—</div></div>
         <div class="tile"><div class="k">생성물 비율</div><div class="v" id="o-r">—</div></div>
       </div>
@@ -408,32 +409,33 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   <section id="figs">
     <div id="boxwrap"><canvas id="box"></canvas></div>
     <div class="lrow"><div class="legend"><span><span class="dot" style="background:var(--a)"></span>A <span class="dot" style="background:var(--b)"></span>B</span><span id="scene"></span></div><button type="button" class="qx" id="wq" aria-expanded="false" aria-controls="words">? 말 풀이</button></div>
-    <h2 id="histh">충돌 에너지(kJ/mol)별 충돌 수</h2>
+    <h2 id="histh">충돌 에너지 분포</h2>
     <div id="histwrap"><canvas id="hist"></canvas><p id="pre" class="note" hidden>· 온도 · 촉매를 고르고 「실험하기」</p></div>
     <div class="card notes" id="words" hidden>
       <div class="note">전체 충돌 = A 끼리 부딪친 횟수 · 유효 충돌 = 그중 B 를 만든 충돌</div>
-      <div class="note">생성물 비율 = <span class="fr"><span>생성된 B</span><span>반응기 A 100 + 생성된 B</span></span></div>
-      <div class="note">기준 온도 = <span class="nw">촉매 없음 · 있음을 비교하는 온도</span> <span class="nw">· 속도 증가비를 구하는 온도</span></div>
-      <div class="note">충돌 수 · 생성된 B = 관찰 시간 동안 센 값</div>
+      <div class="note">생성물 비율 = <span class="nw">생성된 B ÷ (A 100 + 생성된 B)</span></div>
+      <div class="note">측정 온도 = [2] 에서 촉매 없음 · 있음을 <span class="nw">재는 온도(학번마다 다름)</span></div>
+      <div class="note">충돌 에너지 = <span class="nw">두 분자가 부딪칠 때의 에너지</span> <span class="nw">· 활성화 에너지 이상이면 반응</span></div>
+      <div class="note">충돌 횟수 · 생성된 B = 반응 시간 동안 센 값</div>
     </div>
     <div class="card notes" id="g4n">
       <div id="g4all" hidden>
       <p class="t">쓸 수 있는 식</p>
-      <p>· 생성물 비율 = <span class="fr"><span>생성된 B</span><span>반응기 A 100 + 생성된 B</span></span></p>
+      <p>· 생성물 비율 = <span class="fr"><span>생성된 B</span><span>A 100 + 생성된 B</span></span></p>
       <p>· 유효 충돌 비율 = <span class="fr"><span>유효 충돌</span><span>전체 충돌</span></span></p>
       <p>· ΔS전체 = ΔS계 + ΔS주위</p>
       <p>· ΔS주위 = −ΔH ÷ T</p>
-      <p>· 속도 증가비 = <span class="fr"><span>촉매 있음 값</span><span>촉매 없음 값</span></span></p>
-      <p class="ind">같은 온도 · 같은 관찰 시간</p>
+      <p>· 반응 속도 증가 비율 = <span class="fr"><span>촉매 있음 값</span><span>촉매 없음 값</span></span></p>
+      <p class="ind">같은 온도 · 같은 반응 시간</p>
       <p class="ind">값 = 생성된 B 또는 유효 충돌 비율</p>
-      <p class="ind">또는 한 번의 실행에서 값 = 활성화 에너지보다 큰 충돌 수</p>
+      <p class="ind">또는 한 번의 실행에서 값 = 활성화 에너지 이상인 충돌 횟수</p>
       <p>· 교육과정 밖 식은 교육과정 안 식으로 풀어 설명하면 인정(설명 못 하면 0점)</p>
       <p class="ind"><span class="nw">(아레니우스 식 · 깁스 에너지 식 등)</span></p>
       <p class="ind">· 교과서 · 수업에서 배운 식은 0점 아님</p>
       <p>· 계산은 「계산기」만(손 계산도 됨) · <span class="nw">휴대폰 · PC 계산기 안 씀</span></p>
       </div>
       <div id="g4s">
-      <p>· 속도 증가비 = <span class="fr"><span>촉매 있음 값</span><span>촉매 없음 값</span></span></p>
+      <p>· 반응 속도 증가 비율 = <span class="fr"><span>촉매 있음 값</span><span>촉매 없음 값</span></span></p>
       <p>· 유효 충돌 비율 = <span class="fr"><span>유효 충돌</span><span>전체 충돌</span></span></p>
       <p>· 교육과정 밖 식은 교육과정 안 식으로 풀어 설명하면 인정(설명 못 하면 0점)</p>
       </div>
@@ -457,14 +459,14 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
             <div><label for="f-dH">반응 엔탈피 ΔH</label><div class="w"><input id="f-dH" data-f="s1.dH"><span class="u">kJ/mol</span></div></div>
             <div><label for="f-EaN">활성화 에너지 Ea(촉매 없음)</label><div class="w"><input id="f-EaN" data-f="s1.EaN"><span class="u">kJ/mol</span></div></div>
             <div><label for="f-EaC">활성화 에너지 Ea(촉매 있음)</label><div class="w"><input id="f-EaC" data-f="s1.EaC"><span class="u">kJ/mol</span></div></div>
-            <div><label for="f-tObs">관찰 시간</label><div class="w"><input id="f-tObs" data-f="s1.tObs"><span class="u">초</span></div></div>
+            <div><label for="f-tObs">반응 시간</label><div class="w"><input id="f-tObs" data-f="s1.tObs"><span class="u">초</span></div></div>
             <div><label for="f-target">목표 생성물 비율</label><div class="w"><input id="f-target" data-f="s1.target"></div></div>
-            <div><label for="f-Tref">기준 온도</label><div class="w"><input id="f-Tref" data-f="s1.Tref"><span class="u">K</span></div></div>
+            <div><label for="f-Tref">[2] 측정 온도</label><div class="w"><input id="f-Tref" data-f="s1.Tref"><span class="u">K</span></div></div>
           </div>
         </div>
         <div class="sec" data-s="2" hidden>
-          <h2>[2] 기준 온도 측정값</h2>
-          <p class="ask">기준 온도에서 촉매 없음 · 있음 각각 「실험하기」 → ④ 값을 그 줄에 적음</p>
+          <h2>[2] <span data-c="tref"></span> K 측정값</h2>
+          <p class="ask"><span data-c="tref"></span> K 에서 촉매 없음 · 있음 각각 「실험하기」 → ④ 값을 그 줄에 적음</p>
           <div class="g2">
             <span></span><span class="lab">전체 충돌</span><span class="lab">유효 충돌</span><span class="lab">생성된 B</span><span class="lab">생성물 비율</span>
             <span class="lab">촉매 없음</span><input data-f="s2.no.aa" aria-label="촉매 없음 전체 충돌"><input data-f="s2.no.eff" aria-label="촉매 없음 유효 충돌"><input data-f="s2.no.nB" aria-label="촉매 없음 생성된 B"><input data-f="s2.no.ratio" aria-label="촉매 없음 생성물 비율">
@@ -485,11 +487,11 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
           </div>
         </div>
         <div class="sec" data-s="4" hidden>
-          <h2>[4] 속도 증가비 (기준 온도)</h2>
-          <p class="ask">기준 온도에서 촉매 없음 · 있음의 속도 증가비를 구하시오.</p>
+          <h2>[4] 반응 속도 증가 비율(<span data-c="tref"></span> K)</h2>
+          <p class="ask"><span data-c="tref"></span> K 에서 촉매 없음 · 있음의 반응 속도 증가 비율을 구하시오.</p>
           <div class="stk"><p class="note" id="tail"></p><div class="syms" data-k="÷ × ( ) ="></div></div>
           <div class="g4">
-            <label for="f-fsel">식 고르기</label><select id="f-fsel" data-sel="s4.fsel"><option value="" disabled hidden>목록에서 고름</option><option value="1">생성된 B(촉매 있음) ÷ 생성된 B(촉매 없음)</option><option value="2">유효 충돌 비율(촉매 있음) ÷ 유효 충돌 비율(촉매 없음)</option><option value="3">활성화 에너지(촉매 있음)보다 큰 충돌 수 ÷ 활성화 에너지(촉매 없음)보다 큰 충돌 수</option><option value="4">전체 충돌(촉매 있음) ÷ 전체 충돌(촉매 없음)</option><option value="5">생성된 B(촉매 없음) ÷ 생성된 B(촉매 있음)</option><option value="6">직접 쓰기</option></select>
+            <label for="f-fsel">식 고르기</label><select id="f-fsel" data-sel="s4.fsel"><option value="" disabled hidden>목록에서 고름</option><option value="1">생성된 B(촉매 있음) ÷ 생성된 B(촉매 없음)</option><option value="2">유효 충돌 비율(촉매 있음) ÷ 유효 충돌 비율(촉매 없음)</option><option value="3">활성화 에너지(촉매 있음) 이상인 충돌 횟수 ÷ 활성화 에너지(촉매 없음) 이상인 충돌 횟수</option><option value="4">전체 충돌(촉매 있음) ÷ 전체 충돌(촉매 없음)</option><option value="5">생성된 B(촉매 없음) ÷ 생성된 B(촉매 있음)</option><option value="6">직접 쓰기</option></select>
             <label for="f-formula">식</label><textarea id="f-formula" data-f="s4.formula" rows="1"></textarea>
             <label for="f-sub">대입</label><textarea id="f-sub" data-f="s4.sub" rows="1"></textarea>
             <label for="f-ans">답</label><div class="ans"><input id="f-ans" data-f="s4.ans"><button type="button" id="calc2">계산기</button><span class="u">(소수 둘째 자리까지 · 예 3.67)</span></div>
@@ -498,7 +500,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         <div class="sec" data-s="5" hidden>
           <h2>[5] 최저 온도 찾기</h2>
           <p class="ask">목표 생성물 비율을 얻는 최저 온도를 촉매 없음 · 있음 각각 찾으시오.</p>
-          <p class="ask">· 단추 온도(20 K 간격) 가운데 목표 이상이 처음 되는 온도 · 계산 아님</p>
+          <p class="ask">· 실험 온도(20 K 간격) 가운데 목표 이상이 처음 되는 온도 · 계산 아님</p>
           <p class="ask">예) 목표 0.40: 460 K 0.38 · 480 K 0.42 → 480 K</p>
           <div id="g5"></div>
           <div class="tline"><span class="lab">최저 온도</span><label for="f-tminN">촉매 없음</label><input id="f-tminN" data-f="s5.tminN"><span class="u">K</span><label for="f-tminC">촉매 있음</label><input id="f-tminC" data-f="s5.tminC"><span class="u">K</span></div>
@@ -522,9 +524,9 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
           <p class="ask">(나) 이 반응이 자발적인 온도 범위를 고르고 까닭을 쓰시오.</p>
           <div class="pick" data-pk="s7.dir"><button type="button" data-v="low" aria-pressed="false">T 보다 낮을 때</button><button type="button" data-v="high" aria-pressed="false">T 보다 높을 때</button></div>
           <label for="f-7dwhy">까닭</label><textarea id="f-7dwhy" data-f="s7.dwhy"></textarea>
-          <p class="ask">(다) 관찰 시간 안에 목표 생성물 비율에 닿으면서 자발적인 조건은 하나가 아님. 이런 조건이 되는 촉매와 온도 범위를 쓰시오.</p>
+          <p class="ask">(다) 반응 시간 안에 목표 생성물 비율에 닿으면서 자발적인 조건은 하나가 아님. 이런 조건이 되는 촉매와 온도 범위를 쓰시오.</p>
           <div class="tline"><span class="lab">촉매</span><div class="pick" data-pk="s7.cat"><button type="button" data-v="0" aria-pressed="false">없음</button><button type="button" data-v="1" aria-pressed="false">있음</button></div></div>
-          <div class="tline"><label for="f-7lo">단추 온도</label><select id="f-7lo" data-sel="s7.lo"><option value="" disabled hidden>고름</option></select><span class="u">K 이상</span><select id="f-7hi" data-sel="s7.hi" aria-label="단추 온도 K 이하"><option value="" disabled hidden>고름</option></select><span class="u">K 이하</span></div>
+          <div class="tline"><label for="f-7lo">온도</label><select id="f-7lo" data-sel="s7.lo"><option value="" disabled hidden>고름</option></select><span class="u">K 이상</span><select id="f-7hi" data-sel="s7.hi" aria-label="온도 K 이하"><option value="" disabled hidden>고름</option></select><span class="u">K 이하</span></div>
         </div>
       </div>
       <p id="more" hidden>▼ 아래에 칸 더 있음</p>
@@ -554,22 +556,22 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
       <rect x="102" y="30" width="146" height="100" rx="4" fill="#fff" stroke="#5b6675" stroke-width="2"/><rect x="293" y="92" width="82" height="37" fill="rgba(224,123,26,0.30)"/><rect x="292" y="30" width="84" height="100" rx="4" fill="none" stroke="#5b6675" stroke-width="2"/>
       <g fill="#2f6fd0"><circle cx="124" cy="52" r="7"/><circle cx="160" cy="46" r="7"/><circle cx="200" cy="56" r="7"/><circle cx="232" cy="46" r="7"/><circle cx="118" cy="92" r="7"/><circle cx="150" cy="80" r="7"/><circle cx="186" cy="100" r="7"/><circle cx="222" cy="86" r="7"/><circle cx="136" cy="116" r="7"/><circle cx="178" cy="72" r="7"/><circle cx="210" cy="118" r="7"/><circle cx="236" cy="112" r="7"/></g>
       <g fill="#e07b1a"><circle cx="306" cy="106" r="7"/><circle cx="328" cy="116" r="7"/><circle cx="350" cy="104" r="7"/><circle cx="366" cy="118" r="7"/></g>
-      <text x="0" y="20">공급구</text><text x="175" y="20" text-anchor="middle">반응기</text><text x="334" y="20" text-anchor="middle">회수 탱크</text>
+      <text x="0" y="20">A 넣는 곳</text><text x="175" y="20" text-anchor="middle">반응 용기</text><text x="334" y="20" text-anchor="middle">B 모으는 통</text>
       <text x="46" y="108" text-anchor="middle" font-weight="700" style="fill:#2f6fd0">A</text><text x="266" y="108" text-anchor="middle" font-weight="700" style="fill:#e07b1a">B</text></svg>
       <figcaption>[그림 1]</figcaption></figure>
     <ul>
       <li>· 반응: 2A(g) → B(g) · A 두 개가 부딪쳐 B 한 개가 됨 · 발열</li>
-      <li>· 반응기: A 가 늘 100개가 되게 채움 · 생긴 B 는 회수 탱크로 옮김</li>
+      <li>· 반응 용기: A 가 늘 100개가 되게 채움 · 생긴 B 는 B 모으는 통으로 옮김</li>
       <li>· 생성물 비율 = 생성된 B ÷ (A 100 + 생성된 B)</li>
-      <li>· 관찰 시간 <span data-c="tobs"></span>초 동안 생성물 비율이 목표 <span data-c="tg"></span> 이상이면 성공</li>
-      <li>· 기준 온도 <span data-c="tref"></span> K = 촉매 없음 · 있음의 속도를 비교하는 온도([2] · [4])</li>
+      <li>· 반응 시간 <span data-c="tobs"></span>초 동안 생성물 비율이 목표 <span data-c="tg"></span> 이상이면 성공</li>
+      <li>· <span data-c="tref"></span> K 에서 촉매 없음 · 있음의 속도를 비교([2] · [4])</li>
       <li>· 반응 정보: ΔH <span data-c="dh"></span> kJ/mol · Ea(촉매 없음) <span data-c="ean"></span> · Ea(촉매 있음) <span data-c="eac"></span> kJ/mol · <span class="nw">ΔS계 <span data-c="ds"></span> J/(mol·K)</span></li>
     </ul>
   </div>
-  <p class="ask">온도(300~500 K)와 촉매를 바꿔 가며 실험하여, 관찰 시간 안에 목표 생성물 비율에 닿으면서 자발적인 공정 조건을 찾으시오. (단, 그런 조건은 하나가 아님)</p>
+  <p class="ask">온도(300~500 K)와 촉매를 바꿔 가며 실험하여, 반응 시간 안에 목표 생성물 비율에 닿으면서 자발적인 공정 조건을 찾으시오. (단, 그런 조건은 하나가 아님)</p>
   <ul>
-    <li>· 순서: [1] 조건 → [2] 기준 온도 측정 → [3] 에너지 그래프 → [4] 속도 증가비 → [5] 최저 온도 → [6] 촉매 · 엔트로피 → [7] 자발성 · 공정 조건</li>
-    <li>· 적는 자릿수: 비율 · 속도 증가비 = 소수 둘째 자리까지(예 3.666… → 3.67) · 온도 = 정수 K(예 466.667 K → 467 K) · 더 긴 자릿수는 계산 오류로 봄</li>
+    <li>· 순서: <span class="nw">[1] 조건</span> → <span class="nw">[2] <span data-c="tref"></span> K 측정</span> → <span class="nw">[3] 에너지 변화 그래프</span> → <span class="nw">[4] 반응 속도 증가 비율</span> → <span class="nw">[5] 최저 온도</span> → <span class="nw">[6] 촉매 · 엔트로피</span> → <span class="nw">[7] 자발성 · 공정 조건</span></li>
+    <li>· 적는 자릿수: 생성물 비율 · 반응 속도 증가 비율 = 소수 둘째 자리까지(예 3.666… → 3.67) · 온도 = 정수 K(예 466.667 K → 467 K) · 더 긴 자릿수는 계산 오류로 봄</li>
     <li>· 시간 20분 · 계산은 화면 오른쪽 위 「계산기」만</li>
   </ul>
   <div class="row"><button type="button" id="probgo" class="go">실험 시작</button></div>
@@ -996,10 +998,10 @@ function paint() {
   const t = !s ? 0 : s.done ? s.now : tShow, r = M.R * sc, X0 = PX(0), Y0 = PY(M.H), BW = M.W * sc, BH = M.H * sc;
   bx.font = CANVAS_FONT + 'px "Malgun Gothic",sans-serif'; bx.fillStyle = '#46505e';
   arrow(ox + 10 * sc, PY(OUT_Y), X0 - 4, '#2f6fd0');
-  bx.fillStyle = '#2f6fd0'; text(bx, 'inlet', '공급구', 0, Y0 - 4, 'left', 'bottom');
-  const TX = PX(M.W + GAP), TY = Y0, TH = BH, tl = '회수 탱크', tlw = bx.measureText(tl).width, ow = bx.measureText('회수구').width;
+  bx.fillStyle = '#2f6fd0'; text(bx, 'inlet', 'A 넣는 곳', 0, Y0 - 4, 'left', 'bottom');
+  const TX = PX(M.W + GAP), TY = Y0, TH = BH, tl = 'B 모으는 통', tlw = bx.measureText(tl).width, ow = bx.measureText('B 꺼내는 곳').width;
   arrow(X0 + BW + 4, PY(OUT_Y), TX - 4, '#e07b1a');
-  bx.fillStyle = '#9a4f0c'; text(bx, 'outlet', '회수구', Math.min(X0 + BW + GAP * sc / 2 + ow / 2, w - tlw - 12), Y0 - 4, 'right', 'bottom');
+  bx.fillStyle = '#9a4f0c'; text(bx, 'outlet', 'B 꺼내는 곳', Math.min(X0 + BW + GAP * sc / 2 + ow / 2, w - tlw - 12), Y0 - 4, 'right', 'bottom');
   const lv = s ? Math.min(1, s.nB / TANK_FULL) * TH : 0;
   bx.fillStyle = 'rgba(224,123,26,0.55)'; bx.fillRect(TX, TY + TH - lv, TW * sc, lv);
   bx.strokeStyle = '#5b6675'; bx.lineWidth = 2; bx.strokeRect(TX, TY, TW * sc, TH);
@@ -1034,7 +1036,7 @@ function stats() {
     : finishing ? '계산 중' : fresh ? '· 새 조건 · 「실험하기」 누름' : sv.done ? '· 장면 끝 · 값은 「실험하기」 로' : '· 장면 보는 중 · 값은 「실험하기」 로';
   $('scene').textContent = scene ? '장면 ' + tShow.toFixed(1) + ' / ' + sv.tObs + ' 초' : '';
   $('pre').hidden = !!s || log.size > 0;
-  $('tail').innerHTML = got ? '이 실험(' + s.T + ' K · 촉매 ' + (s.cat ? '있음' : '없음') + '): <span class="nw">활성화 에너지(촉매 없음)보다</span> <span class="nw">큰 충돌 ' + fmt(s.qN) + '회</span> · <span class="nw">활성화 에너지(촉매 있음)보다</span> <span class="nw">큰 충돌 ' + fmt(s.qC) + '회</span>' : '';
+  $('tail').innerHTML = got ? '이 실험(' + s.T + ' K · 촉매 ' + (s.cat ? '있음' : '없음') + '): <span class="nw">활성화 에너지(촉매 없음)</span> <span class="nw">이상인 충돌 횟수 ' + fmt(s.qN) + '회</span> · <span class="nw">활성화 에너지(촉매 있음)</span> <span class="nw">이상인 충돌 횟수 ' + fmt(s.qC) + '회</span>' : '';
 }
 function record() {
   const k = s.T + (s.cat ? '+' : '-'); log.set(k, { T: s.T, cat: s.cat, aa: s.aa, nB: s.nB, times: (log.has(k) ? log.get(k).times : 0) + 1 }); drawLog(k); save();
@@ -1060,7 +1062,7 @@ function hist() {
   hx.font = CANVAS_FONT + 'px "Malgun Gothic",sans-serif';
   const xmax = Math.max(40, v.EaN + 6); let top = 1; if (g) for (let i = 0; i < xmax; i++) top = Math.max(top, g.hist[i]);
   const T0 = CANVAS_FONT + 10;
-  const L =(g ? hx.measureText(fmt(top)).width : 0) + 14, B = CANVAS_FONT + 10, pw = w - L - 12, ph = h - B - T0;
+  const L = Math.max(g ? hx.measureText(fmt(top)).width : 0, CANVAS_FONT) + 14, B = 2 * CANVAS_FONT + 12, pw = w - L - 12, ph = h - B - T0;
   const X = e => L + pw * e / xmax, Y = c => T0 + ph - ph * c / top;
   hx.fillStyle = 'rgba(176,58,46,0.10)'; hx.fillRect(X(v.EaN), T0, X(xmax) - X(v.EaN), ph);
   hx.fillStyle = 'rgba(31,95,191,0.10)'; hx.fillRect(X(v.EaC), T0, X(v.EaN) - X(v.EaC), ph);
@@ -1069,6 +1071,9 @@ function hist() {
   hx.strokeStyle = '#20262e'; hx.lineWidth = 2; hx.setLineDash([]); hx.beginPath(); hx.moveTo(L, T0); hx.lineTo(L, T0 + ph); hx.lineTo(L + pw, T0 + ph); hx.stroke();
   hx.fillStyle = '#46505e';
   for (let e = 0; e <= xmax; e += 10) text(hx, 'x' + e, String(e), X(e), T0 + ph + 4, 'center', 'top');
+  text(hx, 'xname', '충돌 에너지(kJ/mol)', L + pw, T0 + ph + CANVAS_FONT + 8, 'right', 'top');
+  const yt = Math.max(T0 + CANVAS_FONT + 6, T0 + (ph - 4 * CANVAS_FONT) / 2);
+  if (yt + 4 * (CANVAS_FONT + 2) <= T0 + ph + 2) [...'충돌횟수'].forEach((c, i) => text(hx, 'yname' + i, c, L - 6 - CANVAS_FONT / 2, yt + i * (CANVAS_FONT + 2), 'center', 'top'));
   if (g) text(hx, 'ymax', fmt(top), L - 6, T0 + CANVAS_FONT / 2, 'right', 'middle');
   for (const [e, col, dash, lab, al] of [[v.EaN, '#b03a2e', [], 'Ea(촉매 없음)', 'left'], [v.EaC, '#1f5fbf', [8, 6], 'Ea(촉매 있음)', 'right']]) {
     hx.strokeStyle = col; hx.lineWidth = 3; hx.setLineDash(dash); hx.beginPath(); hx.moveTo(X(e), T0); hx.lineTo(X(e), T0 + ph); hx.stroke(); hx.setLineDash([]);
@@ -1119,7 +1124,9 @@ for (const k of '789÷456×123−0.=+()⌫C') {
   b.onclick = () => cpress(k); $('ckeys').appendChild(b);
 }
 $('calcbtn').onclick = $('calc2').onclick = () => calcOpen($('calc').hidden); $('cclose').onclick = () => calcOpen(false);
-for (const b of document.querySelectorAll('.qx')) b.onclick = () => { const ts = b.getAttribute('aria-controls').split(' ').map($); for (const t of ts) t.hidden = !t.hidden; b.setAttribute('aria-expanded', String(!ts[0].hidden)); };
+for (const b of document.querySelectorAll('.qx')) b.onclick = () => { const ts = b.getAttribute('aria-controls').split(' ').map($); for (const t of ts) t.hidden = !t.hidden; b.setAttribute('aria-expanded', String(!ts[0].hidden)); histFit(); };
+function histFit() { const f = $('figs'), cf = Math.max(18, Math.round(parseFloat(getComputedStyle(document.body).fontSize))); f.classList.remove('nohist'); f.classList.toggle('nohist', !$('words').hidden && $('histwrap').clientHeight < 7 * cf + 52); }
+window.addEventListener('resize', histFit);
 const typing = el => !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
 document.addEventListener('keydown', e => {
   if ($('calc').hidden || typing(document.activeElement) || typing(e.target) || e.isComposing || e.keyCode === 229 || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) return;
@@ -1141,7 +1148,7 @@ $('c4').addEventListener('click', cput); $('logb').addEventListener('click', cpu
 
 const svg = $('g3'), NS = svg.namespaceURI, T5 = M.TEMPS.map(String), STORE = 'ME2-rec';
 const AN = { EaN: 'Ea(촉매 없음)', EaC: 'Ea(촉매 있음)', dH: 'ΔH' }, ACOL = { EaN: '#b03a2e', EaC: '#1f5fbf', dH: '#1d7a46' };
-const HN = { R: '반응물', TSn: '봉우리(촉매 없음)', TSc: '봉우리(촉매 있음)', P: '생성물' }, HX = { R: 0.08, TSn: 0.33, TSc: 0.67, P: 0.92 };
+const HN = { R: '반응물', TSn: '활성화 상태(촉매 없음)', TSc: '활성화 상태(촉매 있음)', P: '생성물' }, HX = { R: 0.08, TSn: 0.33, TSc: 0.67, P: 0.92 };
 const GP = { l: 36, r: 14, b: 62, top: 28, t: 28 };
 let sheet = null, hs = [], hi = 0, lastKey = null, sec = 1, started = '', curId = '', pend = null, drag = null, lastField = null, noteT = 0, nlog = [], lastW = innerWidth, lastH = innerHeight;
 function blank() {
@@ -1240,7 +1247,7 @@ function showSec(i) {
   $('lab').classList.toggle('nolog', sec === 1 || sec === 3 || sec >= 6); $('lab').classList.toggle('s4', sec === 4); $('lab').classList.toggle('s2', sec === 2);
   $('lab').classList.toggle('s5', sec === 5); $('lab').classList.toggle('s45', sec === 4 || sec === 5);
   const lp = sec === 4 || sec === 5 ? $('figs') : document.querySelector('#lab .main'); if ($('logwrap').parentElement !== lp) lp.append($('lh'), $('logwrap'));
-  $('prev').disabled = sec === 1; $('next').hidden = sec === 7; $('sub').hidden = sec !== 7; $('sbody').scrollTop = 0; render();
+  $('prev').disabled = sec === 1; $('next').hidden = sec === 7; $('sub').hidden = sec !== 7; $('sbody').scrollTop = 0; histFit(); render();
 }
 for (let i = 1; i <= 7; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '[' + i + ']'; b.onclick = () => showSec(i); $('tabs').appendChild(b); }
 (function () {
@@ -1483,9 +1490,10 @@ G.xlab.textContent = '반응 경로';
 G.cN = mk('path', { class: 'cv', stroke: '#1d2430', 'stroke-width': 3, fill: 'none' }); G.cC = mk('path', { class: 'cv', stroke: '#1f5fbf', 'stroke-width': 3, fill: 'none', 'stroke-dasharray': '9 7' });
 for (const h in HX) {
   const t = mk('text', { class: 'hl' + (h === 'TSc' ? ' c' : ''), 'text-anchor': 'middle' });
-  for (const p of h.startsWith('TS') ? ['봉우리', '', ''] : [HN[h]]) mk('tspan', {}, t).textContent = p;
+  for (const p of h.startsWith('TS') ? ['', ''] : [HN[h]]) mk('tspan', {}, t).textContent = p;
   G.lab[h] = t;
 }
+G.tsl = mk('text', { class: 'hl', 'text-anchor': 'middle' }); mk('tspan', {}, G.tsl).textContent = '활성화 상태';
 for (const a in AN) {
   const g = mk('g', { class: 'ar' }), col = ACOL[a];
   G.ar[a] = { g, guide: mk('path', { stroke: col, 'stroke-width': 2, 'stroke-dasharray': '4 4', fill: 'none' }, g), line: mk('path', { class: 'al', stroke: col, 'stroke-width': 3, fill: 'none' }, g),
@@ -1514,14 +1522,14 @@ function drawGraph() {
   const fs = parseFloat(getComputedStyle(svg).fontSize), lh = Math.ceil(fs * 1.35);
   GP.l = Math.ceil(fs * 1.2) + 16;
   for (const h in HX) G.lab[h].classList.remove('on');
-  const tlen = t => t.getComputedTextLength(), LC = h => G.lab[h].children, lb = [], lrow = {}, lcx = {};
-  for (const h of ['TSn', 'TSc']) { LC(h)[1].textContent = '촉매 ' + (h === 'TSn' ? '없음' : '있음'); LC(h)[2].textContent = ''; }
-  const tgap = gx('TSc') - gx('TSn') - (tlen(LC('TSn')[1]) + tlen(LC('TSc')[1])) / 2, tsp = tgap < 8 ? Math.ceil((8 - tgap) / 2) : 0;
-  if (tsp > 6) for (const h of ['TSn', 'TSc']) { LC(h)[1].textContent = '촉매'; LC(h)[2].textContent = h === 'TSn' ? '없음' : '있음'; }
+  const tlen = t => t.getComputedTextLength(), LC = h => (h === 'TS' ? G.tsl : G.lab[h]).children, lb = [], lrow = {}, lcx = {};
+  for (const h of ['TSn', 'TSc']) { LC(h)[0].textContent = '촉매 ' + (h === 'TSn' ? '없음' : '있음'); LC(h)[1].textContent = ''; }
+  const tgap = gx('TSc') - gx('TSn') - (tlen(LC('TSn')[0]) + tlen(LC('TSc')[0])) / 2, tsp = tgap < 8 ? Math.ceil((8 - tgap) / 2) : 0;
+  if (tsp > 6) for (const h of ['TSn', 'TSc']) { LC(h)[0].textContent = '촉매'; LC(h)[1].textContent = h === 'TSn' ? '없음' : '있음'; }
   const lfree = (r, a, b) => !lb.some(p => p[0] === r && a < p[2] + 8 && p[1] < b + 8), NG = [0, 2, -2, 4, -4, 6, -6];
-  const cx = (h, wd) => Math.max(GP.l + 10 + wd / 2, Math.min(w - 6 - wd / 2, gx(h))), inW = (a, b) => a >= GP.l + 9 && b <= w - 4;
-  for (const h of ['R', 'P', 'TSn', 'TSc']) {
-    const ts = [...LC(h)].filter(t => t.textContent), ws = ts.map(tlen), d0 = ts.map((t, i) => (i === 1 && tsp <= 6 && h[0] === 'T' ? (h === 'TSn' ? -tsp : tsp) : 0));
+  const cx = (h, wd) => Math.max(GP.l + 10 + wd / 2, Math.min(w - 6 - wd / 2, h === 'TS' ? (gx('TSn') + gx('TSc')) / 2 : gx(h))), inW = (a, b) => a >= GP.l + 9 && b <= w - 4;
+  for (const h of ['R', 'P', 'TS', 'TSn', 'TSc']) {
+    const ts = [...LC(h)].filter(t => t.textContent), ws = ts.map(tlen), d0 = ts.map((t, i) => (i === 0 && tsp <= 6 && h.length === 3 && h[0] === 'T' ? (h === 'TSn' ? -tsp : tsp) : 0));
     let r = 0, ds;
     for (;; r++) { ds = ts.map((t, i) => (d0[i] ? [d0[i]] : NG).find(d => { const a = cx(h, ws[i]) - ws[i] / 2 + d, b = a + ws[i]; return inW(a, b) && lfree(r + i, a, b); })); if (ds.every(d => d != null) || r > 5) break; }
     ds = ds.map(d => d || 0); ts.forEach((t, i) => lb.push([r + i, cx(h, ws[i]) - ws[i] / 2 + ds[i], cx(h, ws[i]) + ws[i] / 2 + ds[i]])); lrow[h] = r; lcx[h] = ts.map((t, i) => cx(h, ws[i]) + ds[i]);
@@ -1547,6 +1555,7 @@ function drawGraph() {
     const gs = 6 + (Math.max(-1, ...lb.filter(p => p[1] - 3 < X[h] && X[h] < p[2] + 3).map(p => p[0])) + 1) * lh;
     G.gd[h].setAttribute('d', Y[h] - 24 > gs + 4 ? 'M' + X[h] + ' ' + gs + ' V' + (Y[h] - 24) : '');
   }
+  G.tsl.firstChild.setAttribute('x', lcx.TS[0]); G.tsl.firstChild.setAttribute('y', 2 + fs + lrow.TS * lh);
   const bx = (x0, y0, x1, y1) => ({ x0, y0, x1, y1 }), hitB = (p, q) => p.x0 < q.x1 && q.x0 < p.x1 && p.y0 < q.y1 && q.y0 < p.y1;
   const dots = Object.keys(HX).map(h => bx(X[h] - 15, Y[h] - 24, X[h] + 15, Y[h] + 24)), lines = [], put = [];
   for (const a in AN) {
