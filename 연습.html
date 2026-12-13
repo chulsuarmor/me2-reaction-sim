@@ -111,7 +111,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #log tbody tr + tr td { border-top: 1px solid #edf0f5; }
 #log tbody tr.grp td { border-top: 3px solid #aeb8c8; }
 #log tbody tr { scroll-margin-top: 2.6em; }
-#log tbody tr.new td { animation: hl 2s ease-out; }
+#log tbody tr.new td { animation: hl 2s ease-out; } #logb tr.todo { outline-width: 3px; outline-offset: -3px; }
 #logwrap::after { content: ""; display: block; height: 1.4em; }
 @keyframes hl { 0%, 50% { background: #dbe4ff; } 100% { background: transparent; } }
 #bad { display: none; position: fixed; left: 0; right: 0; bottom: 0; background: var(--mark); color: #fff; padding: 6px 12px; }
@@ -359,7 +359,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #g4n .nw, #words .nw, #tail .nw { display: inline-block; }
 #tail { letter-spacing: -0.04em; }
 @media (max-height: 800px) { #lab.s4 #g4n:has(> #g4all:not([hidden])) { line-height: 1.1; } }
-@media (max-height: 740px) { .sec[data-s="5"] { gap: 3px; } .sec[data-s="5"] .ask + .ask { margin-top: 0; } }
+@media (max-height: 800px) { .sec[data-s="5"] { gap: 3px; } .sec[data-s="5"] .ask + .ask { margin-top: 0; } .sec[data-s="5"] .note { margin: 0; } }
 @media (max-height: 740px) { .sec[data-s="3"], .sec[data-s="4"] { gap: 2px; } .sec[data-s="3"] .note { margin: 0; } #g3 { min-height: 17.5em; } .sec[data-s="4"] h2 { margin-bottom: 0; } .sec[data-s="4"] .stk { padding-bottom: 3px; } .g4 { row-gap: 4px; } }
 #more[hidden], #pre[hidden] { display: none; }
 #pre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 94%; margin: 0; padding: 2px 12px; border: 1px solid var(--tint2); border-radius: 10px; background: #fff; color: var(--pri2); font-weight: 700; text-align: center; }
@@ -391,6 +391,8 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #figs.nohist > :is(#histh, #histwrap) { display: none; }
 @media (max-height: 620px) { .sec[data-s="3"] { gap: 2px; } .sec[data-s="3"] .note { margin: 0; } #g3 { min-height: 0; height: 16em; align-self: flex-end; } #sbody.ov:has(.sec[data-s="3"]:not([hidden])) { padding-bottom: 6px; } #g3 { position: sticky; bottom: 0; } } #sbody.ov:has(.sec[data-s="7"]:not([hidden])) { padding-bottom: 6px; }
 @media (max-height: 539px) { #g3 { height: 15.5em; } }
+@media (max-height: 499px) { #g3 { height: 12.8em; } .g3 { gap: 4px; } .ap { width: 6.4em; column-gap: 4px; } .ap .abtn { white-space: normal; padding: 2px 6px; } .ap .adel { padding: 4px; } .ap input { padding: 2px 3px; } .ap .abtn[data-a="dH"], .ap .adel[data-a="dH"] { grid-row: 1; margin-top: 0; } .ap [data-f="s3.arrows.dH.value"] { grid-row: 2; } .ap .abtn[data-a="EaN"] { grid-row: 3; margin-top: 1px; } .ap [data-f="s3.arrows.EaN.value"], .ap .adel[data-a="EaN"] { grid-row: 4; } .ap .abtn[data-a="EaC"] { grid-row: 5; } .ap [data-f="s3.arrows.EaC.value"], .ap .adel[data-a="EaC"] { grid-row: 6; } #prob figure svg { width: 19em; } }
+.g4 > #tail { grid-column: 1 / -1; }
 #prob .nw { white-space: nowrap; }
 @media (max-height: 620px) { #lab.s45 #ckeys { grid-template-columns: repeat(5, 1fr); } #lab.s45 #ckeys [data-k="("] { grid-area: 1 / 5; } #lab.s45 #ckeys [data-k=")"] { grid-area: 2 / 5; } #lab.s45 #ckeys [data-k="⌫"] { grid-area: 3 / 5; } #lab.s45 #ckeys [data-k="C"] { grid-area: 4 / 5; } }
 </style>
@@ -513,7 +515,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         </div>
         <div class="sec" data-s="2" hidden>
           <h2>[2] <span data-c="tref"></span> K 측정값</h2>
-          <p class="ask"><span data-c="tref"></span> K에서 촉매가 없을 때와 있을 때 각각 실험하시오. <span class="nw">④ 결과의</span> 값을 아래 표의 해당 칸에 쓰시오.</p>
+          <p class="ask"><span data-c="tref"></span> K에서 촉매가 없을 때와 있을 때 각각 실험하시오. <span class="nw">④ 결과의</span> 값을 <span class="nw">[2] 표의</span> 해당 칸에 쓰시오.</p>
           <div class="g2">
             <span></span><span class="lab">전체 충돌</span><span class="lab">유효 충돌</span><span class="lab">생성된 B</span><span class="lab">생성물 비율</span>
             <span class="lab">촉매 없음</span><input data-f="s2.no.aa" aria-label="촉매 없음 전체 충돌"><input data-f="s2.no.eff" aria-label="촉매 없음 유효 충돌"><input data-f="s2.no.nB" aria-label="촉매 없음 생성된 B"><input data-f="s2.no.ratio" aria-label="촉매 없음 생성물 비율">
@@ -547,6 +549,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         <div class="sec" data-s="5" hidden>
           <h2>[5] 최저 온도 찾기</h2>
           <p class="ask">촉매가 없을 때와 있을 때 각각 실험하여, 실험에서 고를 수 있는 <span class="nw">온도(20 K 간격)</span> 가운데 생성물 비율이 목표 생성물 비율 이상이 되는 가장 낮은 온도를 찾으시오. 실험한 조건의 생성물 비율은 <span class="nw">④ 결과에서</span> 읽어 표의 해당 칸에 쓰고, 찾은 온도는 표 아래 「최저 온도」 칸에 쓰시오.</p>
+          <p class="note">다른 온도에서 실험하면 <span class="nw">[5] 표에</span> 그 온도의 칸이 생긴다.</p>
           <div id="g5"></div>
           <div class="tline"><span class="lab">최저 온도</span><label for="f-tminN">촉매 없음</label><input id="f-tminN" data-f="s5.tminN"><span class="u">K</span><label for="f-tminC">촉매 있음</label><input id="f-tminC" data-f="s5.tminC"><span class="u">K</span></div>
         </div>
@@ -1446,7 +1449,7 @@ function render() {
   hint(); drawGraph(); grow6(); g5cols(); more(); ptodo();
 }
 function more() { const sb = $('sbody'), m = $('more'), full = sb.clientHeight + (m.hidden ? 0 : m.offsetHeight + 6), ex = () => parseFloat(getComputedStyle(sb).paddingBottom) - 6; sb.classList.toggle('ov', sb.scrollHeight - ex() > full + 2); m.hidden = !sb.clientHeight || sb.scrollHeight - ex() - sb.clientHeight - sb.scrollTop <= 2 + (m.hidden ? 0 : m.offsetHeight + 6); }
-$('more').onclick = () => { const sb = $('sbody'), sec = document.querySelector('.sec:not([hidden])'), k = sec && sec.querySelector('.stk'), kh = k ? k.offsetHeight + 12 : 8, B = sb.getBoundingClientRect(), q = sec && [...sec.querySelectorAll(':scope > :not(.g4, .stk), .g4 > *')].find(e => e.getBoundingClientRect().bottom > B.bottom + 1), d = q ? Math.min(...[q, qhead(q), q.matches('.g4 > label') && q.nextElementSibling].filter(Boolean).map(e => e.getBoundingClientRect().top)) - B.top - kh : 0; sb.scrollTop += d >= 44 ? Math.min(d, sb.clientHeight) : q && q.id === 'tail' ? Math.max(44, q.getBoundingClientRect().bottom + 4 - B.bottom) : Math.max(44, sb.clientHeight - kh - 4); more(); };
+$('more').onclick = () => { const sb = $('sbody'), s0 = sb.scrollTop, sec = document.querySelector('.sec:not([hidden])'), k = sec && sec.querySelector('.stk'), kh = k ? k.offsetHeight + 12 : 8, B = sb.getBoundingClientRect(), q = sec && [...sec.querySelectorAll(':scope > :not(.g4, .stk), .g4 > *')].find(e => e.getBoundingClientRect().bottom > B.bottom + 1), d = q ? Math.min(...[q, qhead(q), q.matches('.g4 > label') && q.nextElementSibling].filter(Boolean).map(e => e.getBoundingClientRect().top)) - B.top - kh : 0; sb.scrollTop += d >= 44 ? Math.min(d, sb.clientHeight) : q && q.id === 'tail' && !q.closest('.g4') ? Math.max(44, q.getBoundingClientRect().bottom + 4 - B.bottom) : Math.max(44, sb.clientHeight - kh - 4); more(); const kb = k && k.getBoundingClientRect().bottom, c = k && sec.dataset.s === '4' && [...sec.querySelectorAll('.g4 > :is(select, textarea, input), .g4 .ans input')].find(e => { const r = e.getBoundingClientRect(); return r.top < kb && r.bottom > kb; }); const x = c ? kb + 2 - c.getBoundingClientRect().top : 0; if (c && sb.scrollTop - x >= s0 + 44) { sb.scrollTop -= x; more(); if (!$('more').hidden) { sb.scrollTop += x; more(); } } };
 function qhead(e) { let a = e; while (!a.matches('p.ask, label') && a.previousElementSibling && !a.previousElementSibling.matches('h2, .stk, .s3h')) a = a.previousElementSibling; return a.matches('p.ask, label') ? a : e; }
 function qshow(el) { const sb = $('sbody'), sec = el.closest('.sec'), c = sec && [...sec.querySelectorAll(':scope > :not(.g4, .stk), .g4 > *')].find(e => e.contains(el)); if (!c) return; const B = sb.getBoundingClientRect(), k = stk(el), up = Math.min(qhead(c).getBoundingClientRect().top, el.getBoundingClientRect().top) - Math.max(B.top, k ? k.bottom : 0) - 6, down = el.getBoundingClientRect().bottom + 4 - B.bottom; sb.scrollTop += down > 0 ? down : up < 0 ? Math.max(up, down) : 0; more(); const d = el.getBoundingClientRect().bottom + 4 - sb.getBoundingClientRect().bottom; if (d > 0) { sb.scrollTop += d; more(); } }
 function g5cols() {
@@ -1454,7 +1457,7 @@ function g5cols() {
   for (const r of log.values()) on.add((r.cat ? 'cat.' : 'no.') + r.T);
   for (const k of ['no', 'cat']) for (const t of T5) if (filled(sheet.s5[k][t])) on.add(k + '.' + t);
   const vis = T5.filter(t => on.has('no.' + t) || on.has('cat.' + t)), n = vis.length;
-  const nb = n > Math.max(1, Math.floor((g.clientWidth - g.querySelector('.rl').offsetWidth - 3) / 51)) ? 2 : 1, per = Math.max(1, Math.ceil(n / nb));
+  const nb = n > Math.max(1, Math.floor((g.clientWidth - g.querySelector('.rl').offsetWidth - 3) / (parseFloat(getComputedStyle(g).fontSize) * 3.4 + 3))) ? 2 : 1, per = Math.max(1, Math.ceil(n / nb));
   g.style.setProperty('--n', per);
   for (const el of g.children) {
     const d = el.dataset, f = d.f && d.f.split('.'), t = f ? f[2] : d.t, i = t ? vis.indexOf(t) : -1;
@@ -1473,7 +1476,7 @@ function grow6() {
 function keep(el) {
   const sb = $('sbody'), lb = el.id && document.querySelector('label[for="' + el.id + '"]'); if (!lb) return;
   const B = sb.getBoundingClientRect(), d1 = el.getBoundingClientRect().bottom + 4 - B.bottom; if (d1 > 0) sb.scrollTop += d1;
-  const k = stk(el), d2 = Math.max(B.top, k ? k.bottom : 0) + 2 - lb.getBoundingClientRect().top; if (d2 > 0) sb.scrollTop -= d2 + 4;
+  const k = stk(el), d2 = Math.max(B.top, k ? k.bottom : 0) + 2 - lb.getBoundingClientRect().top; if (d2 > 0) sb.scrollTop -= Math.min(d2 + 4, Math.max(0, B.bottom - 4 - el.getBoundingClientRect().bottom));
 }
 function stk(el) {
   const s = el.closest('.sec'), b = s && s.querySelector('.stk');
@@ -1521,9 +1524,9 @@ sh.addEventListener('input', e => {
 sh.addEventListener('focusin', e => {
   if (!typing(e.target)) return;
   lastField = e.target; const el = e.target;
-  requestAnimationFrame(() => { keep(el); const a = el.closest('.ap') && el.previousElementSibling, sb = $('sbody'); if (a && a.matches('.abtn')) { const B = sb.getBoundingClientRect(), r = a.getBoundingClientRect(), g = $('g3').getBoundingClientRect(); sb.scrollTop += r.top < B.top + 2 ? r.top - B.top - 2 : Math.max(0, Math.min(g.bottom + 4 - B.bottom, r.top - B.top - 2, g.top - B.top - 6)); } });
+  requestAnimationFrame(() => { keep(el); const a = el.closest('.ap') && el.previousElementSibling, sb = $('sbody'), tl = $('tail'); if (el.id === 'f-sub' && tl.previousElementSibling === el) { const k = stk(el), d = Math.min(tl.getBoundingClientRect().bottom + 4 - sb.getBoundingClientRect().bottom, el.getBoundingClientRect().top - (k ? k.bottom : sb.getBoundingClientRect().top) - 2); if (d > 0) sb.scrollTop += d; } if (a && a.matches('.abtn')) { const B = sb.getBoundingClientRect(), r = a.getBoundingClientRect(), g = $('g3').getBoundingClientRect(); sb.scrollTop += r.top < B.top + 2 ? r.top - B.top - 2 : Math.max(0, Math.min(g.bottom + 4 - B.bottom, r.top - B.top - 2, g.top - B.top - 6)); } });
 });
-function pin4() { const k = document.querySelector('.sec[data-s="4"] .stk'), t = $('tail'), on = innerHeight >= 640; if (on !== (t.parentNode === k)) on ? k.prepend(t) : k.before(t); }
+function pin4() { const k = document.querySelector('.sec[data-s="4"] .stk'), t = $('tail'), s = $('f-sub'), on = innerHeight >= 640; if (on ? t.parentNode !== k : t.previousElementSibling !== s) on ? k.prepend(t) : s.after(t); }
 new ResizeObserver(() => { grow6(); g5cols(); pin4(); requestAnimationFrame(more); }).observe($('sbody'));
 $('sbody').addEventListener('scroll', more, { passive: true });
 sh.addEventListener('focusout', () => { lastKey = null; });
@@ -1683,7 +1686,7 @@ $('cfn').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   const i = +b.dataset.s; ovl('cf', false); showSec(i);
   const el = firstEmpty(i, b.dataset.p ? '[data-pk="s7.cat"], [data-sel="s7.lo"], [data-sel="s7.hi"]' : ''); if (el) { el.focus(); el.scrollIntoView({ block: 'nearest' }); qshow(el); }
-  if (b.dataset.p) requestAnimationFrame(() => { const sb = $('sbody'); sb.scrollTop = sb.scrollHeight; more(); const a = document.querySelector('.sec[data-s="7"] > p.ask:nth-of-type(3)').getBoundingClientRect().top - sb.getBoundingClientRect().top - 2; if (a < 0) { sb.scrollTop += a; more(); } });
+  if (b.dataset.p || (el && el.closest('.g7 > p.ask:nth-of-type(3) ~ *'))) requestAnimationFrame(() => { const sb = $('sbody'), q = document.querySelector('.sec[data-s="7"] > p.ask:nth-of-type(3)'); sb.scrollTop = sb.scrollHeight; more(); const a = q.getBoundingClientRect().top - sb.getBoundingClientRect().top - 2; if (a < 0) { sb.scrollTop += a; more(); } const f = Math.min(document.activeElement.getBoundingClientRect().bottom + 4 - sb.getBoundingClientRect().bottom, q.getBoundingClientRect().top - sb.getBoundingClientRect().top - 2); if (f > 0) { sb.scrollTop += f; more(); } });
 };
 $('sfre').onclick = send; $('sfsave').onclick = saveFile; $('sfback').onclick = () => ovl('sf', false);
 
@@ -1727,7 +1730,7 @@ function drawGraph() {
   const w = svg.clientWidth, h0 = svg.clientHeight;
   if (sec !== 3 || !w || !h0) return;
   const fs = parseFloat(getComputedStyle(svg).fontSize), lh = Math.ceil(fs * 1.35);
-  GP.l = Math.ceil(fs * 1.2) + 16;
+  GP.l = Math.ceil(fs * 1.2) + (innerHeight < 500 ? 8 : 16);
   for (const h in HX) G.lab[h].classList.remove('on');
   const tlen = t => t.getComputedTextLength(), LC = h => (h === 'TS' ? G.tsl : G.lab[h]).children, lb = [], lrow = {}, lcx = {};
   for (const h of ['TSn', 'TSc']) { LC(h)[0].textContent = '촉매 ' + (h === 'TSn' ? '없음' : '있음'); LC(h)[1].textContent = ''; }
@@ -1743,6 +1746,9 @@ function drawGraph() {
   }
   const nr = Math.max(...lb.map(p => p[0])) + 1, bandB = 4 + nr * lh;
   GP.b = lh + 8; GP.t = bandB + 28;
+  const need = 84 + GP.b + GP.top + GP.t, mh = Math.round(need + svg.getBoundingClientRect().height - h0) + 'px';
+  if (h0 < need && svg.style.minHeight !== mh) { svg.style.minHeight = mh; return drawGraph(); }
+  if (svg.style.minHeight && h0 > need) svg.style.minHeight = '';
   const L = sheet.s3.levels, X = {}, Y = {}, ax = h0 - GP.b, a0 = document.activeElement;
   const act = pend && pend.from ? pend.from : a0 && a0.closest && a0.closest('#g3 .hd') ? a0.dataset.h : '';
   for (const h in HX) { X[h] = gx(h); Y[h] = gy(L[h]); }
@@ -1895,7 +1901,7 @@ svg.addEventListener('keydown', e => {
 
 const PKEY = STORE + ':practice:' + window.ME2_EVAL_CODE + ':', G2 = window.ME2Grade, PFX = STORE + ':practice:fix', PTOP = STORE + ':practice:top';
 let pjob = 0, presult = null, pw = null;
-var ptop = null, pfx = null, pfxId = '', ptEl = null, ptRaf = 0, pjPrev = null, pjust = '', plPrev = null, pmoved = {};
+var ptop = null, pfx = null, pfxId = '', ptEl = null, ptRaf = 0, pjPrev = null, pjust = '', plPrev = null, pmoved = {}, pfe = null, pfj = -1;
 function pfind() { try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(PKEY)) return k.slice(PKEY.length); } } catch (err) { } return ''; }
 const pcond = id => JSON.stringify(combos[M.comboOf(id, combos)]);
 function pstart(avoid) {
@@ -1933,37 +1939,38 @@ function pstep() {
   const P1 = ['dH', 'EaN', 'EaC', 'tObs', 'target', 'Tref'].map(k => 's1.' + k), P2 = sd => ['aa', 'eff', 'nB', 'ratio'].map(k => 's2.' + sd + '.' + k), P4 = ['s4.formula', 's4.sub', 's4.ans'], P7 = ['s7.f', 's7.sub', 's7.ans'];
   const A = ['EaN', 'EaC', 'dH'], AR = S.s3.arrows, has = (T, cat) => log.has(T + (cat ? '+' : '-'));
   const noH = ['R', 'P', 'TSn', 'TSc'].find(h => +S.s3.levels[h] === 50 && !pmoved[h]), shows = (T, cat) => got && !!s && s.T === T && s.cat === cat;
-  const tb = T => $('temps').querySelector('[data-t="' + T + '"]'), cb = cat => $('cats').children[cat ? 1 : 0], pk = p => document.querySelector('#sheet [data-pk="' + p + '"] button');
+  const tb = T => $('temps').querySelector('[data-t="' + T + '"]'), cb = cat => $('cats').children[cat ? 1 : 0], pk = p => document.querySelector('#sheet [data-pk="' + p + '"]');
   const go = cat => finishing ? null : selT !== v.Tref ? tb(v.Tref) : selCat !== cat ? cb(cat) : $('rend');
   const free = () => { if (finishing) return null; if (selT && !has(selT, selCat)) return $('rend'); const T = M.TEMPS.find(t => !has(t, selCat)); return T ? tb(T) : cb(!selCat); };
   const noA = A.find(a => !drawnA(a)), noV = A.find(a => drawnA(a) && !filled(AR[a].value));
   const pj = !pend && pjust, t3 = pend ? AN[pend.a] + ' 화살표의 ' + (pend.from ? '끝점' : '시작점') + ' 동그라미를 누르시오.' : pj ? '방금 그린 ' + AN[pj] + ' 화살표의 값을 쓰시오.' : noH ? HN[noH] + ' 동그라미를 끌어 높이를 정하시오.' : noA ? 'Ea나 ΔH 단추를 누르고 시작점, 끝점 동그라미를 누르시오.' : '화살표 값 칸에 값을 쓰시오.';
-  const tg = v.target.toFixed(2);
+  const tg = v.target.toFixed(2), ae = document.activeElement, ap = ae && $('sheet').contains(ae) ? ae.dataset.f || ae.dataset.sel || (ae.closest('[data-pk]') || ae).dataset.pk : '', nf = !!ap && ae !== pfe; if (nf) pfe = ae;
   const s5f = cat => {
     const sd = cat ? 'cat' : 'no', sT = got && s && s.cat === cat ? String(s.T) : '', w5 = t => G2.num(S.s5[sd][t]);
-    const ti = T5.findIndex(t => { const x = w5(t); return x !== null && x >= v.target - 1e-9; }), ok5 = ti === 0 || (ti > 0 && w5(T5[ti - 1]) !== null), mc = s5nd()[2].find(p => p.startsWith('s5.' + sd + '.'));
-    return mc && mc !== 's5.' + sd + '.' + sT ? ['「지금까지 한 실험」⁠의 생성물 비율을 [5] 표 ' + mc.split('.')[2] + ' K 칸에 쓰시오.', () => F(mc)] : selCat !== cat ? ['②에서 「촉매 ' + (cat ? '있음' : '없음') + '」⁠을 고르시오.', () => finishing ? null : cb(cat)] : sT && !filled(S.s5[sd][sT]) ? ['④ 결과의 생성물 비율을 [5] 표 ' + sT + ' K 칸에 쓰시오.', () => F('s5.' + sd + '.' + sT)]
+    const ti = T5.findIndex(t => { const x = w5(t); return x !== null && x >= v.target - 1e-9; }), ok5 = ti === 0 || (ti > 0 && w5(T5[ti - 1]) !== null), m5l = s5nd()[2].filter(p => p.startsWith('s5.' + sd + '.')), mc = m5l.find(p => pfe && p === pfe.dataset.f) || m5l[0];
+    return mc && mc !== 's5.' + sd + '.' + sT ? ['「지금까지 한 실험」⁠의 ' + mc.split('.')[2] + ' K, 촉매 ' + (cat ? '있음' : '없음') + ' 줄의 생성물 비율을 쓰시오.', () => F(mc)] : selCat !== cat ? ['②에서 「촉매 ' + (cat ? '있음' : '없음') + '」⁠을 고르시오.', () => finishing ? null : cb(cat)] : sT && !filled(S.s5[sd][sT]) ? ['④ 결과의 생성물 비율을 [5] 표 ' + sT + ' K 칸에 쓰시오.', () => F('s5.' + sd + '.' + sT)]
       : ok5 ? ['표에서 비율이 ' + tg + ' 이상인 가장 낮은 온도를 최저 온도 칸에 쓰시오.', () => F(cat ? 's5.tminC' : 's5.tminN')] : ti > 0 ? ['더 낮은 온도에서 「실험하기」⁠를 누르시오.', () => $('temps')]
       : M.TEMPS.every(t => has(t, cat)) ? ['표의 비율을 「지금까지 한 실험」⁠과 다시 비교하시오.', () => $('logwrap')] : ['온도를 바꾸어 실험하며 비율이 ' + tg + ' 이상인 가장 낮은 온도를 찾으시오.', () => $('temps')];
   }, n5 = s5f(false), c5 = s5f(true), m5 = sd => s5nd()[2].find(p => p.startsWith('s5.' + sd + '.') || p === (sd === 'no' ? 's5.tminN' : 's5.tminC'));
   const st = [
-    [1, log.size >= 2 || P1.some(p => filled(getP(p))), log.size ? '온도나 촉매를 바꾸어 「실험하기」⁠를 한 번 더 누르시오.' : '온도와 촉매를 바꾸어 「실험하기」⁠를 두 번 눌러 보시오.', free],
-    [1, !emp(P1), '① 반응 정보의 값을 [1]⁠의 여섯 칸에 쓰시오.', () => F(emp(P1))],
+    [1, log.size >= 1 || P1.some(p => filled(getP(p))), '온도와 촉매를 고르고 「실험하기」⁠를 눌러 보시오.', free],
+    [1, !emp(P1), '① 반응 정보의 값을 [1]⁠의 여섯 칸에 쓰시오.', () => F(emp(P1)), P1],
     [2, shows(v.Tref, false) || !emp(P2('no')), '온도는 ' + v.Tref + ' K, 촉매는 「촉매 없음」⁠을 고르고 「실험하기」⁠를 누르시오.', () => go(false)],
-    [2, !emp(P2('no')), '④ 결과의 값을 [2] 「촉매 없음」 줄의 해당 칸에 쓰시오.', () => F(emp(P2('no')))],
+    [2, !emp(P2('no')), '④ 결과의 값을 [2] 「촉매 없음」 줄의 해당 칸에 쓰시오.', () => F(emp(P2('no'))), P2('no')],
     [2, shows(v.Tref, true) || !emp(P2('cat')), '온도는 ' + v.Tref + ' K, 촉매는 「촉매 있음」⁠을 고르고 「실험하기」⁠를 누르시오.', () => go(true)],
-    [2, !emp(P2('cat')), '④ 결과의 값을 [2] 「촉매 있음」 줄의 해당 칸에 쓰시오.', () => F(emp(P2('cat')))],
+    [2, !emp(P2('cat')), '④ 결과의 값을 [2] 「촉매 있음」 줄의 해당 칸에 쓰시오.', () => F(emp(P2('cat'))), P2('cat')],
     [3, !noH && !noA && !noV, t3, () => pend ? $('g3') : pj ? F('s3.arrows.' + pj + '.value') : noH ? G.h[noH].g : noA ? document.querySelector('.abtn[data-a="' + noA + '"]') : F('s3.arrows.' + noV + '.value')],
-    [4, filled(S.s4.fsel) && !emp(P4), '식을 고르고 「계산기」⁠로 계산하여 대입과 답을 쓰시오.', () => filled(S.s4.fsel) ? F(emp(P4)) : $('f-fsel')],
-    [5, !m5('no'), n5[0], n5[1]],
-    [5, !m5('cat'), c5[0], c5[1]],
-    [6, filled(S.s6.ga), '[2]⁠에 적은 전체 충돌과 유효 충돌을 근거로 (가)⁠를 쓰시오.', () => F('s6.ga')],
-    [6, filled(S.s6.na), '기체 분자 수 변화를 근거로 (나)⁠를 쓰시오.', () => F('s6.na')],
-    [7, filled(S.s7.fsel) && !emp(P7), '(가) 식을 고르고 대입과 답(정수 K)⁠을 쓰시오.', () => filled(S.s7.fsel) ? F(emp(P7)) : $('f-7fsel')],
-    [7, filled(S.s7.dir) && filled(S.s7.dwhy), '(나) 온도 범위를 고르고 까닭을 쓰시오.', () => filled(S.s7.dir) ? F('s7.dwhy') : pk('s7.dir')],
-    [7, filled(S.s7.cat) && filled(S.s7.lo) && filled(S.s7.hi), '(다) 촉매와 온도 범위를 고르시오.', () => !filled(S.s7.cat) ? pk('s7.cat') : !filled(S.s7.lo) ? $('f-7lo') : $('f-7hi')]];
-  const n = st.filter(x => x[1]).length + 1, max = st.length + 1, i = st.findIndex(x => x[0] === sec && !x[1]);
-  if (i >= 0) return { n, max, text: st[i][2], el: st[i][3]() };
+    [4, filled(S.s4.fsel) && !emp(P4), '식을 고르고 「계산기」⁠로 계산하여 대입과 답을 쓰시오.', () => filled(S.s4.fsel) ? F(emp(P4)) : $('f-fsel'), ['s4.fsel', ...P4]],
+    [5, !m5('no'), n5[0], n5[1], T5.map(x => 's5.no.' + x).concat('s5.tminN')],
+    [5, !m5('cat'), c5[0], c5[1], T5.map(x => 's5.cat.' + x).concat('s5.tminC')],
+    [6, filled(S.s6.ga), '[2]⁠에 적은 전체 충돌과 유효 충돌을 근거로 (가)⁠를 쓰시오.', () => F('s6.ga'), ['s6.ga']],
+    [6, filled(S.s6.na), '기체 분자 수 변화를 근거로 (나)⁠를 쓰시오.', () => F('s6.na'), ['s6.na']],
+    [7, filled(S.s7.fsel) && !emp(P7), '(가) 식을 고르고 대입과 답(정수 K)⁠을 쓰시오.', () => filled(S.s7.fsel) ? F(emp(P7)) : $('f-7fsel'), ['s7.fsel', ...P7]],
+    [7, filled(S.s7.dir) && filled(S.s7.dwhy), '(나) 온도 범위를 고르고 까닭을 쓰시오.', () => filled(S.s7.dir) ? F('s7.dwhy') : pk('s7.dir'), ['s7.dir', 's7.dwhy']],
+    [7, filled(S.s7.cat) && filled(S.s7.lo) && filled(S.s7.hi), '(다) 촉매와 온도 범위를 고르시오.', () => !filled(S.s7.cat) ? pk('s7.cat') : !filled(S.s7.lo) ? $('f-7lo') : $('f-7hi'), ['s7.cat', 's7.lo', 's7.hi']]];
+  if (nf) { const j = st.findIndex(x => x[0] === sec && x[4] && x[4].includes(ap)); pfj = j >= 0 && !st[j][1] ? j : -1; } else if (!ap && pfj >= 0 && st[pfj][1]) pfj = -1;
+  const n = st.filter(x => x[1]).length + 1, max = st.length + 1, i = pfj >= 0 && st[pfj][0] === sec ? pfj : st.findIndex(x => x[0] === sec && !x[1]);
+  if (i >= 0) return { n, max, text: st[i][2], el: st[i][3]() || (i === pfj ? ae : null) };
   if (n === max) return { n, max, text: sec === 7 ? '모두 썼다. 「제출」⁠을 누르시오.' : '모두 썼다. [7]⁠에서 「제출」⁠을 누르시오.', el: $(sec === 7 ? 'sub' : 'next') };
   if (sec < 7 && st.some(x => x[0] === sec + 1 && !x[1])) return { n, max, text: '이 문항을 다 썼다. 「다음 ▶」⁠을 누르시오.', el: $('next') };
   const k = st.find(x => !x[1])[0];
@@ -1974,6 +1981,8 @@ function ptodo() {
   let el = t && t.el, where = '', tx = t && t.text;
   if (el && $('sbody').contains(el)) { const q = el.getBoundingClientRect(), B = $('sbody').getBoundingClientRect(), c = (q.top + q.bottom) / 2; where = c > B.bottom ? ' (아래)' : c < B.top ? ' (위)' : ''; }
   if (ptEl && ptEl !== el) ptEl.classList.remove('todo', 'tjust');
+  const m5 = el && el.dataset.f && /^s5\.(no|cat)\.(\d+)$/.exec(el.dataset.f), r5 = m5 && [...$('logb').rows].find(r => r.cells.length > 1 && r.cells[0].textContent === m5[2] + ' K' && r.cells[1].textContent === (m5[1] === 'cat' ? '있음' : '없음'));
+  for (const r of $('logb').querySelectorAll('tr.todo')) if (r !== r5) r.classList.remove('todo'); if (r5 && !r5.classList.contains('todo')) { r5.classList.add('todo'); const w = $('logwrap'), q = r5.getBoundingClientRect(), W = w.getBoundingClientRect(), th = W.top + w.querySelector('thead').offsetHeight; w.scrollTop += q.top < th ? q.top - th - 6 : q.bottom > W.bottom - 6 ? q.bottom - W.bottom + 12 : 0; }
   ptEl = el || null; if (el) { el.classList.add('todo'); el.classList.toggle('tjust', !!pjust && !pend && el === pel('s3.arrows.' + pjust)); }
   $('todo').hidden = !t; document.querySelector('header h1').hidden = !!t;
   if (t) { $('todok').textContent = '지금 할 일' + (t.n ? ' ' + Math.min(pnum(t.n), t.n === t.max ? t.max : t.max - 1) + '/' + t.max : ''); $('todot').textContent = tx + where; }
@@ -1984,7 +1993,7 @@ function pnum(n) {
   return ptop.n;
 }
 const ptLater = () => { cancelAnimationFrame(ptRaf); ptRaf = requestAnimationFrame(ptodo); };
-$('sbody').addEventListener('scroll', ptLater, { passive: true }); window.addEventListener('resize', ptLater);
+$('sbody').addEventListener('scroll', ptLater, { passive: true }); window.addEventListener('resize', ptLater); $('sbody').addEventListener('focusin', ptLater); $('sbody').addEventListener('focusout', ptLater);
 function pbad4(j) { return j.rd && j.rd.op !== '나눗셈' ? '나눗셈으로' : j.memo.includes('나누는 순서 반대') ? '나누는 순서 반대' : ''; }
 const PSAY = { '답 칸에 계산 과정': ['계산 과정은 식 칸과 대입 칸에 쓰시오.', '답 칸에는 수만 쓰시오.'], '답 칸 수를 못 읽음': ['답 칸에는 수만 쓰시오.'],
   '식 칸 수를 대입으로 못 봄': ['대입 칸에는 「수 ÷ 수」 꼴로 쓰시오.'], '식 칸의 대입 수로 봄': [], '대입 수가 [2] · 화면 값과 다름': ['대입하는 두 수는 [2]⁠에 쓴 값으로 쓰시오.'],
