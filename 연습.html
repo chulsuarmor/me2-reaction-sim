@@ -269,6 +269,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #done dt { color: var(--sub); }
 #done dd { margin: 0; font-weight: 700; }
 #done .hand { font-size: 1.3em; font-weight: 700; margin: 0; color: var(--pri2); }
+.cfn button[data-p="da"] { grid-column: span 2; }
 
 #p1 p { margin: 0 0 12px; }
 #p1 button { width: 100%; min-height: 64px; font-size: 1.3em; }
@@ -388,7 +389,8 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #s1 .note { margin: 14px 0 0; }
 @media (max-height: 620px) { #histwrap { min-height: 3.4em; } }
 #figs.nohist > :is(#histh, #histwrap) { display: none; }
-@media (max-height: 620px) { .sec[data-s="3"] { gap: 2px; } .sec[data-s="3"] .note { margin: 0; } #g3 { min-height: 0; height: 16em; align-self: flex-start; } }
+@media (max-height: 620px) { .sec[data-s="3"] { gap: 2px; } .sec[data-s="3"] .note { margin: 0; } #g3 { min-height: 0; height: 16em; align-self: flex-end; } #sbody.ov:has(.sec[data-s="3"]:not([hidden])) { padding-bottom: 6px; } #g3 { position: sticky; bottom: 0; } } #sbody.ov:has(.sec[data-s="7"]:not([hidden])) { padding-bottom: 6px; }
+@media (max-height: 539px) { #g3 { height: 15.5em; } }
 #prob .nw { white-space: nowrap; }
 @media (max-height: 620px) { #lab.s45 #ckeys { grid-template-columns: repeat(5, 1fr); } #lab.s45 #ckeys [data-k="("] { grid-area: 1 / 5; } #lab.s45 #ckeys [data-k=")"] { grid-area: 2 / 5; } #lab.s45 #ckeys [data-k="⌫"] { grid-area: 3 / 5; } #lab.s45 #ckeys [data-k="C"] { grid-area: 4 / 5; } }
 </style>
@@ -412,7 +414,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   </div>
   <div id="p1">
     <h2>연습</h2>
-    <p>연습에서는 학번을 입력하지 않는다. 연습할 때마다 반응 정보의 값이 바뀌고, 본평가에서는 학번마다 다른 값이 나온다. 제출하면 칸마다 맞았는지 틀렸는지가 나온다.</p>
+    <p>연습에서는 학번을 입력하지 않는다. 연습할 때마다 반응 정보의 값이 바뀌고, 본평가에서는 학번마다 다른 값이 나온다. 제출하면 [5] 표의 생성물 비율을 제외한 값과 고른 답이 맞았는지 틀렸는지가 나온다. [6]⁠과 [7](나)⁠에 쓴 까닭은 연습 학습지의 「스스로 점검」⁠으로 확인하시오.</p>
     <button id="pgo" type="button" class="go">연습 시작</button>
   </div>
 </section>
@@ -589,7 +591,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 <div id="cf" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="cfh">
   <h2 id="cfh">제출 확인</h2>
   <div class="cfn" id="cfn"></div>
-  <p class="warn">빈 칸이 있어도 제출된다. 연습에서는 결과를 본 뒤 틀린 칸을 고쳐 다시 제출할 수 있지만, 본평가에서는 제출하면 고칠 수 없다.<br>빈 칸이 있는 문항을 누르면 그 칸으로 간다.</p>
+  <p class="warn" id="cfw">빈 칸이 있어도 제출된다. 연습에서는 결과를 본 뒤 틀린 칸을 고쳐 다시 제출할 수 있지만, 본평가에서는 제출하면 고칠 수 없다.<br>빈 칸이 있는 문항을 누르면 그 칸으로 간다.</p>
   <div class="row"><button type="button" id="cfback">돌아가서 더 쓰기</button><button type="button" id="cfgo" class="go">제출하기</button></div>
 </div></div>
 <div id="prob" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="probh">
@@ -627,7 +629,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 </div></div>
 <section id="res" hidden>
   <p class="rtop"><span id="rtx"></span><span id="rcmp"></span></p>
-  <div class="rhead"><h2>연습 결과</h2><span>본평가에서는 결과가 나오지 않는다.</span><span class="sp"></span><button type="button" id="pfix" class="go">틀린 칸 고쳐 다시 제출</button><button type="button" id="pnew">새 조건으로 한 번 더</button><button type="button" id="pnext">연습 마치기</button></div>
+  <div class="rhead"><h2>연습 결과</h2><span>본평가에서는 결과가 나오지 않는다.</span><span class="sp"></span><button type="button" id="pfix" class="go">틀린 칸 고쳐 다시 제출</button><button type="button" id="pnew">새 조건으로 한 번 더</button><button type="button" id="pnext">연습 마치기</button></div>
   <div class="rgrid"><div class="rcol" id="rc1"></div><div class="rcol" id="rc2"></div><div class="rcol" id="rc3"></div></div>
 </section>
 <div id="nx" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="nxh">
@@ -636,7 +638,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   <div class="row"><button type="button" id="nxback">그대로 두기</button><button type="button" id="nxgo" class="go">모두 지우고 마치기</button></div>
 </div></div>
 <div id="nw" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="nwh">
-  <h2 id="nwh">새 조건으로 한 번 더</h2>
+  <h2 id="nwh">새 조건으로 한 번 더</h2>
   <p class="warn">쓴 칸과 실험 목록, 결과를 지우고 새 조건으로 다시 연습한다.</p>
   <div class="row"><button type="button" id="nwback">그대로 두기</button><button type="button" id="nwgo" class="go">새 조건으로 시작</button></div>
 </div></div>
@@ -1443,8 +1445,8 @@ function render() {
   $('undo').disabled = hi <= 0; $('again').disabled = hi >= hs.length - 1;
   hint(); drawGraph(); grow6(); g5cols(); more(); ptodo();
 }
-function more() { const sb = $('sbody'), m = $('more'), full = sb.clientHeight + (m.hidden ? 0 : m.offsetHeight + 6); sb.classList.toggle('ov', sb.scrollHeight - (sb.classList.contains('ov') ? 48 : 0) > full + 2); m.hidden = !sb.clientHeight || sb.scrollHeight - (sb.classList.contains('ov') ? 48 : 0) - sb.clientHeight - sb.scrollTop <= 2 + (m.hidden ? 0 : m.offsetHeight + 6); }
-$('more').onclick = () => { const sb = $('sbody'), sec = document.querySelector('.sec:not([hidden])'), k = sec && sec.querySelector('.stk'), kh = k ? k.offsetHeight + 12 : 8, B = sb.getBoundingClientRect(), q = sec && [...sec.querySelectorAll(':scope > :not(.g4, .stk), .g4 > *')].find(e => e.getBoundingClientRect().bottom > B.bottom + 1), d = q ? Math.min(...[q, qhead(q), q.matches('.g4 > label') && q.nextElementSibling].filter(Boolean).map(e => e.getBoundingClientRect().top)) - B.top - kh : 0; sb.scrollTop += d >= 44 ? Math.min(d, sb.clientHeight) : Math.max(44, sb.clientHeight - kh - 4); more(); };
+function more() { const sb = $('sbody'), m = $('more'), full = sb.clientHeight + (m.hidden ? 0 : m.offsetHeight + 6), ex = () => parseFloat(getComputedStyle(sb).paddingBottom) - 6; sb.classList.toggle('ov', sb.scrollHeight - ex() > full + 2); m.hidden = !sb.clientHeight || sb.scrollHeight - ex() - sb.clientHeight - sb.scrollTop <= 2 + (m.hidden ? 0 : m.offsetHeight + 6); }
+$('more').onclick = () => { const sb = $('sbody'), sec = document.querySelector('.sec:not([hidden])'), k = sec && sec.querySelector('.stk'), kh = k ? k.offsetHeight + 12 : 8, B = sb.getBoundingClientRect(), q = sec && [...sec.querySelectorAll(':scope > :not(.g4, .stk), .g4 > *')].find(e => e.getBoundingClientRect().bottom > B.bottom + 1), d = q ? Math.min(...[q, qhead(q), q.matches('.g4 > label') && q.nextElementSibling].filter(Boolean).map(e => e.getBoundingClientRect().top)) - B.top - kh : 0; sb.scrollTop += d >= 44 ? Math.min(d, sb.clientHeight) : q && q.id === 'tail' ? Math.max(44, q.getBoundingClientRect().bottom + 4 - B.bottom) : Math.max(44, sb.clientHeight - kh - 4); more(); };
 function qhead(e) { let a = e; while (!a.matches('p.ask, label') && a.previousElementSibling && !a.previousElementSibling.matches('h2, .stk, .s3h')) a = a.previousElementSibling; return a.matches('p.ask, label') ? a : e; }
 function qshow(el) { const sb = $('sbody'), sec = el.closest('.sec'), c = sec && [...sec.querySelectorAll(':scope > :not(.g4, .stk), .g4 > *')].find(e => e.contains(el)); if (!c) return; const B = sb.getBoundingClientRect(), k = stk(el), up = Math.min(qhead(c).getBoundingClientRect().top, el.getBoundingClientRect().top) - Math.max(B.top, k ? k.bottom : 0) - 6, down = el.getBoundingClientRect().bottom + 4 - B.bottom; sb.scrollTop += down > 0 ? down : up < 0 ? Math.max(up, down) : 0; more(); const d = el.getBoundingClientRect().bottom + 4 - sb.getBoundingClientRect().bottom; if (d > 0) { sb.scrollTop += d; more(); } }
 function g5cols() {
@@ -1493,7 +1495,7 @@ for (let i = 1; i <= 7; i++) { const b = document.createElement('button'); b.typ
   T5.forEach(t => cell('span', 'lab', t, { t, row: 1 }));
   for (const [k, r, nm] of [['no', 2, '없음'], ['cat', 3, '있음']]) T5.forEach(t => {
     const el = cell('input', '', '', { f: 's5.' + k + '.' + t, row: r }); el.setAttribute('aria-label', '촉매 ' + nm + ' ' + t + ' K 생성물 비율');
-    cell('span', 'ph', '실험<br>전', { p: 's5.' + k + '.' + t, row: r });
+    cell('span', 'ph', '실험 전', { p: 's5.' + k + '.' + t, row: r });
   });
 })();
 for (const t of T5) for (const q of ['f-7lo', 'f-7hi']) $(q).add(new Option(t, t));
@@ -1519,9 +1521,10 @@ sh.addEventListener('input', e => {
 sh.addEventListener('focusin', e => {
   if (!typing(e.target)) return;
   lastField = e.target; const el = e.target;
-  requestAnimationFrame(() => keep(el));
+  requestAnimationFrame(() => { keep(el); const a = el.closest('.ap') && el.previousElementSibling, sb = $('sbody'); if (a && a.matches('.abtn')) { const B = sb.getBoundingClientRect(), r = a.getBoundingClientRect(), g = $('g3').getBoundingClientRect(); sb.scrollTop += r.top < B.top + 2 ? r.top - B.top - 2 : Math.max(0, Math.min(g.bottom + 4 - B.bottom, r.top - B.top - 2, g.top - B.top - 6)); } });
 });
-new ResizeObserver(() => { grow6(); g5cols(); requestAnimationFrame(more); }).observe($('sbody'));
+function pin4() { const k = document.querySelector('.sec[data-s="4"] .stk'), t = $('tail'), on = innerHeight >= 640; if (on !== (t.parentNode === k)) on ? k.prepend(t) : k.before(t); }
+new ResizeObserver(() => { grow6(); g5cols(); pin4(); requestAnimationFrame(more); }).observe($('sbody'));
 $('sbody').addEventListener('scroll', more, { passive: true });
 sh.addEventListener('focusout', () => { lastKey = null; });
 sh.addEventListener('beforeinput', e => { if (/^insertFrom/.test(e.inputType)) { e.preventDefault(); note('붙여넣기는 할 수 없다. 직접 입력하시오.'); } });
@@ -1573,8 +1576,8 @@ function askSubmit() {
   calcOpen(false); pend = null; render();
   const da = ['cat', 'lo', 'hi'].filter(k => !filled(sheet.s7[k])).length;
   $('cfn').innerHTML = empties().map((n, i) => '<button type="button" data-s="' + (i + 1) + '"' + (n ? ' class="e"' : '') + '><span' + (n ? ' class="e"' : '') + '>[' + (i + 1) + '] 빈 칸 ' + n + '개' + (n ? ' →' : '') + '</span></button>').join('')
-    + (da ? '<button type="button" data-s="7" data-p="da" class="e"><span class="e">[7](다) 빈 칸 ' + da + '개 →</span></button>' : '');
-  ovl('cf', true); $('cfback').focus();
+    + (da ? '<button type="button" data-s="7" data-p="da" class="e"><span class="e">[7] 빈 칸 가운데 (다) ' + da + '개 →</span></button>' : '');
+  const none = empties().every(n => !n), w = $('cfw'); w.dataset.t = w.dataset.t || w.innerHTML; w.innerHTML = none ? w.dataset.t.replace('빈 칸이 있어도 제출된다.', '빈 칸이 없다.').replace(/<br>.*$/s, '') : w.dataset.t; w.classList.toggle('warn', !none); ovl('cf', true); $('cfback').focus();
 }
 function payload() {
   return { format: 'ME2-submit-1', mode: PRACTICE ? 'practice' : 'eval', id: curId, code: window.ME2_EVAL_CODE, pc: pcid(), started, submitted: new Date().toISOString(),
@@ -1680,6 +1683,7 @@ $('cfn').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   const i = +b.dataset.s; ovl('cf', false); showSec(i);
   const el = firstEmpty(i, b.dataset.p ? '[data-pk="s7.cat"], [data-sel="s7.lo"], [data-sel="s7.hi"]' : ''); if (el) { el.focus(); el.scrollIntoView({ block: 'nearest' }); qshow(el); }
+  if (b.dataset.p) requestAnimationFrame(() => { const sb = $('sbody'); sb.scrollTop = sb.scrollHeight; more(); const a = document.querySelector('.sec[data-s="7"] > p.ask:nth-of-type(3)').getBoundingClientRect().top - sb.getBoundingClientRect().top - 2; if (a < 0) { sb.scrollTop += a; more(); } });
 };
 $('sfre').onclick = send; $('sfsave').onclick = saveFile; $('sfback').onclick = () => ovl('sf', false);
 
@@ -2072,8 +2076,8 @@ function showResult(body, k, rc, again) {
   const PG3 = { '시작 · 끝': '화살표의 시작점이나 끝점이 다름', '촉매 있음 활성화 상태가 더 낮지 않음': '촉매가 있을 때의 활성화 상태가 더 낮지 않음', '아래 방향 아님': '화살표가 아래 방향이 아님', '값 빈 칸': '값이 빈 칸', '부호': '부호가 틀림', '값': '값이 틀림' };
   const pg3 = m => { let r = m.replace(/^틀림\((.*)\)$/, '$1').split(' · '); if (r[0] === '시작') r = ['시작 · 끝'].concat(r.slice(2)); r = r.map(x => PG3[x] || x); return r.length === 1 ? r[0] : '틀림: ' + r.join(', '); };
   const gm = Object.entries(j.marks).map(([nm, m]) => tr(nw(escH(nm)), m === '바름' ? yes('바름') : no(m === '빠짐' ? '화살표 없음' : pg3(m)) + '(바른 값 ' + shown(nm === 'ΔH' ? on.dH : nm.includes('없음') ? on.EaN : on.EaC) + ')')).join('')
-    + tr('높낮이', j.reversed ? no('반대(생성물이 반응물보다 위)') : yes('바름'));
-  const e1t = String(j.e1).replace(/^(상|중|하) (\d+)(?: \((.*)\))?$/, (x, g, p, why) => g + '(' + p + '점)' + (why ? ', ' + why.replace('E 3 이상', '틀린 칸 3개 이상').replace('요소 1 통째 빈', '요소 1이 모두 빈 칸') : ''));
+    + tr('높낮이', j.reversed ? no('반대(생성물이 반응물보다 위)') : +sh.s3.levels.P < +sh.s3.levels.R ? yes('바름') : '반응물과 생성물의 높이가 같다. ① 반응 정보의 ΔH에 맞게 높이를 다시 정하시오.');
+  const e1t = String(j.e1).replace(/^(상|중|하) (\d+)(?: \((.*)\))?$/, (x, g, p, why) => g + '(' + p + '점)' + (why ? ', ' + why.replace('E 3 이상', '틀린 칸 3개 이상').replace('요소 1 통째 빈', '요소 1이 모두 빈 칸') : ''));
   const s2 = G2.SIDES.map(([side, sn, cat]) => '<tr class="sub"><td colspan="3">' + sn + '</td></tr>' + G2.S2.map(([f, cn]) => {
     const r = row(cat), x = f === 'ratio' ? r.ratio : fmt(r[f]);
     return tr(cn, my(sh.s2[side][f]), mark('[2] ' + sn + ' · ' + cn, x));
@@ -2095,7 +2099,7 @@ function showResult(body, k, rc, again) {
     + '</table>');
   $('rc1').innerHTML = box('요소 1([1]~[3]) 틀린 칸 ' + j.E + '개', '<div class="big1">판정: ' + escH(e1t) + '</div>') + box('[1] 반응 조건', '<table class="rt">' + s1 + '</table>') + box('[3] 그래프의 화살표 세 개와 높낮이', '<table class="rt">' + gm + '</table>');
   $('rc2').innerHTML = box('[2] ' + T + ' K 측정값', '<table class="rt">' + s2 + '</table>')
-    + '<p>[6]⁠과 [7]⁠에 쓴 답은 연습 학습지의 ' + nw('「스스로 점검」⁠으로') + ' 확인하시오.</p>'
+    + '<p>[6]⁠과 [7](나)⁠에 쓴 까닭은 연습 학습지의 ' + nw('「스스로 점검」⁠으로') + ' 확인하시오.</p>'
     + (rc === null ? '' : '<p>' + (rc ? '접수 번호는 ' + escH(rc) + '이다.' : '제출이 접수되지 않았다.') + '</p>');
   $('rc3').innerHTML = box('요소 2([4] 반응 속도 증가 비율, [5] 최저 온도)', '<table class="rt">' + e2 + '</table>') + e7;
   ovl('sf', false); for (const b of ['calcbtn', 'home']) $(b).hidden = true; $('clock').textContent = '';
@@ -2103,7 +2107,7 @@ function showResult(body, k, rc, again) {
   let rec = pfget(body.id);
   if (!again || !rec) { rec = { id: body.id, n: (rec ? rec.n : 0) + 1, prevE: rec ? rec.E : null, E: nx, key: k, marks: null }; pfput(rec); }
   $('pfix').hidden = !nx; $('pnew').classList.toggle('go', !nx);
-  $('rtx').textContent = nx ? '' : '틀린 칸이 없다.';
+  $('rtx').textContent = nx ? '' : '결과에 나온 답은 모두 맞았다. [5] 표에 쓴 생성물 비율은 결과에 나오지 않는다.';
   $('rcmp').textContent = rec.n > 1 ? (nx ? '' : ' ') + rec.n + '번째 제출이다. 틀린 칸은 지난번 ' + rec.prevE + '개, 이번 ' + rec.E + '개이다.' : '';
   $('res').querySelector('.rtop').hidden = !$('rtx').textContent && !$('rcmp').textContent;
   $('lab').hidden = true; $('start').hidden = true; $('res').hidden = false; $(nx ? 'pfix' : 'pnew').focus(); ptodo();

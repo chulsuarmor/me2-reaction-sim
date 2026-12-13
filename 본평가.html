@@ -277,6 +277,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 .tk .ck { font-size: 1.5em; line-height: 1.1; letter-spacing: 0.3em; color: var(--pri2); }
 #nk { min-height: 56px; margin-top: 12px; padding: 4px 22px; font-size: 1.15em; }
 #nk2 { display: block; min-height: 48px; margin: 8px auto 0; padding: 4px 22px; }
+.cfn button[data-p="da"] { grid-column: span 2; }
 
 @media (prefers-reduced-motion: reduce) { button, input, textarea { transition: none; } button:not(:disabled):active { transform: none; } }
 @media (max-height: 740px) {
@@ -358,7 +359,8 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #s1 .note { margin: 14px 0 0; }
 @media (max-height: 620px) { #histwrap { min-height: 3.4em; } }
 #figs.nohist > :is(#histh, #histwrap) { display: none; }
-@media (max-height: 620px) { .sec[data-s="3"] { gap: 2px; } .sec[data-s="3"] .note { margin: 0; } #g3 { min-height: 0; height: 16em; align-self: flex-start; } }
+@media (max-height: 620px) { .sec[data-s="3"] { gap: 2px; } .sec[data-s="3"] .note { margin: 0; } #g3 { min-height: 0; height: 16em; align-self: flex-end; } #sbody.ov:has(.sec[data-s="3"]:not([hidden])) { padding-bottom: 6px; } #g3 { position: sticky; bottom: 0; } } #sbody.ov:has(.sec[data-s="7"]:not([hidden])) { padding-bottom: 6px; }
+@media (max-height: 539px) { #g3 { height: 15.5em; } }
 #prob .nw { white-space: nowrap; }
 @media (max-height: 620px) { #lab.s45 #ckeys { grid-template-columns: repeat(5, 1fr); } #lab.s45 #ckeys [data-k="("] { grid-area: 1 / 5; } #lab.s45 #ckeys [data-k=")"] { grid-area: 2 / 5; } #lab.s45 #ckeys [data-k="⌫"] { grid-area: 3 / 5; } #lab.s45 #ckeys [data-k="C"] { grid-area: 4 / 5; } }
 </style>
@@ -556,7 +558,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 <div id="cf" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="cfh">
   <h2 id="cfh">제출 확인</h2>
   <div class="cfn" id="cfn"></div>
-  <p class="warn">빈 칸이 있어도 제출된다. 제출하면 답을 고칠 수 없다.<br>빈 칸이 있는 문항을 누르면 그 칸으로 간다.</p>
+  <p class="warn" id="cfw">빈 칸이 있어도 제출된다. 제출하면 답을 고칠 수 없다.<br>빈 칸이 있는 문항을 누르면 그 칸으로 간다.</p>
   <div class="row"><button type="button" id="cfback">돌아가서 더 쓰기</button><button type="button" id="cfgo" class="go">제출하기</button></div>
 </div></div>
 <div id="prob" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="probh">
@@ -1223,8 +1225,8 @@ function render() {
   $('undo').disabled = hi <= 0; $('again').disabled = hi >= hs.length - 1;
   hint(); drawGraph(); grow6(); g5cols(); more();
 }
-function more() { const sb = $('sbody'), m = $('more'), full = sb.clientHeight + (m.hidden ? 0 : m.offsetHeight + 6); sb.classList.toggle('ov', sb.scrollHeight - (sb.classList.contains('ov') ? 48 : 0) > full + 2); m.hidden = !sb.clientHeight || sb.scrollHeight - (sb.classList.contains('ov') ? 48 : 0) - sb.clientHeight - sb.scrollTop <= 2 + (m.hidden ? 0 : m.offsetHeight + 6); }
-$('more').onclick = () => { const sb = $('sbody'), sec = document.querySelector('.sec:not([hidden])'), k = sec && sec.querySelector('.stk'), kh = k ? k.offsetHeight + 12 : 8, B = sb.getBoundingClientRect(), q = sec && [...sec.querySelectorAll(':scope > :not(.g4, .stk), .g4 > *')].find(e => e.getBoundingClientRect().bottom > B.bottom + 1), d = q ? Math.min(...[q, qhead(q), q.matches('.g4 > label') && q.nextElementSibling].filter(Boolean).map(e => e.getBoundingClientRect().top)) - B.top - kh : 0; sb.scrollTop += d >= 44 ? Math.min(d, sb.clientHeight) : Math.max(44, sb.clientHeight - kh - 4); more(); };
+function more() { const sb = $('sbody'), m = $('more'), full = sb.clientHeight + (m.hidden ? 0 : m.offsetHeight + 6), ex = () => parseFloat(getComputedStyle(sb).paddingBottom) - 6; sb.classList.toggle('ov', sb.scrollHeight - ex() > full + 2); m.hidden = !sb.clientHeight || sb.scrollHeight - ex() - sb.clientHeight - sb.scrollTop <= 2 + (m.hidden ? 0 : m.offsetHeight + 6); }
+$('more').onclick = () => { const sb = $('sbody'), sec = document.querySelector('.sec:not([hidden])'), k = sec && sec.querySelector('.stk'), kh = k ? k.offsetHeight + 12 : 8, B = sb.getBoundingClientRect(), q = sec && [...sec.querySelectorAll(':scope > :not(.g4, .stk), .g4 > *')].find(e => e.getBoundingClientRect().bottom > B.bottom + 1), d = q ? Math.min(...[q, qhead(q), q.matches('.g4 > label') && q.nextElementSibling].filter(Boolean).map(e => e.getBoundingClientRect().top)) - B.top - kh : 0; sb.scrollTop += d >= 44 ? Math.min(d, sb.clientHeight) : q && q.id === 'tail' ? Math.max(44, q.getBoundingClientRect().bottom + 4 - B.bottom) : Math.max(44, sb.clientHeight - kh - 4); more(); };
 function qhead(e) { let a = e; while (!a.matches('p.ask, label') && a.previousElementSibling && !a.previousElementSibling.matches('h2, .stk, .s3h')) a = a.previousElementSibling; return a.matches('p.ask, label') ? a : e; }
 function qshow(el) { const sb = $('sbody'), sec = el.closest('.sec'), c = sec && [...sec.querySelectorAll(':scope > :not(.g4, .stk), .g4 > *')].find(e => e.contains(el)); if (!c) return; const B = sb.getBoundingClientRect(), k = stk(el), up = Math.min(qhead(c).getBoundingClientRect().top, el.getBoundingClientRect().top) - Math.max(B.top, k ? k.bottom : 0) - 6, down = el.getBoundingClientRect().bottom + 4 - B.bottom; sb.scrollTop += down > 0 ? down : up < 0 ? Math.max(up, down) : 0; more(); const d = el.getBoundingClientRect().bottom + 4 - sb.getBoundingClientRect().bottom; if (d > 0) { sb.scrollTop += d; more(); } }
 function g5cols() {
@@ -1273,7 +1275,7 @@ for (let i = 1; i <= 7; i++) { const b = document.createElement('button'); b.typ
   T5.forEach(t => cell('span', 'lab', t, { t, row: 1 }));
   for (const [k, r, nm] of [['no', 2, '없음'], ['cat', 3, '있음']]) T5.forEach(t => {
     const el = cell('input', '', '', { f: 's5.' + k + '.' + t, row: r }); el.setAttribute('aria-label', '촉매 ' + nm + ' ' + t + ' K 생성물 비율');
-    cell('span', 'ph', '실험<br>전', { p: 's5.' + k + '.' + t, row: r });
+    cell('span', 'ph', '실험 전', { p: 's5.' + k + '.' + t, row: r });
   });
 })();
 for (const t of T5) for (const q of ['f-7lo', 'f-7hi']) $(q).add(new Option(t, t));
@@ -1299,9 +1301,10 @@ sh.addEventListener('input', e => {
 sh.addEventListener('focusin', e => {
   if (!typing(e.target)) return;
   lastField = e.target; const el = e.target;
-  requestAnimationFrame(() => keep(el));
+  requestAnimationFrame(() => { keep(el); const a = el.closest('.ap') && el.previousElementSibling, sb = $('sbody'); if (a && a.matches('.abtn')) { const B = sb.getBoundingClientRect(), r = a.getBoundingClientRect(), g = $('g3').getBoundingClientRect(); sb.scrollTop += r.top < B.top + 2 ? r.top - B.top - 2 : Math.max(0, Math.min(g.bottom + 4 - B.bottom, r.top - B.top - 2, g.top - B.top - 6)); } });
 });
-new ResizeObserver(() => { grow6(); g5cols(); requestAnimationFrame(more); }).observe($('sbody'));
+function pin4() { const k = document.querySelector('.sec[data-s="4"] .stk'), t = $('tail'), on = innerHeight >= 640; if (on !== (t.parentNode === k)) on ? k.prepend(t) : k.before(t); }
+new ResizeObserver(() => { grow6(); g5cols(); pin4(); requestAnimationFrame(more); }).observe($('sbody'));
 $('sbody').addEventListener('scroll', more, { passive: true });
 sh.addEventListener('focusout', () => { lastKey = null; });
 sh.addEventListener('beforeinput', e => { if (/^insertFrom/.test(e.inputType)) { e.preventDefault(); note('붙여넣기는 할 수 없다. 직접 입력하시오.'); } });
@@ -1353,8 +1356,8 @@ function askSubmit() {
   calcOpen(false); pend = null; render();
   const da = ['cat', 'lo', 'hi'].filter(k => !filled(sheet.s7[k])).length;
   $('cfn').innerHTML = empties().map((n, i) => '<button type="button" data-s="' + (i + 1) + '"' + (n ? ' class="e"' : '') + '><span' + (n ? ' class="e"' : '') + '>[' + (i + 1) + '] 빈 칸 ' + n + '개' + (n ? ' →' : '') + '</span></button>').join('')
-    + (da ? '<button type="button" data-s="7" data-p="da" class="e"><span class="e">[7](다) 빈 칸 ' + da + '개 →</span></button>' : '');
-  ovl('cf', true); $('cfback').focus();
+    + (da ? '<button type="button" data-s="7" data-p="da" class="e"><span class="e">[7] 빈 칸 가운데 (다) ' + da + '개 →</span></button>' : '');
+  const none = empties().every(n => !n), w = $('cfw'); w.dataset.t = w.dataset.t || w.innerHTML; w.innerHTML = none ? w.dataset.t.replace('빈 칸이 있어도 제출된다.', '빈 칸이 없다.').replace(/<br>.*$/s, '') : w.dataset.t; w.classList.toggle('warn', !none); ovl('cf', true); $('cfback').focus();
 }
 function payload() {
   return { format: 'ME2-submit-1', mode: PRACTICE ? 'practice' : 'eval', id: curId, code: window.ME2_EVAL_CODE, pc: pcid(), started, submitted: new Date().toISOString(),
@@ -1509,6 +1512,7 @@ $('cfn').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   const i = +b.dataset.s; ovl('cf', false); showSec(i);
   const el = firstEmpty(i, b.dataset.p ? '[data-pk="s7.cat"], [data-sel="s7.lo"], [data-sel="s7.hi"]' : ''); if (el) { el.focus(); el.scrollIntoView({ block: 'nearest' }); qshow(el); }
+  if (b.dataset.p) requestAnimationFrame(() => { const sb = $('sbody'); sb.scrollTop = sb.scrollHeight; more(); const a = document.querySelector('.sec[data-s="7"] > p.ask:nth-of-type(3)').getBoundingClientRect().top - sb.getBoundingClientRect().top - 2; if (a < 0) { sb.scrollTop += a; more(); } });
 };
 $('sfre').onclick = send; $('sfsave').onclick = saveFile; $('sfback').onclick = () => ovl('sf', false);
 
