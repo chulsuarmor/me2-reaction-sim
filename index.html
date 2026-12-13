@@ -23,14 +23,14 @@ h2 { font-size: 1.3em; margin: 0 0 10px; font-weight: 700; }
 </head>
 <body>
 <header><h1>반응 공정 가상 실험</h1></header>
-<section><h2 id="h">연결 중</h2><p id="t">· 잠시 기다림</p></section>
+<section><h2 id="h">연결 중</h2><p id="t">잠시 기다리시오.</p></section>
 <script>
 (function () {
-  const say = (h, t) => { document.getElementById('h').textContent = h; document.getElementById('t').textContent = '· ' + t; };
+  const say = (h, t) => { document.getElementById('h').textContent = h; document.getElementById('t').textContent = t; };
   fetch(window.ME2_API + '?api=config', { credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(r => r.json()).then(c => {
     const to = !c || c.ok !== true ? '' : ('eval' in c ? c.eval === true : c.mode === '본평가') ? '본평가.html' : ('practice' in c ? c.practice === true : c.mode === '연습') ? '연습.html' : '';
-    if (to) location.replace(to); else say('지금은 열려 있지 않음', '선생님께 알림');
-  }).catch(() => say('연결 안 됨', '새로 고침'));
+    if (to) location.replace(to); else say('지금은 이 화면을 쓸 수 없다.', '선생님께 알리시오.');
+  }).catch(() => say('연결되지 않았다.', '화면을 새로 고치시오.'));
 })();
 </script>
 </body>

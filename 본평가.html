@@ -82,6 +82,8 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 .bar { flex: 1; height: 12px; background: #e6eaf2; border-radius: 999px; overflow: hidden; }
 #bar { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--pri), #5c7cfa); border-radius: 999px; }
 #rcond { font-size: 1.1em; margin-left: 0.5em; color: var(--pri2); }
+#c4.say .tiles { display: none; }
+#c4.say #rcond { display: block; margin: 4px 0 0; }
 .note { color: var(--sub); text-wrap: balance; }
 .main { display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 0; }
 #boxwrap { position: relative; width: 100%; aspect-ratio: 1000 / 370; flex: none; }
@@ -96,7 +98,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 .notes { flex: none; }
 #tail { min-height: 1.3em; }
 #tail:empty { display: none; }
-.stk #tail { margin: 0 0 6px; }
+#tail { margin: 0; }
 #logwrap { flex: none; height: 9.6em; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: var(--sh); }
 .main > .lh { margin: 0; }
 #lab.nolog .lh, #lab.nolog #logwrap { display: none; }
@@ -127,6 +129,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 .foot button { flex: none; padding: 4px 8px; white-space: nowrap; }
 #prev { background: var(--tint); border-color: var(--tint2); color: var(--pri2); font-weight: 700; box-shadow: none; }
 #sbody { flex: 1; min-height: 0; overflow-y: auto; border: 1px solid var(--line); border-radius: 14px; padding: 4px 10px 6px; container: sb / inline-size; background: #fff; box-shadow: var(--sh); }
+#sbody.ov { padding-bottom: 54px; }
 .sec { display: flex; flex-direction: column; gap: 6px; }
 .sec .ask { margin: 0; }
 .sec .lab, .sec label { font-weight: 700; }
@@ -151,6 +154,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #g5 .rl { line-height: 1.35; padding-right: 4px; }
 .tline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .tline input { width: 3.6em; }
+@media (max-width: 1200px) { .sec[data-s="5"] .tline { display: grid; grid-template-columns: auto auto auto 1fr; } .sec[data-s="5"] .tline label[for="f-tminC"] { grid-column: 2; } }
 .syms { display: flex; gap: 6px; }
 .syms button { min-width: 44px; padding: 0 8px; background: var(--tint); border-color: var(--tint2); color: var(--pri2); font-weight: 700; box-shadow: none; }
 .stk { position: sticky; top: 0; z-index: 1; background: #fff; padding-bottom: 7px; }
@@ -165,6 +169,12 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 .s6h h2 { margin: 0; }
 .s6h .syms { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; }
 .s6h .syms button { flex: none; padding: 0 2px; }
+.g7 > p.ask:nth-of-type(3), .g7 > p.ask:nth-of-type(3) ~ * { position: relative; z-index: 2; background: #fff; box-shadow: 0 -6px 0 #fff; }
+#prob li, .ask, .sec label { text-wrap: pretty; }
+#prob .row { position: sticky; bottom: 0; background: #fff; }
+#rcond .nw, .ask .nw, .rcol .nw, .sec label .nw, #calc .nw { white-space: nowrap; }
+.rt .sv, .ask .nw { display: inline-block; }
+@media (max-width: 1279px) { .row2.one .seg button { white-space: normal; word-break: keep-all; line-height: 1.05; padding: 2px 4px; } }
 @container sb (max-width: 28.5em) { .s6h .syms button { line-height: 1.05; } .s6h .syms .sb2 { display: block; } }
 .g6 textarea { flex: 1 0 auto; min-height: calc(6.5em + 8px); }
 .s3h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.8em; }
@@ -207,7 +217,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 .ap input { width: 100%; }
 .ap .abtn[data-a="dH"] { grid-column: 1; grid-row: 5; } .ap .adel[data-a="dH"] { grid-column: 2; grid-row: 5; align-self: end; } .ap [data-f="s3.arrows.dH.value"] { grid-column: 1 / 3; grid-row: 6; }
 .ap .abtn.on { background: #ffe8cc; border-color: #e8590c; color: var(--ink); font-weight: 700; }
-#ahint { margin: 0; white-space: nowrap; }
+#ahint { margin: 0; }
 #note2 { color: var(--mark); font-weight: 700; }
 #calc { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; gap: 6px; padding: 6px; background: #fff; border: 2px solid var(--pri); border-radius: 14px; box-shadow: 0 12px 32px rgba(16,24,40,.18); }
 #calc[hidden] { display: none; }
@@ -236,9 +246,11 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #prob figure text { font-size: 18px; fill: var(--ink); }
 #prob .ask { font-weight: 700; }
 #prob .row button { flex: none; min-width: 10em; margin-left: auto; }
+@media (max-height: 560px) { #prob .dlg { gap: 2px; padding: 8px 22px; } #prob .row button { min-height: 48px; } }
 #c1 { display: flex; align-items: center; gap: 6px 12px; }
 #c1 .kv { flex: 1 1 0; min-width: 0; }
 #pq { flex: none; min-height: 44px; padding: 0 10px; background: var(--tint); border-color: var(--tint2); color: var(--pri2); font-weight: 700; box-shadow: none; white-space: nowrap; }
+@media (max-height: 620px) and (min-width: 1200px) { #c1 { column-gap: 6px; } #c1 .kv { column-gap: 4px; } .kv > span { padding: 0 5px; } #pq { padding: 0 8px; } #c1 .kv { letter-spacing: -0.04em; } }
 .ovl { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 12px 16px; background: rgba(16, 24, 40, 0.55); }
 .ovl[hidden], #done[hidden] { display: none; }
 .dlg { width: min(40em, 100%); max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 18px 24px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 48px rgba(16,24,40,.22); }
@@ -309,20 +321,22 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   #lab.s4 #g4all .fr { margin-top: 0; margin-bottom: 0; }
   #lab.s4 #figs:has(#g4all:not([hidden])) { padding-top: 1px; padding-bottom: 1px; gap: 0; }
 }
-@media (max-height: 609px) and (max-width: 1320px) { #boxwrap { aspect-ratio: 1000 / 356; } }
+@media (max-height: 609px) and (max-width: 1320px) { #boxwrap { aspect-ratio: 1000 / 356; } header { padding-top: 1px; padding-bottom: 1px; } #todo { white-space: normal; word-break: keep-all; font-size: 18px; line-height: 1.15; padding-top: 0; padding-bottom: 0; } }
 #sbody { background: linear-gradient(rgba(255,255,255,0), #fff 70%) 0 100% / 100% 28px no-repeat local, linear-gradient(rgba(16,24,40,0), rgba(16,24,40,.13)) 0 100% / 100% 14px no-repeat scroll, #fff; }
-#more { flex: none; margin: -3px 0; padding: 0 12px; border-radius: 8px; background: var(--tint); color: var(--pri2); font-weight: 700; line-height: 1.25; text-align: center; white-space: nowrap; }
+#more { flex: none; margin: 0; padding: 0 12px; border-radius: 8px; border-color: var(--tint2); background: var(--tint); color: var(--pri2); font-weight: 700; line-height: 1.25; text-align: center; white-space: nowrap; box-shadow: none; }
 #gt { font-size: max(22px, 1em); }
 #g4n .nw, #words .nw, #tail .nw { display: inline-block; }
 #tail { letter-spacing: -0.04em; }
 @media (max-height: 800px) { #lab.s4 #g4n:has(> #g4all:not([hidden])) { line-height: 1.1; } }
 @media (max-height: 740px) { .sec[data-s="5"] { gap: 3px; } .sec[data-s="5"] .ask + .ask { margin-top: 0; } }
+@media (max-height: 740px) { .sec[data-s="3"], .sec[data-s="4"] { gap: 2px; } .sec[data-s="3"] .note { margin: 0; } #g3 { min-height: 17.5em; } .sec[data-s="4"] h2 { margin-bottom: 0; } .sec[data-s="4"] .stk { padding-bottom: 3px; } .g4 { row-gap: 4px; } }
 #more[hidden], #pre[hidden] { display: none; }
 #pre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 94%; margin: 0; padding: 2px 12px; border: 1px solid var(--tint2); border-radius: 10px; background: #fff; color: var(--pri2); font-weight: 700; text-align: center; }
 #g4n, #g4q { display: none; }
 #g4n p { margin: 0; color: var(--ink); }
 #g4n .t { font-weight: 700; }
 #g4n .ind { padding-left: 1.2em; }
+#lab.s4 #figs:has(#g4all:not([hidden])) { overflow-y: auto; overscroll-behavior: contain; }
 #lab.s4:not(.calcon) :is(#g4n, #g4q) { display: block; }
 #lab.s4 #figs > :is(#boxwrap, .lrow, #histh, #histwrap, .notes:not(#g4n)), #lab.s5 #figs > :is(#histh, #histwrap, .notes), #lab.s5 #wq { display: none; }
 .lrow { display: flex; align-items: center; gap: 6px 12px; }
@@ -334,6 +348,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
 #lab.s45 #calc { position: static; flex: none; order: -1; }
 #lab.s45 #logwrap { flex: 1 1 0; height: auto; min-height: 0; }
 #lab.s45 #log th, #lab.s45 #log td { padding: 0 3px; }
+@media (max-width: 1200px) { #lab.s45 #log th, #lab.s45 #log td { padding: 0 1px; } #lab.s45 #log :is(th, td):first-child { padding-left: 2px; } #lab.s45 #log :is(th, td):is(:nth-child(2), :nth-child(3)) { padding-left: 3px; } #lab.s45 #log th:nth-child(n+5) { overflow-wrap: anywhere; width: 3.15em; } #lab.s45 #log td[colspan] { white-space: normal; } }
 #figs > #lh { margin: 0; }
 .pick .lab { flex-basis: 100%; }
 .pick button { padding: 4px 10px; }
@@ -358,7 +373,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
     <input id="sid" autocomplete="off" spellcheck="false" placeholder="예: 2301" autofocus>
     <div id="pwrow" hidden><label for="pw">암호</label><input id="pw" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="20"></div>
     <div class="row"><button id="go" type="button">확인</button><span id="msg"></span></div>
-    <p class="note">· 시간 20분<br>· 창이 꺼지면 같은 PC · 같은 링크 · 같은 학번 · 같은 암호로 → 이어짐</p>
+    <p class="note">평가 시간은 20분이다.<br>창이 꺼지면 같은 PC에서 같은 링크를 열고 같은 학번과 암호를 입력하시오. 쓴 칸과 실험 목록이 그대로 있다.</p>
   </div>
   <div id="s2" hidden>
     <h2>학번 확인</h2>
@@ -374,10 +389,10 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         <h2>① 반응 정보</h2>
         <span>반응식 <b>2A(g) → B(g)</b></span>
         <span>반응 엔탈피 ΔH <b><span id="i-dh" data-c="dh"></span> kJ/mol (발열)</b></span>
-        <span>활성화 에너지 <b>촉매 없음 <span id="i-ean" data-c="ean"></span> · 촉매 있음 <span id="i-eac" data-c="eac"></span> kJ/mol</b></span>
-        <span>기체 분자 수 <b>2 → 1</b> · ΔS계 <b><span id="i-ds" data-c="ds"></span> J/(mol·K)</b></span>
-        <span>반응 용기 A <b>늘 100개</b></span>
-        <span>반응 시간 <b><span id="i-tobs" data-c="tobs"></span> 초</b></span>
+        <span>활성화 에너지 <b>촉매 없음 <span id="i-ean" data-c="ean"></span> kJ/mol, 촉매 있음 <span id="i-eac" data-c="eac"></span> kJ/mol</b></span>
+        <span>기체 분자 수 <b>2 → 1</b>, ΔS계 <b><span id="i-ds" data-c="ds"></span> J/(mol·K)</b></span>
+        <span>반응 용기 속 A <b>100개(일정)</b></span>
+        <span>반응 시간 <b><span id="i-tobs" data-c="tobs"></span>초</b></span>
         <span>목표 생성물 비율 <b id="i-tg" data-c="tg"></b></span>
         <span>[2] 측정 온도 <b><span id="i-tref" data-c="tref"></span> K</b></span>
       </div>
@@ -392,7 +407,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
     </div>
     <div class="card" id="c3">
       <div class="row2 one"><h2>③ 실행</h2><button id="rend" type="button">실험하기</button><button id="rslow" type="button">천천히 보기</button></div>
-      <div class="prog"><span id="status">준비</span><span class="bar"><span id="bar"></span></span><span>경과 <span id="o-t">0.0 초</span></span></div>
+      <div class="prog"><span id="status">준비</span><span class="bar"><span id="bar"></span></span><span>경과 <span id="o-t">0.0초</span></span></div>
     </div>
     </div>
     <div class="card" id="c4">
@@ -400,7 +415,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
       <div class="tiles">
         <div class="tile"><div class="k">전체 충돌</div><div class="v" id="o-aa">—</div></div>
         <div class="tile"><div class="k">유효 충돌</div><div class="v" id="o-eff">—</div></div>
-        <div class="tile"><div class="k">반응 용기 A</div><div class="v" id="o-na">—</div></div>
+        <div class="tile"><div class="k">반응 용기 속 A</div><div class="v" id="o-na">—</div></div>
         <div class="tile"><div class="k">생성된 B</div><div class="v" id="o-nb">—</div></div>
         <div class="tile"><div class="k">생성물 비율</div><div class="v" id="o-r">—</div></div>
       </div>
@@ -410,39 +425,35 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
     <div id="boxwrap"><canvas id="box"></canvas></div>
     <div class="lrow"><div class="legend"><span><span class="dot" style="background:var(--a)"></span>A <span class="dot" style="background:var(--b)"></span>B</span><span id="scene"></span></div><button type="button" class="qx" id="wq" aria-expanded="false" aria-controls="words">? 말 풀이</button></div>
     <h2 id="histh">충돌 에너지 분포</h2>
-    <div id="histwrap"><canvas id="hist"></canvas><p id="pre" class="note" hidden>· 온도 · 촉매를 고르고 「실험하기」</p></div>
+    <div id="histwrap"><canvas id="hist"></canvas><p id="pre" class="note" hidden>온도와 촉매를 고른 뒤 「실험하기」⁠를 누르시오.</p></div>
     <div class="card notes" id="words" hidden>
-      <div class="note">전체 충돌 = A 끼리 부딪친 횟수 · 유효 충돌 = 그중 B 를 만든 충돌</div>
+      <div class="note">전체 충돌은 A끼리 충돌한 횟수이다.</div>
       <div class="note">생성물 비율 = <span class="nw">생성된 B ÷ (A 100 + 생성된 B)</span></div>
-      <div class="note">측정 온도 = [2] 에서 촉매 없음 · 있음을 <span class="nw">재는 온도(학번마다 다름)</span></div>
-      <div class="note">충돌 에너지 = <span class="nw">두 분자가 부딪칠 때의 에너지</span> <span class="nw">· 활성화 에너지 이상이면 반응</span></div>
-      <div class="note">충돌 횟수 · 생성된 B = 반응 시간 동안 센 값</div>
+      <div class="note">[2] 측정 온도는 [2]⁠에서 촉매가 없을 때와 있을 때를 비교하는 온도이며, 학번마다 다르다.</div>
+      <div class="note">충돌 에너지는 두 분자가 충돌할 때의 에너지이다. 화학 반응이 일어나려면 충돌 에너지가 활성화 에너지 이상이어야 하고, 충돌 방향이 적합해야 한다. 이 실험에서는 B가 생성된 충돌을 유효 충돌로 센다.</div>
+      <div class="note">충돌 횟수와 생성된 B는 반응 시간 동안 센 수이다.</div>
     </div>
     <div class="card notes" id="g4n">
       <div id="g4all" hidden>
       <p class="t">쓸 수 있는 식</p>
-      <p>· 생성물 비율 = <span class="fr"><span>생성된 B</span><span>A 100 + 생성된 B</span></span></p>
-      <p>· 유효 충돌 비율 = <span class="fr"><span>유효 충돌</span><span>전체 충돌</span></span></p>
-      <p>· ΔS전체 = ΔS계 + ΔS주위</p>
-      <p>· ΔS주위 = −ΔH ÷ T</p>
-      <p>· 반응 속도 증가 비율 = <span class="fr"><span>촉매 있음 값</span><span>촉매 없음 값</span></span></p>
-      <p class="ind">같은 온도 · 같은 반응 시간</p>
-      <p class="ind">값 = 생성된 B 또는 유효 충돌 비율</p>
-      <p class="ind">또는 한 번의 실행에서 값 = 활성화 에너지 이상인 충돌 횟수</p>
-      <p>· 교육과정 밖 식은 교육과정 안 식으로 풀어 설명하면 인정(설명 못 하면 0점)</p>
-      <p class="ind"><span class="nw">(아레니우스 식 · 깁스 에너지 식 등)</span></p>
-      <p class="ind">· 교과서 · 수업에서 배운 식은 0점 아님</p>
-      <p>· 계산은 「계산기」만(손 계산도 됨) · <span class="nw">휴대폰 · PC 계산기 안 씀</span></p>
+      <p>생성물 비율 = <span class="fr"><span>생성된 B</span><span>A 100 + 생성된 B</span></span></p>
+      <p>유효 충돌 비율 = <span class="fr"><span>유효 충돌</span><span>전체 충돌</span></span></p>
+      <p>ΔS전체 = ΔS계 + ΔS주위</p>
+      <p>ΔS주위 = −ΔH ÷ T</p>
+      <p>반응 속도 증가 비율 = <span class="fr"><span>촉매가 있을 때의 값</span><span>촉매가 없을 때의 값</span></span></p>
+      <p class="ind">두 값으로는 같은 온도, 같은 반응 시간에서 측정한 「생성된 B」⁠나 「유효 충돌 비율」⁠을 쓴다. 활성화 에너지 이상인 충돌 횟수로 계산할 때는 [4]⁠에 나온 두 횟수를 쓴다.</p>
+      <p>교육과정 밖의 식(아레니우스 식, 깁스 에너지 식 등)⁠은 교육과정 안의 식으로 풀어 설명하면 인정하고, 설명하지 못하면 0점으로 처리한다. 교과서나 수업에서 배운 식은 써도 된다.</p>
+      <p>계산은 손으로 하거나 화면의 「계산기」⁠로 하시오. 휴대폰 계산기나 PC의 계산기 프로그램은 쓸 수 없다.</p>
       </div>
       <div id="g4s">
-      <p>· 반응 속도 증가 비율 = <span class="fr"><span>촉매 있음 값</span><span>촉매 없음 값</span></span></p>
-      <p>· 유효 충돌 비율 = <span class="fr"><span>유효 충돌</span><span>전체 충돌</span></span></p>
-      <p>· 교육과정 밖 식은 교육과정 안 식으로 풀어 설명하면 인정(설명 못 하면 0점)</p>
+      <p>반응 속도 증가 비율 = <span class="fr"><span>촉매가 있을 때의 값</span><span>촉매가 없을 때의 값</span></span></p>
+      <p>유효 충돌 비율 = <span class="fr"><span>유효 충돌</span><span>전체 충돌</span></span></p>
+      <p>교육과정 밖의 식은 교육과정 안의 식으로 풀어 설명하면 인정하고, 설명하지 못하면 0점으로 처리한다.</p>
       </div>
     </div>
     <button type="button" class="qx" id="g4q" aria-expanded="false" aria-controls="g4all g4s">? 식 모두</button>
     <div id="calc" hidden>
-      <div class="crow"><span class="note">④ 결과 · 목록 숫자를 누르면 들어감</span><button id="cclose" type="button">닫기</button></div>
+      <div class="crow"><span class="note"><span class="nw">④ 결과</span>나 「지금까지 한 실험」⁠의 숫자를 누르면 그 숫자가 계산기에 들어간다.</span><button id="cclose" type="button">닫기</button></div>
       <div id="cscr"><div id="cexp"></div><div id="cans"></div></div>
       <div id="ckeys"></div>
     </div>
@@ -454,11 +465,11 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
       <div id="sbody">
         <div class="sec" data-s="1">
           <h2>[1] 반응 조건</h2>
-          <p class="ask">화면 ① 반응 정보의 값을 그대로 적음</p>
+          <p class="ask">① 반응 정보에 나온 값을 아래 여섯 칸에 그대로 쓰시오.</p>
           <div class="g1">
             <div><label for="f-dH">반응 엔탈피 ΔH</label><div class="w"><input id="f-dH" data-f="s1.dH"><span class="u">kJ/mol</span></div></div>
-            <div><label for="f-EaN">활성화 에너지 Ea(촉매 없음)</label><div class="w"><input id="f-EaN" data-f="s1.EaN"><span class="u">kJ/mol</span></div></div>
-            <div><label for="f-EaC">활성화 에너지 Ea(촉매 있음)</label><div class="w"><input id="f-EaC" data-f="s1.EaC"><span class="u">kJ/mol</span></div></div>
+            <div><label for="f-EaN">활성화 에너지 <span class="nw">Ea(촉매 없음)</span></label><div class="w"><input id="f-EaN" data-f="s1.EaN"><span class="u">kJ/mol</span></div></div>
+            <div><label for="f-EaC">활성화 에너지 <span class="nw">Ea(촉매 있음)</span></label><div class="w"><input id="f-EaC" data-f="s1.EaC"><span class="u">kJ/mol</span></div></div>
             <div><label for="f-tObs">반응 시간</label><div class="w"><input id="f-tObs" data-f="s1.tObs"><span class="u">초</span></div></div>
             <div><label for="f-target">목표 생성물 비율</label><div class="w"><input id="f-target" data-f="s1.target"></div></div>
             <div><label for="f-Tref">[2] 측정 온도</label><div class="w"><input id="f-Tref" data-f="s1.Tref"><span class="u">K</span></div></div>
@@ -466,7 +477,7 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         </div>
         <div class="sec" data-s="2" hidden>
           <h2>[2] <span data-c="tref"></span> K 측정값</h2>
-          <p class="ask"><span data-c="tref"></span> K 에서 촉매 없음 · 있음 각각 「실험하기」 → ④ 값을 그 줄에 적음</p>
+          <p class="ask"><span data-c="tref"></span> K에서 촉매가 없을 때와 있을 때 각각 실험하시오. <span class="nw">④ 결과의</span> 값을 아래 표의 해당 칸에 쓰시오.</p>
           <div class="g2">
             <span></span><span class="lab">전체 충돌</span><span class="lab">유효 충돌</span><span class="lab">생성된 B</span><span class="lab">생성물 비율</span>
             <span class="lab">촉매 없음</span><input data-f="s2.no.aa" aria-label="촉매 없음 전체 충돌"><input data-f="s2.no.eff" aria-label="촉매 없음 유효 충돌"><input data-f="s2.no.nB" aria-label="촉매 없음 생성된 B"><input data-f="s2.no.ratio" aria-label="촉매 없음 생성물 비율">
@@ -475,8 +486,8 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         </div>
         <div class="sec" data-s="3" hidden>
           <div class="s3h"><h2>[3] 에너지 변화 그래프</h2><span class="lg"><i></i>촉매 없음<i class="dash"></i>촉매 있음</span></div>
-          <p class="ask">반응물 · 생성물 높이와 촉매 없음 · 있음 두 경로를 그리고 Ea 두 개 · ΔH를 화살표와 값으로 표시하시오.</p>
-          <p class="note">동그라미를 끌어 높이 정함<br><span id="ahint"></span></p>
+          <p class="ask">아래 그래프에 반응물과 생성물의 높이를 정하고, 촉매가 없을 때와 있을 때의 반응 경로에 따른 에너지 변화를 그리시오. 활성화 <span class="nw">에너지(Ea)</span> 두 개와 반응 엔탈피(ΔH)⁠는 화살표와 값으로 나타내시오.</p>
+          <p class="note">동그라미를 위아래로 끌어 높이를 정하시오.<br><span id="ahint"></span></p>
           <div class="g3">
             <svg id="g3" role="img" aria-label="에너지 변화 그래프"></svg>
             <div class="ap">
@@ -488,49 +499,48 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
         </div>
         <div class="sec" data-s="4" hidden>
           <h2>[4] 반응 속도 증가 비율(<span data-c="tref"></span> K)</h2>
-          <p class="ask"><span data-c="tref"></span> K 에서 촉매 없음 · 있음의 반응 속도 증가 비율을 구하시오.</p>
-          <div class="stk"><p class="note" id="tail"></p><div class="syms" data-k="÷ × ( ) ="></div></div>
+          <p class="ask">촉매가 없을 때에 비해 촉매가 있을 때 반응 속도가 얼마나 증가하는지 계산하시오. 식은 목록에서 고르거나 식 칸에 직접 쓰고, 대입 칸에는 값을 넣은 식을 쓰시오. 답 칸에는 답을 소수 둘째 자리까지 쓰시오.</p>
+          <p class="note" id="tail"></p><div class="stk"><div class="syms" data-k="÷ × ( ) ="></div></div>
           <div class="g4">
-            <label for="f-fsel">식 고르기</label><select id="f-fsel" data-sel="s4.fsel"><option value="" disabled hidden>목록에서 고름</option><option value="1">생성된 B(촉매 있음) ÷ 생성된 B(촉매 없음)</option><option value="2">유효 충돌 비율(촉매 있음) ÷ 유효 충돌 비율(촉매 없음)</option><option value="3">활성화 에너지(촉매 있음) 이상인 충돌 횟수 ÷ 활성화 에너지(촉매 없음) 이상인 충돌 횟수</option><option value="4">전체 충돌(촉매 있음) ÷ 전체 충돌(촉매 없음)</option><option value="5">생성된 B(촉매 없음) ÷ 생성된 B(촉매 있음)</option><option value="6">직접 쓰기</option></select>
+            <label for="f-fsel">식 고르기</label><select id="f-fsel" data-sel="s4.fsel"><option value="" disabled hidden>목록에서 고르기</option><option value="1">생성된 B(촉매 있음) ÷ 생성된 B(촉매 없음)</option><option value="2">유효 충돌 비율(촉매 있음) ÷ 유효 충돌 비율(촉매 없음)</option><option value="3">활성화 에너지(촉매 있음) 이상인 충돌 횟수 ÷ 활성화 에너지(촉매 없음) 이상인 충돌 횟수</option><option value="4">전체 충돌(촉매 있음) ÷ 전체 충돌(촉매 없음)</option><option value="5">생성된 B(촉매 없음) ÷ 생성된 B(촉매 있음)</option><option value="6">직접 쓰기</option></select>
             <label for="f-formula">식</label><textarea id="f-formula" data-f="s4.formula" rows="1"></textarea>
             <label for="f-sub">대입</label><textarea id="f-sub" data-f="s4.sub" rows="1"></textarea>
-            <label for="f-ans">답</label><div class="ans"><input id="f-ans" data-f="s4.ans"><button type="button" id="calc2">계산기</button><span class="u">(소수 둘째 자리까지 · 예 3.67)</span></div>
+            <label for="f-ans">답</label><div class="ans"><input id="f-ans" data-f="s4.ans"><button type="button" id="calc2">계산기</button><span class="u">(소수 둘째 자리까지, 예: 3.67)</span></div>
           </div>
         </div>
         <div class="sec" data-s="5" hidden>
           <h2>[5] 최저 온도 찾기</h2>
-          <p class="ask">목표 생성물 비율을 얻는 최저 온도를 촉매 없음 · 있음 각각 찾으시오.</p>
-          <p class="ask">· 실험 온도(20 K 간격) 가운데 목표 이상이 처음 되는 온도 · 계산 아님</p>
-          <p class="ask">예) 목표 0.40: 460 K 0.38 · 480 K 0.42 → 480 K</p>
+          <p class="ask">촉매가 없을 때와 있을 때 각각 실험하여, 실험에서 고를 수 있는 <span class="nw">온도(20 K 간격)</span> 가운데 생성물 비율이 목표 생성물 비율 이상이 되는 가장 낮은 온도를 찾으시오. 실험한 조건의 생성물 비율은 <span class="nw">④ 결과에서</span> 읽어 표의 해당 칸에 쓰고, 찾은 온도는 표 아래 「최저 온도」 칸에 쓰시오.</p>
           <div id="g5"></div>
           <div class="tline"><span class="lab">최저 온도</span><label for="f-tminN">촉매 없음</label><input id="f-tminN" data-f="s5.tminN"><span class="u">K</span><label for="f-tminC">촉매 있음</label><input id="f-tminC" data-f="s5.tminC"><span class="u">K</span></div>
         </div>
         <div class="sec g6" data-s="6" hidden>
           <h2>[6] 설명</h2><div class="s6h stk"><div class="syms" data-k="ΔH ΔS계 ΔS주위 ΔS전체 Ea &gt; &lt; = →"></div></div>
-          <label for="f-ga">(가) 촉매가 반응을 빠르게 하는 까닭을 [2] 측정값(전체 충돌 · 유효 충돌)을 근거로 쓰시오.</label>
+          <p class="ask">(가)⁠와 (나)⁠의 답은 각각 그 아래 칸에 문장으로 쓰시오.</p>
+          <label for="f-ga">(가) [2]⁠에 적은 값 가운데 전체 충돌과 유효 충돌을 근거로, 촉매가 반응을 빠르게 하는 까닭을 쓰시오.</label>
           <textarea id="f-ga" data-f="s6.ga"></textarea>
-          <label for="f-na">(나) 기체 분자 수 변화로 ΔS계 가 음수인 까닭을 쓰시오.</label>
+          <label for="f-na">(나) 기체 분자 수 변화를 이용하여 ΔS계가 음수인 까닭을 쓰시오.</label>
           <textarea id="f-na" data-f="s6.na"></textarea>
         </div>
         <div class="sec g7" data-s="7" hidden>
-          <h2>[7] 자발성 · 공정 조건</h2><div class="s6h stk"><div class="syms" data-k="ΔH ΔS계 ΔS주위 ΔS전체 Ea &gt; &lt; = → ÷ ×"></div></div>
-          <p class="ask">(가) ΔS전체 = 0 이 되는 온도 T 를 구하시오.</p>
+          <h2>[7] 자발성과 공정 조건</h2><div class="s6h stk"><div class="syms" data-k="ΔH ΔS계 ΔS주위 ΔS전체 Ea &gt; &lt; = → ÷ ×"></div></div>
+          <p class="ask">(가) ΔS전체가 0이 되는 온도 T를 구하시오. 식은 목록에서 고르거나 식 칸에 직접 쓰고, 대입 칸에는 값을 넣은 식을 쓰시오. 답 칸에는 답을 정수로 쓰시오.</p>
           <div class="g4">
-            <label for="f-7fsel">식 고르기</label><select id="f-7fsel" data-sel="s7.fsel"><option value="" disabled hidden>목록에서 고름</option><option value="1">T = ΔH ÷ ΔS계</option><option value="2">T = ΔS계 ÷ ΔH</option><option value="3">T = ΔH × ΔS계</option><option value="4">직접 쓰기</option></select>
+            <label for="f-7fsel">식 고르기</label><select id="f-7fsel" data-sel="s7.fsel"><option value="" disabled hidden>목록에서 고르기</option><option value="1">T = ΔH ÷ ΔS계</option><option value="2">T = ΔS계 ÷ ΔH</option><option value="3">T = ΔH × ΔS계</option><option value="4">직접 쓰기</option></select>
             <label for="f-7f">식</label><textarea id="f-7f" data-f="s7.f" rows="1"></textarea>
             <label for="f-7sub">대입</label><textarea id="f-7sub" data-f="s7.sub" rows="1"></textarea>
-            <label for="f-7ans">답</label><div class="ans"><input id="f-7ans" data-f="s7.ans"><span class="u">K (정수 K · 예 467)</span></div>
+            <label for="f-7ans">답</label><div class="ans"><input id="f-7ans" data-f="s7.ans"><span class="u">K (정수, 예: 467)</span></div>
           </div>
-          <p class="ask">(나) 이 반응이 자발적인 온도 범위를 고르고 까닭을 쓰시오.</p>
-          <div class="pick" data-pk="s7.dir"><button type="button" data-v="low" aria-pressed="false">T 보다 낮을 때</button><button type="button" data-v="high" aria-pressed="false">T 보다 높을 때</button></div>
+          <p class="ask">(나) 이 반응이 자발적으로 일어나는 온도 범위를 고르고, 그 까닭을 아래 칸에 쓰시오.</p>
+          <div class="pick" data-pk="s7.dir"><button type="button" data-v="low" aria-pressed="false">T보다 낮을 때</button><button type="button" data-v="high" aria-pressed="false">T보다 높을 때</button></div>
           <label for="f-7dwhy">까닭</label><textarea id="f-7dwhy" data-f="s7.dwhy"></textarea>
-          <p class="ask">(다) 반응 시간 안에 목표 생성물 비율에 닿으면서 자발적인 조건은 하나가 아님. 이런 조건이 되는 촉매와 온도 범위를 쓰시오.</p>
+          <p class="ask">(다) 반응 시간 동안 생성물 비율이 목표 생성물 비율 이상이 되면서 반응이 자발적으로 일어나는 공정 조건은 하나가 아니다. 이런 공정 조건이 되는 촉매 유무를 고르시오. 또 실험에서 고를 수 있는 <span class="nw">온도(20 K 간격)</span> 가운데 이런 공정 조건이 되는 온도 범위를 「K 이상」 목록과 「K 이하」 목록에서 고르시오.</p>
           <div class="tline"><span class="lab">촉매</span><div class="pick" data-pk="s7.cat"><button type="button" data-v="0" aria-pressed="false">없음</button><button type="button" data-v="1" aria-pressed="false">있음</button></div></div>
-          <div class="tline"><label for="f-7lo">온도</label><select id="f-7lo" data-sel="s7.lo"><option value="" disabled hidden>고름</option></select><span class="u">K 이상</span><select id="f-7hi" data-sel="s7.hi" aria-label="온도 K 이하"><option value="" disabled hidden>고름</option></select><span class="u">K 이하</span></div>
+          <div class="tline"><label for="f-7lo">온도</label><select id="f-7lo" data-sel="s7.lo"><option value="" disabled hidden>고르기</option></select><span class="u">K 이상</span><select id="f-7hi" data-sel="s7.hi" aria-label="온도 K 이하"><option value="" disabled hidden>고르기</option></select><span class="u">K 이하</span></div>
         </div>
       </div>
-      <p id="more" hidden>▼ 아래에 칸 더 있음</p>
-      <div class="foot"><button type="button" id="prev">◀ 이전</button><button type="button" id="next">다음 ▶</button><button type="button" id="sub" hidden>제출</button><span class="sp"></span><button type="button" id="undo" title="방금 고친 것 되돌림 (Ctrl+Z)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2 6l3.5 3.5M2.5 6H10a4 4 0 0 1 0 8H7"/></svg>되돌리기</button><button type="button" id="again" title="되돌린 것 다시 함 (Ctrl+Y)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2 6l3.5 3.5M2.5 6H10a4 4 0 0 1 0 8H7"/></svg>되살리기</button></div>
+      <button type="button" id="more" hidden>▼ 아래에 칸이 더 있다</button>
+      <div class="foot"><button type="button" id="prev">◀ 이전</button><button type="button" id="next">다음 ▶</button><button type="button" id="sub" hidden>제출</button><span class="sp"></span><button type="button" id="undo" title="방금 고친 것 되돌리기(Ctrl+Z)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2 6l3.5 3.5M2.5 6H10a4 4 0 0 1 0 8H7"/></svg>되돌리기</button><button type="button" id="again" title="되돌린 것 다시 살리기(Ctrl+Y)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2 6l3.5 3.5M2.5 6H10a4 4 0 0 1 0 8H7"/></svg>되살리기</button></div>
     </div>
     </div>
     <h2 class="lh" id="lh">지금까지 한 실험</h2>
@@ -538,15 +548,15 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   </section>
 </main>
 <section id="done" hidden>
-  <h2>✓ 제출됨</h2>
-  <div class="tk"><h3>확인 티켓에 옮겨 적음</h3><dl><dt>입력한 학번</dt><dd id="d-id"></dd><dt>접수 번호</dt><dd id="d-r"></dd><dt>제출 시각</dt><dd id="d-t"></dd><dt>걸린 시간</dt><dd id="d-el"></dd><dt>확인 코드</dt><dd id="d-ck" class="ck"></dd></dl></div>
-  <p class="hand">「입력한 학번」 이 내 학번과 다르면<br>손을 들어 선생님께 알림</p>
-  <button type="button" id="nk" class="go">티켓 다 적었음 → 마치기</button>
+  <h2>✓ 제출 완료</h2>
+  <div class="tk"><h3>아래 내용을 확인 티켓에 옮겨 적으시오.</h3><dl><dt>입력한 학번</dt><dd id="d-id"></dd><dt>접수 번호</dt><dd id="d-r"></dd><dt>제출 시각</dt><dd id="d-t"></dd><dt>걸린 시간</dt><dd id="d-el"></dd><dt>확인 코드</dt><dd id="d-ck" class="ck"></dd></dl></div>
+  <p class="hand">「입력한 학번」⁠이 내 학번과 다르면 손을 들어 선생님께 알리시오.</p>
+  <button type="button" id="nk" class="go">티켓을 다 적고 마치기</button>
 </section>
 <div id="cf" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="cfh">
   <h2 id="cfh">제출 확인</h2>
   <div class="cfn" id="cfn"></div>
-  <p class="warn">· 빈 칸이 있어도 제출됨<br>· 제출하면 고칠 수 없음</p>
+  <p class="warn">빈 칸이 있어도 제출된다. 제출하면 답을 고칠 수 없다.<br>빈 칸이 있는 문항을 누르면 그 칸으로 간다.</p>
   <div class="row"><button type="button" id="cfback">돌아가서 더 쓰기</button><button type="button" id="cfgo" class="go">제출하기</button></div>
 </div></div>
 <div id="prob" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="probh">
@@ -560,19 +570,19 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
       <text x="46" y="108" text-anchor="middle" font-weight="700" style="fill:#2f6fd0">A</text><text x="266" y="108" text-anchor="middle" font-weight="700" style="fill:#e07b1a">B</text></svg>
       <figcaption>[그림 1]</figcaption></figure>
     <ul>
-      <li>· 반응: 2A(g) → B(g) · A 두 개가 부딪쳐 B 한 개가 됨 · 발열</li>
-      <li>· 반응 용기: A 가 늘 100개가 되게 채움 · 생긴 B 는 B 모으는 통으로 옮김</li>
-      <li>· 생성물 비율 = 생성된 B ÷ (A 100 + 생성된 B)</li>
-      <li>· 반응 시간 <span data-c="tobs"></span>초 동안 생성물 비율이 목표 <span data-c="tg"></span> 이상이면 성공</li>
-      <li>· <span data-c="tref"></span> K 에서 촉매 없음 · 있음의 속도를 비교([2] · [4])</li>
-      <li>· 반응 정보: ΔH <span data-c="dh"></span> kJ/mol · Ea(촉매 없음) <span data-c="ean"></span> · Ea(촉매 있음) <span data-c="eac"></span> kJ/mol · <span class="nw">ΔS계 <span data-c="ds"></span> J/(mol·K)</span></li>
+      <li>[그림 1]은 반응 2A(g) → B(g)⁠를 이용하여 B를 얻는 공정을 나타낸 것이다.</li>
+      <li>반응 용기 속 A는 늘 100개가 되도록 채우고, 생성된 B는 B 모으는 통으로 옮긴다.</li>
+      <li>반응 시간 <span data-c="tobs"></span>초 동안 생성물 비율이 목표 생성물 비율 <span data-c="tg"></span> 이상이 되어야 한다.</li>
+      <li>생성물 비율 = <span class="nw">생성된 B ÷ (A 100 + 생성된 B)</span></li>
+      <li>반응 정보: <span class="nw">ΔH <span data-c="dh"></span> kJ/mol(발열),</span> <span class="nw">Ea(촉매 없음) <span data-c="ean"></span> kJ/mol,</span> <span class="nw">Ea(촉매 있음) <span data-c="eac"></span> kJ/mol,</span> <span class="nw">ΔS계 <span data-c="ds"></span> J/(mol·K)</span></li>
     </ul>
   </div>
-  <p class="ask">온도(300~500 K)와 촉매를 바꿔 가며 실험하여, 반응 시간 안에 목표 생성물 비율에 닿으면서 자발적인 공정 조건을 찾으시오. (단, 그런 조건은 하나가 아님)</p>
+  <p class="ask">온도(300~<span class="nw">500 K</span>, <span class="nw">20 K</span> 간격)⁠와 촉매 유무를 바꾸어 가며 실험하여, 반응 시간 동안 생성물 비율이 목표 생성물 비율 이상이 되면서 반응이 자발적으로 일어나는 공정 조건을 찾으시오.</p>
   <ul>
-    <li>· 순서: <span class="nw">[1] 조건</span> → <span class="nw">[2] <span data-c="tref"></span> K 측정</span> → <span class="nw">[3] 에너지 변화 그래프</span> → <span class="nw">[4] 반응 속도 증가 비율</span> → <span class="nw">[5] 최저 온도</span> → <span class="nw">[6] 촉매 · 엔트로피</span> → <span class="nw">[7] 자발성 · 공정 조건</span></li>
-    <li>· 적는 자릿수: 생성물 비율 · 반응 속도 증가 비율 = 소수 둘째 자리까지(예 3.666… → 3.67) · 온도 = 정수 K(예 466.667 K → 467 K) · 더 긴 자릿수는 계산 오류로 봄</li>
-    <li>· 시간 20분 · 계산은 화면 오른쪽 위 「계산기」만</li>
+    <li>답은 실험 화면 오른쪽의 [1]~[7]⁠에 쓰시오. 문항은 <span class="nw">[1] 반응 조건,</span> <span class="nw">[2] <span data-c="tref"></span> K 측정값,</span> <span class="nw">[3] 에너지 변화 그래프,</span> <span class="nw">[4] 반응 속도 증가 비율,</span> <span class="nw">[5] 최저 온도,</span> <span class="nw">[6] 설명,</span> <span class="nw">[7] 자발성과 공정 조건이다.</span></li>
+    <li>[2]⁠와 [4]⁠는 <span data-c="tref"></span> K에서 촉매가 없을 때와 있을 때를 비교하는 문항이다.</li>
+    <li>생성물 비율과 반응 속도 증가 비율은 반올림하여 소수 둘째 자리까지<span class="nw">(예: 3.666… → 3.67)</span> 쓰시오. 온도는 반올림하여 정수로<span class="nw">(예: 466.667 K → 467 K)</span> 쓰시오. 이보다 자릿수를 많이 쓰면 계산 오류로 본다.</li>
+    <li>평가 시간은 20분이다. 계산은 손으로 하거나 화면 오른쪽 위의 「계산기」⁠로 하시오.</li>
   </ul>
   <div class="row"><button type="button" id="probgo" class="go">실험 시작</button></div>
 </div></div>
@@ -581,12 +591,13 @@ aside { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-heigh
   <p id="sft"></p>
   <div class="row" id="sfrow"><button type="button" id="sfre" class="go">다시 보내기</button><button type="button" id="sfsave">파일로 저장</button></div>
   <p id="sfok"></p>
-  <div class="tk" id="sftk" hidden><h3>확인 티켓에 옮겨 적음</h3><dl><dt>입력한 학번</dt><dd id="k-id"></dd><dt>제출 시각</dt><dd id="k-t"></dd><dt>걸린 시간</dt><dd id="k-el"></dd><dt>확인 코드</dt><dd id="k-ck" class="ck"></dd></dl><button type="button" id="nk2" class="go">티켓 다 적었음 → 마치기</button></div>
+  <button type="button" id="sfhand" hidden>선생님 확인(선생님만 누름)</button>
+  <div class="tk" id="sftk" hidden><h3>아래 내용을 확인 티켓에 옮겨 적으시오.</h3><dl><dt>입력한 학번</dt><dd id="k-id"></dd><dt>제출 시각</dt><dd id="k-t"></dd><dt>걸린 시간</dt><dd id="k-el"></dd><dt>확인 코드</dt><dd id="k-ck" class="ck"></dd></dl><button type="button" id="nk2" class="go">티켓을 다 적고 마치기</button></div>
   <button type="button" id="sfback">돌아가서 더 쓰기</button>
 </div></div>
 <div id="nkd" class="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="nkh">
-  <h2 id="nkh">티켓에 다 적었나요?</h2>
-  <p class="warn">· 확인을 누르면 처음 화면으로 넘어감 · 이 화면은 다시 볼 수 없음</p>
+  <h2 id="nkh">확인 티켓을 다 적었으면 「확인」⁠을 누르시오.</h2>
+  <p class="warn">「확인」⁠을 누르면 처음 화면으로 넘어가고, 이 화면은 다시 볼 수 없다.</p>
   <div class="row"><button type="button" id="nkback">취소</button><button type="button" id="nkgo" class="go">확인</button></div>
 </div></div>
 
@@ -852,8 +863,8 @@ window.RxCalc = function () {
     else if (k === '=') {
       if (!ex || done) return;
       const s = opens() > 0 && /[\d.)]$/.test(ex) ? ex + ')'.repeat(opens()) : ex;
-      try { const v = parse(s); if (Math.abs(v) >= 1e15) out = '수가 너무 큼'; else { out = plain(v); ex = s; done = true; } }
-      catch (err) { out = err === 'z' ? '0으로 나눌 수 없음' : '식이 완성되지 않음'; }
+      try { const v = parse(s); if (Math.abs(v) >= 1e15) out = '수가 너무 크다.'; else { out = plain(v); ex = s; done = true; } }
+      catch (err) { out = err === 'z' ? '0으로 나눌 수 없다.' : '식이 완성되지 않았다.'; }
     }
     else if (k === ')') { if (!done && opens() > 0 && /[\d.)]$/.test(ex)) ex += ')'; }
     else if (k === '(') { fresh(); if (ex.length >= MAXLEN) return; if (/[\d.)]$/.test(ex)) ex += '×'; ex += '('; }
@@ -896,11 +907,11 @@ const SELFTEST = /[?&]selftest=1/.test(location.search);
 const SLOW = 0.041, FAST = 4 * SLOW, AUTO_MS = 8000;
 let CANVAS_FONT = 18;
 const ML = 90, MT = 48, GAP = 80, TW = 100, LW = ML + M.W + GAP + TW + 10, LH = MT + M.H + 10;
-const OUT_Y = (M.INLET[0] + M.INLET[1]) / 2, TANK_FULL = 200;
+const OUT_Y = (M.INLET[0] + M.INLET[1]) / 2, TANK_FULL = 200, tankB = () => got && s && !(rate === SLOW && sv && !sv.done) ? s.nB : sv ? sv.nB : 0;
 const combos = COMBOS.map(a => ({ EaN: a[0], EaC: a[1], dH: a[2], target: a[3], tObs: a[4], Tref: a[5], dS: a[6] }));
 const pos = new Float64Array(2 * M.NA), drawn = {};
 const log = new Map();
-let seed = 0, v = null, s = null, sv = null, rate = 0, tShow = 0, finishing = false, lastHist = -1, lastT = 0, autoEnd = 0;
+let sy = {}, seed = 0, v = null, s = null, sv = null, rate = 0, tShow = 0, finishing = false, lastHist = -1, lastT = 0, autoEnd = 0;
 let selT = 0, selCat = false, fresh = true, got = false, pendId = '';
 window.__sim = { SLOW, FAST, CANVAS_FONT, drawn };
 
@@ -927,8 +938,8 @@ function setStatus(t) { $('status').textContent = t; sync(); }
 function check() {
   if ($('go').disabled) return;
   const id = M.normId($('sid').value);
-  if (!id) { $('msg').textContent = '학번 입력 필요'; return; }
-  if (!/^\d{4,5}$/.test(id)) { $('msg').textContent = '학번은 숫자 4~5자리(예: 2301)'; return; }
+  if (!id) { $('msg').textContent = '학번을 입력하시오.'; return; }
+  if (!/^\d{4,5}$/.test(id)) { $('msg').textContent = '학번은 숫자 4~5자리(예: 2301)⁠로 입력하시오.'; return; }
   if (!$('pwrow').hidden) { enter(id); return; }
   idOK(id);
 }
@@ -936,14 +947,14 @@ function idOK(id) { pendId = id; $('msg').textContent = ''; $('idbig').textConte
 const HAN = /[\u1100-\u11ff\u3131-\u318e\uac00-\ud7a3]/;
 function enter(id) {
   const pw = $('pw').value.normalize('NFKC').replace(/\s+/g, '').toUpperCase();
-  if (HAN.test($('pw').value)) { $('msg').textContent = '한/영 키를 눌러 영문으로 입력'; $('pw').focus(); return; }
-  if (!pw) { if (cfgCode) { window.ME2_EVAL_CODE = cfgCode; idOK(id); } else { $('msg').textContent = '암호 입력 필요'; $('pw').focus(); } return; }
+  if (HAN.test($('pw').value)) { $('msg').textContent = '한/영 키를 눌러 영문으로 입력하시오.'; $('pw').focus(); return; }
+  if (!pw) { if (cfgCode) { window.ME2_EVAL_CODE = cfgCode; idOK(id); } else { $('msg').textContent = '암호를 입력하시오.'; $('pw').focus(); } return; }
   lock(true); $('msg').textContent = '확인 중';
   fetch(API + '?api=enter&code=' + encodeURIComponent(pw) + '&id=' + encodeURIComponent(id) + '&pc=' + encodeURIComponent(pcid()), { credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(r => r.json()).then(o => {
     lock(false);
     if (o && o.ok === true && /^[A-Za-z0-9-]{1,40}$/.test(o.code || '')) { window.ME2_EVAL_CODE = o.code; idOK(id); return; }
-    $('msg').textContent = o && o.why && o.why !== '암호가 맞지 않음' ? String(o.why).slice(0, 40) : '암호가 맞지 않음 · 다시 입력'; $('pw').focus(); $('pw').select();
-  }).catch(() => { lock(false); $('msg').textContent = '연결 안 됨 · 다시 누름'; });
+    $('msg').textContent = o && o.why && o.why !== '암호가 맞지 않음' ? String(o.why).slice(0, 40) : '암호가 맞지 않는다. 다시 입력하시오.'; $('pw').focus(); $('pw').select();
+  }).catch(() => { lock(false); $('msg').textContent = '연결되지 않았다. 「확인」⁠을 다시 누르시오.'; });
 }
 function reenter() { $('s2').hidden = true; $('s1').hidden = false; $('sid').focus(); $('sid').select(); }
 function begin() {
@@ -954,17 +965,18 @@ function begin() {
   const neg = x => String(x).replace('-', '−'), cv = { dh: neg(v.dH), ean: v.EaN, eac: v.EaC, ds: neg(v.dS), tobs: v.tObs, tg: v.target.toFixed(2), tref: v.Tref };
   for (const el of document.querySelectorAll('[data-c]')) el.textContent = cv[el.dataset.c];
   s = null; sv = null; selT = 0; selCat = false; rate = 0; finishing = false; fresh = true; got = false; log.clear();
-  curId = id; sheet = blank(); started = new Date().toISOString(); sec = 1; nlog = []; try { const a = JSON.parse(localStorage.getItem(SEAT) || '[]'); if (!a.includes(id)) localStorage.setItem(SEAT, JSON.stringify(a.concat(id))); } catch (err) { }
-  if (old) { sheet = old.sheet; started = old.started || started; nlog = old.log && Array.isArray(old.log.narrow) ? old.log.narrow : []; for (const r of old.runs || []) log.set(r.T + (r.cat ? '+' : '-'), { T: r.T, cat: r.cat, aa: r.aa, nB: r.nB, times: r.times || 1 }); }
+  curId = id; sheet = blank(); started = new Date().toISOString(); sec = 0; sy = {}; nlog = []; try { const a = JSON.parse(localStorage.getItem(SEAT) || '[]'); if (!a.includes(id)) localStorage.setItem(SEAT, JSON.stringify(a.concat(id))); } catch (err) { }
+  if (old) { sheet = old.sheet; started = old.started || started; nlog = old.log && Array.isArray(old.log.narrow) ? old.log.narrow : []; for (const r of old.runs || []) log.set(r.T + (r.cat ? '+' : '-'), { T: r.T, cat: r.cat, aa: r.aa, nB: r.nB, times: r.times || 1, qN: r.qN, qC: r.qC }); } if (old && old.unsent) { lastBody = old.unsent; lastWk = wkNow(); if (old.fsaved) { sfBody = lastBody; [sfSaved, sfSeen] = old.fsaved; if (sfSeen) tk('k-', sfBody); } }
   hs = [JSON.stringify(sheet)]; hi = 0; lastKey = null; pend = null; drawLog();
   $('start').hidden = true; $('s2').hidden = true; $('s1').hidden = PRACTICE; $('lab').hidden = false; $('home').hidden = PRACTICE; $('calcbtn').hidden = false;
-  showSec(old && +old.sec || 1); render(); if (!(old && old.done)) save(); tick(); note(old ? '앞서 쓴 칸 · 실험 목록에 이어서 씀' : '', 10000);
+  showSec(old && +old.sec || 1); render(); if (!(old && old.done)) save(); tick(); note(old && !old.fsaved ? '앞서 쓴 칸과 실험 목록이 그대로 있다. 이어서 쓰시오.' : '', 10000);
   fit(); paint(); hist(); stats(); setStatus('준비');
   if (!old) prob(true);
+   if (old && old.unsent) { $('sfok').textContent = ''; $('sftk').hidden = true; $('sfhand').hidden = true; ovl('sf', true); sfFail(); } 
   
 }
 function home() {
-  if (!confirm('처음 화면으로 돌아감\n같은 학번 · 같은 암호로 다시 들어오면 쓴 칸 · 실험 목록이 그대로 있음')) return;
+  if (!confirm('처음 화면으로 돌아간다.\n같은 학번과 암호로 다시 들어오면 쓴 칸과 실험 목록이 그대로 있다.')) return;
   save(); rate = 0; finishing = false; s = null; log.clear(); drawLog(); curId = ''; pend = null; note('');
   calcOpen(false); calc.press('C'); cshow(); $('calcbtn').hidden = true; $('clock').textContent = '';
   $('lab').hidden = true; $('start').hidden = false; $('home').hidden = true; $('who').textContent = ''; $('sid').value = ''; $('pw').value = ''; $('sid').focus();
@@ -1002,7 +1014,7 @@ function paint() {
   const TX = PX(M.W + GAP), TY = Y0, TH = BH, tl = 'B 모으는 통', tlw = bx.measureText(tl).width, ow = bx.measureText('B 꺼내는 곳').width;
   arrow(X0 + BW + 4, PY(OUT_Y), TX - 4, '#e07b1a');
   bx.fillStyle = '#9a4f0c'; text(bx, 'outlet', 'B 꺼내는 곳', Math.min(X0 + BW + GAP * sc / 2 + ow / 2, w - tlw - 12), Y0 - 4, 'right', 'bottom');
-  const lv = s ? Math.min(1, s.nB / TANK_FULL) * TH : 0;
+  const lv = s ? Math.min(1, tankB() / TANK_FULL) * TH : 0;
   bx.fillStyle = 'rgba(224,123,26,0.55)'; bx.fillRect(TX, TY + TH - lv, TW * sc, lv);
   bx.strokeStyle = '#5b6675'; bx.lineWidth = 2; bx.strokeRect(TX, TY, TW * sc, TH);
   bx.fillStyle = '#1d2430'; text(bx, 'tank', tl, w, Y0 - 4, 'right', 'bottom');
@@ -1029,17 +1041,19 @@ function paint() {
 function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function stats() {
   const t = !s ? 0 : got ? s.tObs : finishing ? s.now : tShow, scene = !!sv && rate === SLOW;
-  $('o-t').textContent = t.toFixed(1) + ' 초'; $('bar').style.width = (s ? 100 * t / s.tObs : 0) + '%';
+  $('o-t').textContent = t.toFixed(1) + '초'; $('bar').style.width = (s ? 100 * t / s.tObs : 0) + '%';
   const put = (id, f) => { $(id).textContent = got ? f() : '—'; };
   put('o-aa', () => fmt(s.aa)); put('o-eff', () => fmt(s.nB)); put('o-na', () => M.NA); put('o-nb', () => fmt(s.nB)); put('o-r', () => M.ratioStr(s.nB));
-  $('rcond').textContent = !s ? '' : got ? s.T + ' K · 촉매 ' + (s.cat ? '있음' : '없음')
-    : finishing ? '계산 중' : fresh ? '· 새 조건 · 「실험하기」 누름' : sv.done ? '· 장면 끝 · 값은 「실험하기」 로' : '· 장면 보는 중 · 값은 「실험하기」 로';
-  $('scene').textContent = scene ? '장면 ' + tShow.toFixed(1) + ' / ' + sv.tObs + ' 초' : '';
+  $('rcond').innerHTML = (!s ? '' : got ? s.T + ' K, 촉매 ' + (s.cat ? '있음' : '없음')
+    : finishing ? '값을 계산하고 있다.' : fresh ? '이 조건으로는 아직 실험하지 않았다. 「실험하기」를 누르시오.' : sv.done ? '장면이 끝났다. 값은 「실험하기」를 누르면 나온다.' : '장면을 천천히 보는 중이다. 값은 「실험하기」를 누르면 나온다.').replace('「실험하기」를', '<span class="nw">「실험하기」를</span>'); $('c4').classList.toggle('say', !!s && !got);
+  $('scene').textContent = scene ? '장면 ' + tShow.toFixed(1) + ' / ' + sv.tObs + '초' : '';
   $('pre').hidden = !!s || log.size > 0;
-  $('tail').innerHTML = got ? '이 실험(' + s.T + ' K · 촉매 ' + (s.cat ? '있음' : '없음') + '): <span class="nw">활성화 에너지(촉매 없음)</span> <span class="nw">이상인 충돌 횟수 ' + fmt(s.qN) + '회</span> · <span class="nw">활성화 에너지(촉매 있음)</span> <span class="nw">이상인 충돌 횟수 ' + fmt(s.qC) + '회</span>' : '';
+  const q = v && [log.get(v.Tref + '-'), log.get(v.Tref + '+')].find(r => r && r.qN != null);
+  $('tail').innerHTML = !v ? '' : q ? '<span class="nw">' + v.Tref + ' K에서</span> <span class="nw">' + (q.cat ? '촉매가 있을 때' : '촉매가 없을 때') + ' 실험한 결과,</span> <span class="nw">활성화 에너지(촉매 없음)</span> <span class="nw">이상인 충돌 횟수는 ' + fmt(q.qN) + '회이고,</span> <span class="nw">활성화 에너지(촉매 있음)</span> <span class="nw">이상인 충돌 횟수는 ' + fmt(q.qC) + '회이다.</span>'
+    : '<span class="nw">' + v.Tref + ' K에서 실험하면</span> <span class="nw">활성화 에너지 이상인 충돌 횟수가</span> <span class="nw">여기에 나타난다.</span>';
 }
 function record() {
-  const k = s.T + (s.cat ? '+' : '-'); log.set(k, { T: s.T, cat: s.cat, aa: s.aa, nB: s.nB, times: (log.has(k) ? log.get(k).times : 0) + 1 }); drawLog(k); save();
+  const k = s.T + (s.cat ? '+' : '-'); log.set(k, { T: s.T, cat: s.cat, aa: s.aa, nB: s.nB, times: (log.has(k) ? log.get(k).times : 0) + 1, qN: s.qN, qC: s.qC }); drawLog(k); save();
   showNew();
 }
 function showNew() {
@@ -1053,7 +1067,7 @@ function showNew() {
 function drawLog(nk) {
   const rows = [...log.entries()].sort((a, b) => a[1].cat - b[1].cat || a[1].T - b[1].T);
   $('logb').innerHTML = rows.length ? rows.map(([k, r], i) => '<tr class="' + (i && r.cat && !rows[i - 1][1].cat ? 'grp ' : '') + (k === nk ? 'new' : '') + '"><td>' + r.T + ' K</td><td>' + (r.cat ? '있음' : '없음') +
-    '</td><td>' + fmt(r.aa) + '</td><td>' + fmt(r.nB) + '</td><td>' + fmt(r.nB) + '</td><td>' + M.ratioStr(r.nB) + '</td></tr>').join('') : '<tr><td colspan="6">실험하면 여기에 한 줄씩 남음</td></tr>';
+    '</td><td>' + fmt(r.aa) + '</td><td>' + fmt(r.nB) + '</td><td>' + fmt(r.nB) + '</td><td>' + M.ratioStr(r.nB) + '</td></tr>').join('') : '<tr><td colspan="6">실험하면 결과가 여기에 한 줄씩 나타난다.</td></tr>';
   g5cols(); more();
 }
 function hist() {
@@ -1098,7 +1112,7 @@ function frame(now) {
 }
 function slowPlay() {
   if (!s || finishing) return;
-  if (rate === SLOW) { rate = 0; stats(); setStatus('멈춤'); return; }
+  if (rate === SLOW) { rate = 0; stats(); paint(); setStatus('멈춤'); return; }
   if (sv.done) { sv = M.setup(seed, s.T, s.cat, v); tShow = 0; hist(); }
   rate = SLOW; fresh = false; stats(); setStatus('천천히 재생 중');
 }
@@ -1129,7 +1143,7 @@ function histFit() { const f = $('figs'), cf = Math.max(18, Math.round(parseFloa
 window.addEventListener('resize', histFit);
 const typing = el => !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
 document.addEventListener('keydown', e => {
-  if ($('calc').hidden || typing(document.activeElement) || typing(e.target) || e.isComposing || e.keyCode === 229 || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) return;
+  if ($('calc').hidden || e.target === $('more') || typing(document.activeElement) || typing(e.target) || e.isComposing || e.keyCode === 229 || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) return;
   const k = /^Numpad\d$/.test(e.code) ? e.code.slice(6) : e.code === 'NumpadDecimal' ? '.' : KMAP[e.key] || (/^[\d.+()]$/.test(e.key) ? e.key : '');
   if (!k) return;
   e.preventDefault(); cpress(k);
@@ -1169,8 +1183,8 @@ const skey = id => STORE + ':' + (PRACTICE ? 'practice' : 'eval') + ':' + window
 function runs() { return [...log.values()].sort((a, b) => a.cat - b.cat || a.T - b.T).map(r => ({ T: r.T, cat: r.cat, aa: r.aa, eff: r.nB, nB: r.nB, ratio: M.ratioStr(r.nB), times: r.times || 1 })); }
 function save() {
   if (!curId) return;
-  try { localStorage.setItem(skey(curId), JSON.stringify({ format: 'ME2-save-1', mode: PRACTICE ? 'practice' : 'eval', id: curId, code: window.ME2_EVAL_CODE, started, saved: new Date().toISOString(), sec, sheet, runs: runs(), log: { narrow: nlog } })); }
-  catch (err) { note('창이 꺼지면 쓴 칸이 안 남음 · 손 들기', 8000); }
+  try { localStorage.setItem(skey(curId), JSON.stringify({ format: 'ME2-save-1', mode: PRACTICE ? 'practice' : 'eval', id: curId, code: window.ME2_EVAL_CODE, started, saved: new Date().toISOString(), sec, sheet, runs: runs().map(r => { const q = log.get(r.T + (r.cat ? '+' : '-')); return Object.assign(r, { qN: q.qN, qC: q.qC }); }), log: { narrow: nlog }, unsent: lastBody && wkNow() === lastWk ? lastBody : undefined, fsaved: lastBody && wkNow() === lastWk && sfSaved && sfBody === lastBody ? [sfSaved, sfSeen] : undefined })); }
+  catch (err) { note('지금 창이 꺼지면 쓴 칸이 남지 않는다. 손을 들어 선생님께 알리시오.', 8000); }
 }
 function load(id) {
   try { const o = JSON.parse(localStorage.getItem(skey(id)) || 'null'); if (o && o.done && !o.sheet) return o; if (!o || !o.sheet) return null; o.sheet = merge(blank(), o.sheet); return o; }
@@ -1193,8 +1207,8 @@ function undo() { if (hi > 0) { hi--; sheet = JSON.parse(hs[hi]); lastKey = null
 function redo() { if (hi < hs.length - 1) { hi++; sheet = JSON.parse(hs[hi]); lastKey = null; pend = null; save(); render(); } }
 const filled = x => String(x == null ? '' : x).trim() !== '';
 function s5nd() {
-  const S = sheet, vals = o => Object.values(o).filter(filled).length;
-  return [vals(S.s5.no) + vals(S.s5.cat) + [S.s5.tminN, S.s5.tminC].filter(filled).length, log.size + 2];
+  const need = [...log.values()].sort((a, b) => a.cat - b.cat || a.T - b.T).map(r => 's5.' + (r.cat ? 'cat' : 'no') + '.' + r.T).concat('s5.tminN', 's5.tminC'), miss = need.filter(p => !filled(getP(p)));
+  return [need.length - miss.length, need.length, miss];
 }
 const drawnA = a => !!(sheet.s3.arrows[a] && sheet.s3.arrows[a].to);
 function render() {
@@ -1209,7 +1223,10 @@ function render() {
   $('undo').disabled = hi <= 0; $('again').disabled = hi >= hs.length - 1;
   hint(); drawGraph(); grow6(); g5cols(); more();
 }
-function more() { const sb = $('sbody'); $('more').hidden = !sb.clientHeight || sb.scrollHeight - sb.clientHeight - sb.scrollTop <= 2; }
+function more() { const sb = $('sbody'), m = $('more'), full = sb.clientHeight + (m.hidden ? 0 : m.offsetHeight + 6); sb.classList.toggle('ov', sb.scrollHeight - (sb.classList.contains('ov') ? 48 : 0) > full + 2); m.hidden = !sb.clientHeight || sb.scrollHeight - (sb.classList.contains('ov') ? 48 : 0) - sb.clientHeight - sb.scrollTop <= 2 + (m.hidden ? 0 : m.offsetHeight + 6); }
+$('more').onclick = () => { const sb = $('sbody'), sec = document.querySelector('.sec:not([hidden])'), k = sec && sec.querySelector('.stk'), kh = k ? k.offsetHeight + 12 : 8, B = sb.getBoundingClientRect(), q = sec && [...sec.querySelectorAll(':scope > :not(.g4, .stk), .g4 > *')].find(e => e.getBoundingClientRect().bottom > B.bottom + 1), d = q ? Math.min(...[q, qhead(q), q.matches('.g4 > label') && q.nextElementSibling].filter(Boolean).map(e => e.getBoundingClientRect().top)) - B.top - kh : 0; sb.scrollTop += d >= 44 ? Math.min(d, sb.clientHeight) : Math.max(44, sb.clientHeight - kh - 4); more(); };
+function qhead(e) { let a = e; while (!a.matches('p.ask, label') && a.previousElementSibling && !a.previousElementSibling.matches('h2, .stk, .s3h')) a = a.previousElementSibling; return a.matches('p.ask, label') ? a : e; }
+function qshow(el) { const sb = $('sbody'), sec = el.closest('.sec'), c = sec && [...sec.querySelectorAll(':scope > :not(.g4, .stk), .g4 > *')].find(e => e.contains(el)); if (!c) return; const B = sb.getBoundingClientRect(), k = stk(el), up = Math.min(qhead(c).getBoundingClientRect().top, el.getBoundingClientRect().top) - Math.max(B.top, k ? k.bottom : 0) - 6, down = el.getBoundingClientRect().bottom + 4 - B.bottom; sb.scrollTop += down > 0 ? down : up < 0 ? Math.max(up, down) : 0; more(); const d = el.getBoundingClientRect().bottom + 4 - sb.getBoundingClientRect().bottom; if (d > 0) { sb.scrollTop += d; more(); } }
 function g5cols() {
   const g = $('g5'), on = new Set();
   for (const r of log.values()) on.add((r.cat ? 'cat.' : 'no.') + r.T);
@@ -1241,13 +1258,13 @@ function stk(el) {
   return b && !b.contains(el) ? b.getBoundingClientRect() : null;
 }
 function showSec(i) {
-  sec = Math.max(1, Math.min(7, i)); pend = null;
+  const n = Math.max(1, Math.min(7, i)); if (n !== sec) sy[sec] = $('sbody').scrollTop; sec = n; pend = null;
   for (const el of document.querySelectorAll('.sec')) el.hidden = +el.dataset.s !== sec;
   [...$('tabs').children].forEach((b, k) => { b.classList.toggle('on', k + 1 === sec); b.setAttribute('aria-current', k + 1 === sec ? 'step' : 'false'); });
   $('lab').classList.toggle('nolog', sec === 1 || sec === 3 || sec >= 6); $('lab').classList.toggle('s4', sec === 4); $('lab').classList.toggle('s2', sec === 2);
   $('lab').classList.toggle('s5', sec === 5); $('lab').classList.toggle('s45', sec === 4 || sec === 5);
   const lp = sec === 4 || sec === 5 ? $('figs') : document.querySelector('#lab .main'); if ($('logwrap').parentElement !== lp) lp.append($('lh'), $('logwrap'));
-  $('prev').disabled = sec === 1; $('next').hidden = sec === 7; $('sub').hidden = sec !== 7; $('sbody').scrollTop = 0; histFit(); render();
+  $('prev').disabled = sec === 1; $('next').hidden = sec === 7; $('sub').hidden = sec !== 7; $('sbody').scrollTop = 0; histFit(); render(); $('sbody').scrollTop = sy[sec] || 0; more();
 }
 for (let i = 1; i <= 7; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '[' + i + ']'; b.onclick = () => showSec(i); $('tabs').appendChild(b); }
 (function () {
@@ -1287,8 +1304,8 @@ sh.addEventListener('focusin', e => {
 new ResizeObserver(() => { grow6(); g5cols(); requestAnimationFrame(more); }).observe($('sbody'));
 $('sbody').addEventListener('scroll', more, { passive: true });
 sh.addEventListener('focusout', () => { lastKey = null; });
-sh.addEventListener('beforeinput', e => { if (/^insertFrom/.test(e.inputType)) { e.preventDefault(); note('붙여넣기 안 됨 · 직접 입력'); } });
-const block = e => { if (e.target.closest && e.target.closest('#sheet')) { e.preventDefault(); note('붙여넣기 안 됨 · 직접 입력'); } };
+sh.addEventListener('beforeinput', e => { if (/^insertFrom/.test(e.inputType)) { e.preventDefault(); note('붙여넣기는 할 수 없다. 직접 입력하시오.'); } });
+const block = e => { if (e.target.closest && e.target.closest('#sheet')) { e.preventDefault(); note('붙여넣기는 할 수 없다. 직접 입력하시오.'); } };
 document.addEventListener('paste', block, true); document.addEventListener('drop', block, true);
 sh.addEventListener('keydown', e => {
   const el = e.target;
@@ -1329,12 +1346,14 @@ function empties() {
   const S = sheet, nb = o => Object.values(o).filter(x => !filled(x)).length;
   return [nb(S.s1), nb(S.s2.no) + nb(S.s2.cat), Object.keys(S.s3.arrows).filter(a => !drawnA(a) || !filled(S.s3.arrows[a].value)).length,
     ['fsel', 'formula', 'sub', 'ans'].filter(k => !filled(S.s4[k])).length,
-    Math.max(0, s5nd()[1] - s5nd()[0]), nb(S.s6), nb(S.s7)];
+    s5nd()[2].length, nb(S.s6), nb(S.s7)];
 }
 function askSubmit() {
   if (!curId) return;
   calcOpen(false); pend = null; render();
-  $('cfn').innerHTML = empties().map((n, i) => '<button type="button" data-s="' + (i + 1) + '"' + (n ? ' class="e"' : '') + '><span' + (n ? ' class="e"' : '') + '>[' + (i + 1) + '] 빈 칸 ' + n + (n ? ' →' : '') + '</span></button>').join('');
+  const da = ['cat', 'lo', 'hi'].filter(k => !filled(sheet.s7[k])).length;
+  $('cfn').innerHTML = empties().map((n, i) => '<button type="button" data-s="' + (i + 1) + '"' + (n ? ' class="e"' : '') + '><span' + (n ? ' class="e"' : '') + '>[' + (i + 1) + '] 빈 칸 ' + n + '개' + (n ? ' →' : '') + '</span></button>').join('')
+    + (da ? '<button type="button" data-s="7" data-p="da" class="e"><span class="e">[7](다) 빈 칸 ' + da + '개 →</span></button>' : '');
   ovl('cf', true); $('cfback').focus();
 }
 function payload() {
@@ -1372,20 +1391,20 @@ async function post(body) {
     return o;
   } finally { clearTimeout(t); }
 }
-const gate = (h, t) => { $('gh').textContent = h; $('gt').textContent = t ? '· ' + t : ''; $('gate').hidden = !h; };
+const gate = (h, t) => { $('gh').textContent = h; $('gt').textContent = t || ''; $('gate').hidden = !h; };
 const lock = on => { for (const k of ['go', 'pgo']) if ($(k)) $(k).disabled = on; };
 let cfgCode = '';
 if (API) {
   const shut = (h, t) => { for (const k of ['s1', 's2', 'p1']) if ($(k)) $(k).hidden = true; gate(h, t); };
-  lock(true); gate('연결 중', '잠시 기다림');
+  lock(true); gate('연결 중', '잠시 기다리시오.');
   fetch(API + '?api=config', { credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(r => r.json()).then(c => {
     const f = c && (PRACTICE ? c.practice : c.eval), open = typeof f === 'boolean' ? f : !!c && c.mode === (PRACTICE ? '연습' : '본평가');
-    if (!c || c.ok !== true || !open) return shut('지금은 열려 있지 않음', '선생님께 알림');
-    if (!PRACTICE) { if (c.code && !/^[A-Za-z0-9-]{1,40}$/.test(c.code)) return shut('평가 화면을 열 수 없음', '선생님께 알림'); if (c.code) window.ME2_EVAL_CODE = cfgCode = c.code; $('pwrow').hidden = false; $('pw').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } }; $('pw').oninput = () => { const h = HAN.test($('pw').value); if (h || $('msg').textContent === '한/영 키를 눌러 영문으로 입력') $('msg').textContent = h ? '한/영 키를 눌러 영문으로 입력' : ''; }; }
+    if (!c || c.ok !== true || !open) return shut('지금은 이 화면을 쓸 수 없다.', '선생님께 알리시오.');
+    if (!PRACTICE) { if (c.code && !/^[A-Za-z0-9-]{1,40}$/.test(c.code)) return shut('평가 화면을 열 수 없다.', '선생님께 알리시오.'); if (c.code) window.ME2_EVAL_CODE = cfgCode = c.code; $('pwrow').hidden = false; $('pw').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } }; $('pw').oninput = () => { const h = HAN.test($('pw').value); if (h || $('msg').textContent === '한/영 키를 눌러 영문으로 입력하시오.') $('msg').textContent = h ? '한/영 키를 눌러 영문으로 입력하시오.' : ''; }; }
     gate(''); lock(false);
-  }).catch(() => shut('연결 안 됨', '새로 고침'));
+  }).catch(() => shut('연결되지 않았다.', '화면을 새로 고치시오.'));
 }
-let lastBody = null, sending = false;
+let lastBody = null, lastWk = '', sending = false;
 function doSubmit() {
   if (sending || !curId) return;
   ovl('cf', false);
@@ -1394,21 +1413,25 @@ function doSubmit() {
 }
 async function send() {
   if (sending || !curId) return;
-  sending = true; lastBody = payload(); lastBody.check = ckCode(lastBody); $('sftk').hidden = true;
-  $('sfh').textContent = '보내는 중'; $('sft').textContent = '잠시 기다림'; $('sfrow').hidden = true; $('sfback').hidden = true; $('sfok').textContent = ''; ovl('sf', true);
+  sending = true; const wk = wkNow();
+  const rs = !!lastBody && wk === lastWk;
+  if (!lastBody || wk !== lastWk) { lastBody = payload(); lastWk = wk; lastBody.check = ckCode(lastBody); } $('sftk').hidden = true; $('sfhand').hidden = true;
+  $('sfh').textContent = '보내는 중'; $('sft').textContent = rs ? '다시 보내고 있다.' : '잠시 기다리시오.'; $('sfrow').hidden = true; $('sfback').hidden = true; $('sfok').textContent = ''; ovl('sf', true);
   try { const o = await post(lastBody); sending = false; ovl('sf', false); finishEval(lastBody, o.receipt); }
-  catch (err) {
-    sending = false;
-    $('sfh').textContent = '제출이 닿지 않음'; $('sft').innerHTML = '· 쓴 칸은 그대로 있음<br>· 창을 그대로 두고 손 들기';
-    $('sfrow').hidden = false; $('sfback').hidden = false; if (sfSaved) { $('sfok').textContent = sfSaved; $('sftk').hidden = false; $('sfback').hidden = true; } $('sfre').focus();
-  }
+  catch (err) { sending = false; sfFail(); }
 }
+function sfFail() {
+  $('sfh').textContent = '제출이 접수되지 않았다.'; $('sft').textContent = '쓴 칸은 그대로 있다. 창을 닫지 말고 「다시 보내기」⁠를 누르시오. 그래도 안 되면 손을 들어 선생님께 알리시오.';
+  $('sfrow').hidden = false; $('sfback').hidden = false; if (sfBody !== lastBody) { sfSaved = ''; sfSeen = false; }
+  if (sfSaved) { $('sfok').textContent = sfSaved; $('sfhand').hidden = sfSeen; $('sftk').hidden = !sfSeen; $('sfback').hidden = true; } $('sfre').focus();
+}
+function wkNow() { return JSON.stringify([curId, window.ME2_EVAL_CODE, started, sheet, runs(), nlog]); }
 const pad2 = n => String(n).padStart(2, '0');
 const stamp = iso => { const d = new Date(iso); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); };
 function finishEval(body, receipt) {
   const rec = { format: 'ME2-save-1', mode: 'eval', id: body.id, code: body.code, done: true, submitted: body.submitted, receipt: String(receipt || ''), started: body.started, check: body.check };
   const id = curId; curId = ''; note('');
-  try { localStorage.setItem(skey(id), JSON.stringify(rec)); } catch (err) { note('제출됨 · 손 들기', 8000); }
+  try { localStorage.setItem(skey(id), JSON.stringify(rec)); } catch (err) { note('제출되었다. 손을 들어 선생님께 알리시오.', 8000); }
   showDone(rec);
 }
 function showDone(rec) {
@@ -1417,9 +1440,9 @@ function showDone(rec) {
   for (const id of ['calcbtn', 'home']) $(id).hidden = true;
   $('clock').textContent = ''; $('lab').hidden = true; $('start').hidden = true;
   $('d-id').textContent = rec.id; $('d-t').textContent = stamp(rec.submitted); $('d-r').textContent = rec.receipt || '';
-  $('done').hidden = false; tk('d-', rec); $('d-r').textContent = rec.receipt || '없음'; doneId = rec.id; sfSaved = ''; $('nk').focus();
+  $('done').hidden = false; tk('d-', rec); $('d-r').textContent = rec.receipt || '없음'; doneId = rec.id; sfSaved = ''; sfBody = null; sfSeen = false; $('nk').focus();
 }
-let doneId = '', sfSaved = '';
+let doneId = '', sfSaved = '', sfBody = null, sfSeen = false;
 const SEAT = 'ME2-seat:' + window.ME2_EVAL_CODE;
 function tk(p, b) {
   const s = Math.floor((Date.parse(b.submitted) - Date.parse(b.started)) / 1000);
@@ -1428,16 +1451,24 @@ function tk(p, b) {
   $(p + 'ck').textContent = b.check || '';
 }
 function nextGo() {
-  ovl('nkd', false); note('');
-  if (curId) { ovl('sf', false); showDone({ id: curId, submitted: lastBody.submitted, started, check: lastBody.check, receipt: '' }); }
-  let ids = []; try { ids = JSON.parse(localStorage.getItem(SEAT) || '[]'); } catch (err) { }
-  try { for (const i of [doneId].concat(ids)) localStorage.removeItem(skey(i)); localStorage.removeItem(SEAT); } catch (err) { note('손 들어 선생님께 알림', 8000); }
+  ovl('nkd', false); note(''); const pid = curId;
+  if (curId) { ovl('sf', false); save(); showDone({ id: curId, submitted: lastBody.submitted, started, check: lastBody.check, receipt: '' }); }
+  let ids = [], left = []; try { ids = JSON.parse(localStorage.getItem(SEAT) || '[]'); } catch (err) { }
+  try {
+    const nb = JSON.stringify(blank()); if (!pid) localStorage.removeItem(skey(doneId));
+    for (const i of ids) { if (i === doneId && !pid) continue; const o = load(i); if (!o || o.done || (!o.unsent && !(o.runs || []).length && JSON.stringify(o.sheet) === nb)) localStorage.removeItem(skey(i)); else left.push(i); }
+    if (left.length) localStorage.setItem(SEAT, JSON.stringify(left)); else localStorage.removeItem(SEAT);
+  } catch (err) { note('손을 들어 선생님께 알리시오.', 8000); }
   doneId = ''; pendId = '';
   for (const k of ['d-id', 'd-t', 'd-r', 'd-el', 'd-ck']) $(k).textContent = '';
-  $('done').hidden = true; $('who').textContent = ''; $('msg').textContent = ''; $('idbig').textContent = ''; $('sid').value = ''; $('pw').value = '';
+  $('done').hidden = true; $('who').textContent = ''; $('msg').textContent = left.length ? '이 자리에 아직 제출하지 않은 답안이 남아 있다. 손을 들어 선생님께 알리시오.' : ''; $('idbig').textContent = ''; $('sid').value = ''; $('pw').value = '';
   $('s2').hidden = true; $('s1').hidden = false; $('start').hidden = false; $('sid').focus();
 }
 $('nk').onclick = $('nk2').onclick = () => { ovl('sf', false); ovl('nkd', true); $('nkback').focus(); };
+$('sfhand').onclick = () => {
+  if (!sfBody || !confirm('선생님이 교사 PC에서 제출 파일을 열어 보았으면 「확인」을 누르시오.')) return;
+  tk('k-', sfBody); sfSeen = true; sfSaved = $('sfok').textContent = '선생님이 제출 파일을 확인하였다.'; $('sfhand').hidden = true; $('sftk').hidden = false; $('nk2').focus(); save();
+};
 $('nkback').onclick = () => { ovl('nkd', false); if (curId) ovl('sf', true); }; $('nkgo').onclick = nextGo;
 function ckCode(b) {
   const g = (x, ...ks) => ks.reduce((y, k) => (y && typeof y === 'object' ? y[k] : undefined), x), v = x => (x === undefined || x === null ? '' : String(x));
@@ -1464,19 +1495,20 @@ function saveFile() {
   const nm = '제출_' + String(b.id).replace(/[^0-9A-Za-z-]/g, '_') + '_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '_' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds()) + '.json';
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(b, null, 1) + '\n'], { type: 'application/json' })); a.download = nm;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-  $('sfok').textContent = '파일로 저장됨 「' + nm.replace(/\.json$/, '') + '」 · 손 들기'; tk('k-', b); $('sftk').hidden = false; $('sfback').hidden = true; sfSaved = $('sfok').textContent;
+  $('sfok').textContent = '「파일로 저장」⁠을 눌렀다. 파일 이름은 「' + nm.replace(/\.json$/, '') + '」⁠이다. 손을 들어 선생님께 파일이 저장되었는지 확인을 받으시오.'; $('sftk').hidden = true; $('sfhand').hidden = false; $('sfback').hidden = true; sfSaved = $('sfok').textContent; sfBody = b; sfSeen = false; save();
 }
 $('sub').onclick = askSubmit; $('cfback').onclick = () => ovl('cf', false); $('cfgo').onclick = doSubmit;
-function firstEmpty(i) {
+function firstEmpty(i, q) {
   const box = document.querySelector('.sec[data-s="' + i + '"]'), A = sheet.s3.arrows;
   if (i === 3) { const a = Object.keys(AN).find(k => !drawnA(k) || !filled(A[k].value)); return a ? box.querySelector(drawnA(a) ? '[data-f="s3.arrows.' + a + '.value"]' : '.abtn[data-a="' + a + '"]') : null; }
-  const el = [...box.querySelectorAll('[data-f], [data-sel], [data-pk]')].find(x => !x.disabled && !x.hidden && !filled(getP(x.dataset.f || x.dataset.sel || x.dataset.pk)));
+  if (i === 5) { const p = s5nd()[2][0]; return p ? box.querySelector('[data-f="' + p + '"]') : null; }
+  const el = [...box.querySelectorAll(q || '[data-f], [data-sel], [data-pk]')].find(x => !x.disabled && !x.hidden && !filled(getP(x.dataset.f || x.dataset.sel || x.dataset.pk)));
   return el && el.dataset.pk ? el.querySelector('button') : el || null;
 }
 $('cfn').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   const i = +b.dataset.s; ovl('cf', false); showSec(i);
-  const el = firstEmpty(i); if (el) { el.focus(); el.scrollIntoView({ block: 'nearest' }); }
+  const el = firstEmpty(i, b.dataset.p ? '[data-pk="s7.cat"], [data-sel="s7.lo"], [data-sel="s7.hi"]' : ''); if (el) { el.focus(); el.scrollIntoView({ block: 'nearest' }); qshow(el); }
 };
 $('sfre').onclick = send; $('sfsave').onclick = saveFile; $('sfback').onclick = () => ovl('sf', false);
 
@@ -1562,13 +1594,13 @@ function drawGraph() {
     const A = G.ar[a], r = sheet.s3.arrows[a];
     if (!r || !r.from || !r.to) { A.g.style.display = 'none'; continue; }
     A.g.style.display = '';
-    const y0 = Y[r.from], y1 = Y[r.to], top = Math.min(y0, y1), bot = Math.max(y0, y1), dn = y1 > y0, big = bot - top > 12;
-    const cand = [X[r.to] - 34, X[r.to] + 34, X[r.to] - 62, X[r.to] + 62, X[r.from] + 34, X[r.from] - 34].filter(x => x > GP.l + 12 && x < w - GP.r - 12);
-    const xs = cand.find(x => !lines.some(l => Math.abs(l.x - x) < 20 && l.top < bot + 8 && top < l.bot + 8) && !Object.keys(HX).some(h => Math.abs(X[h] - x) < 18 && Y[h] > top - 16 && Y[h] < bot + 16)) || cand[0] || X[r.to];
+    const y0 = Y[r.from], y1 = Y[r.to], dn = y1 > y0, big = Math.abs(y1 - y0) > 12, sh = !big && y1 !== y0, hy = sh ? y1 + (dn ? -13 : 13) : y1, top = Math.min(y0, y1, hy), bot = Math.max(y0, y1, hy);
+    const cand = [X[r.to] - 34, X[r.to] + 34, X[r.to] - 62, X[r.to] + 62, X[r.from] + 34, X[r.from] - 34, X[r.to] + 90, X[r.to] - 90].filter(x => x > GP.l + 12 && x < w - GP.r - 12), free = x => !lines.some(l => Math.abs(l.x - x) < 20 && l.top < bot + 8 && top < l.bot + 8);
+    const xs = cand.find(x => free(x) && !Object.keys(HX).some(h => Math.abs(X[h] - x) < 18 && Y[h] > top - 16 && Y[h] < bot + 16)) || cand.find(free) || cand[0] || X[r.to];
     lines.push({ a, r, x: xs, top, bot, y0, y1 });
     A.guide.setAttribute('d', 'M' + X[r.from] + ' ' + y0 + ' H' + xs + ' M' + xs + ' ' + y1 + ' H' + X[r.to]);
     A.line.setAttribute('d', 'M' + xs + ' ' + y0 + ' V' + (big ? y1 + (dn ? -10 : 10) : y1));
-    A.head.setAttribute('d', big ? 'M' + xs + ' ' + y1 + ' L' + (xs - 7) + ' ' + (y1 + (dn ? -13 : 13)) + ' L' + (xs + 7) + ' ' + (y1 + (dn ? -13 : 13)) + ' Z' : '');
+    A.head.setAttribute('d', big || sh ? 'M' + xs + ' ' + y1 + ' L' + (xs - 7) + ' ' + (y1 + (dn ? -13 : 13)) + ' L' + (xs + 7) + ' ' + (y1 + (dn ? -13 : 13)) + ' Z' : '');
   }
   const hseg = (xa, xb, y) => bx(Math.min(xa, xb), y - 3, Math.max(xa, xb), y + 3);
   const segs = lines.map(l => bx(l.x - 5, l.top - 2, l.x + 5, l.bot + 2)).concat(lines.flatMap(l => [hseg(X[l.r.from], l.x, l.y0), hseg(l.x, X[l.r.to], l.y1)])), cv = lines.length ? cpts(X, Y, 'TSn', w).concat(cpts(X, Y, 'TSc', w)) : [];
@@ -1596,12 +1628,30 @@ function drawGraph() {
       const hard = b.x0 < GP.l + 2 || b.x1 > w - 2 || b.y0 < bandB + 2 || b.y1 > ax - 2 || dots.some(d => hitB(b, d)) || segs.some(d => hitB(b, d)) || put.some(d => hitB(b, d)) || lds.some(d => hitB(b, d));
       let ld = hard ? null : lead(b, l, li, false), pen = 0;
       if (!hard && ld === null) { ld = lead(b, l, li, true); pen = ld === null ? 5000 : 2000; }
-      const sc = (hard ? 1e6 : pen) + cv.filter(([x, y]) => x > b.x0 - 2 && x < b.x1 + 2 && y > b.y0 - 2 && y < b.y1 + 2).length * 100 + k;
-      if (!best || sc < best.sc) best = { sc, b, ld };
+      const c = cv.filter(([x, y]) => x > b.x0 - 2 && x < b.x1 + 2 && y > b.y0 - 2 && y < b.y1 + 2).length, sc = (hard ? 1e6 : pen) + c * 100 + k;
+      if (!best || sc < best.sc) best = { sc, b, ld, c };
     };
     [mid, mid - th, mid + th, l.top - th / 2 - 4, l.bot + th / 2 + 4, mid - 2 * th, mid + 2 * th].forEach((cy, i) => [left, !left].forEach((lf, j) => tryB(lf ? l.x - 8 - tw : l.x + 8, cy, i * 2 + j)));
     if (best.sc >= 1e6) [Y[l.r.to], Y[l.r.from], mid - th / 2, mid + th / 2, mid - 1.5 * th, mid + 1.5 * th, mid - 3 * th, mid + 3 * th, l.top - th, l.bot + th].forEach(cy =>
       [X[l.r.to] + 17, X[l.r.to] - 17 - tw, X[l.r.from] + 17, X[l.r.from] - 17 - tw, l.x - 8 - tw, l.x + 8, w - 2 - tw, GP.l + 2].forEach(x0 => tryB(x0, cy, 20 + Math.round(Math.abs(x0 + tw / 2 - l.x) + Math.max(0, l.top - cy, cy - l.bot)))));
+    if (best.sc >= 1e6 || best.c) {
+      const fc = [];
+      for (let x0 = GP.l + 2; x0 <= w - 2 - tw; x0 += 4) for (let cy = bandB + 2 + th / 2; cy <= ax - 2 - th / 2; cy += 3) fc.push([Math.max(x0 - l.x, l.x - x0 - tw, 0) + Math.max(l.top - cy - th / 2, cy - th / 2 - l.bot, 0) + Math.abs(cy - mid) / 100, x0, cy]);
+      fc.sort((p, q) => p[0] - q[0]);
+      let alt = null;
+      for (const m of [6, 3]) {
+        for (const [, x0, cy] of fc) {
+          const b = bx(x0, cy - th / 2, x0 + tw, cy + th / 2);
+          if ([dots, segs, put, lds].some(o => o.some(q => hitB(b, q))) || cv.some(([x, y]) => x > b.x0 - m && x < b.x1 + m && y > b.y0 - m && y < b.y1 + m)) continue;
+          const ld = m > 3 ? lead(b, l, li, false) : null;
+          if (ld !== null) { best = { sc: 0, b, ld, c: 0 }; alt = null; break; }
+          alt = alt || { sc: 1, b, ld: lead(b, l, li, true) || '', c: 0 };
+        }
+        if (alt || !best.sc) break;
+      }
+      if (alt) best = alt;
+    }
+    if (best.b.x1 > w - 2) { const x0 = Math.max(GP.l + 2, l.x - 8 - tw); best.b = bx(x0, best.b.y0, x0 + tw, best.b.y1); }
     put.push(best.b);
     A.bg.setAttribute('x', best.b.x0); A.bg.setAttribute('y', best.b.y0); A.bg.setAttribute('width', tw); A.bg.setAttribute('height', th);
     A.txt.setAttribute('x', best.b.x0 + 4 - bb.x); A.txt.setAttribute('y', best.b.y0 + 2 - bb.y);
@@ -1615,8 +1665,8 @@ new ResizeObserver(drawGraph).observe(svg);
 svg.addEventListener('focusin', drawGraph); svg.addEventListener('focusout', () => requestAnimationFrame(drawGraph));
 function hint() {
   svg.classList.toggle('picking', !!pend);
-  $('ahint').textContent = !pend ? '단추 누름 → 시작 · 끝 동그라미 누름 → 값 씀'
-    : (pend.from ? '화살표 끝' : '시작') + ' 동그라미 누름 · 그만두기 = 단추 다시 누름';
+  $('ahint').textContent = !pend ? '화살표는 오른쪽 단추를 누르고 시작점과 끝점 동그라미를 차례로 눌러 그리시오. 값은 단추 아래 칸에 쓰시오.'
+    : '화살표의 ' + (pend.from ? '끝점' : '시작점') + ' 동그라미를 누르시오. 그만두려면 단추를 다시 누르시오.';
 }
 function pickH(h) {
   if (!pend) return;
